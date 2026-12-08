@@ -3,7 +3,7 @@
 Æfingapróf í líffræði (AA) og íslensku, birt á GitHub Pages.
 
 - `liffraedi/` – Líffræði AA: þrjú próf, kaflar 1–9 ásamt flokkun lífvera og bakteríum
-- `liffraedi2/` – Líffræði AA, prófæfing 2: glærupróf og lokaprófsæfing eftir gátlistanum
+- `liffraedi2/` – Líffræði AA, prófæfing 2: fjögur próf (A glærupróf, B lokaprófsæfing, C dýpra efni, D gögn og greining). Spurningar í C og D byggja einnig á Vísindavefnum, Náttúrufræðistofnun, Hafrannsóknastofnun, Heilsuveru, OpenStax, NOAA o.fl. og heimild fylgir skýringu.
 - `islenska/` – Íslenska: þrjú próf, eddukvæði, Völuspá, Sturlunga, helgisögur, riddarasögur o.fl.
 - `index.html` – forsíða með tenglum á prófin
 
