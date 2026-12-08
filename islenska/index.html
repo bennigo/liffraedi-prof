@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Íslenska – prófæfing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rólegt, nákvæmt námsverkfæri, eins og vel unnin kennslubók
+   IDEA: handritsblað: svart blek á hvítu, rauðir upphafsstafir (rubrík) merkja kaflana
+   PICTURE: sjálf spurningin er myndin, stór upphafsstafur með kaflanúmeri
+   COLOUR and TYPE: hvítt, blekbrúnsvart, rubríkurautt #b8321f, mosagrænt fyrir rétt; Alegreya + Alegreya Sans
+   LAYOUT: kaflaröð efst, spurning í einum dálki, niðurstöður með súlum og forgangslista */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1d1a16,#ece6db);--mut:light-dark(#6b645a,#a39a8c);--line:light-dark(#e6e1d8,#2e2a24);--card:light-dark(#faf8f4,#1d1a15);--red:light-dark(#b8321f,#e2604a);--ok:light-dark(#2f6b45,#6cbf88);--okbg:light-dark(#e9f3ec,#16271c);--nobg:light-dark(#f8e9e5,#2c1814)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 10px}
+header h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.secs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scroll-snap-type:x proximity;border-bottom:1px solid var(--line)}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.tb{min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font-size:16px;line-height:1.25}
+.tb b{font-family:Alegreya,serif;font-size:19px}
+.tb small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.tb[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.tb[aria-pressed=true] small{color:#fff;opacity:.85}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font-size:14px;line-height:1.2}
+.chip b{font-family:Alegreya,serif;color:var(--red);font-size:17px;margin-right:4px}
+.chip small{display:block;color:var(--mut);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.chip.res{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.res small{color:inherit;opacity:.75}
+</style>
+<div class="wrap">
+<header>
+  <h1>Íslenska – prófæfing</h1>
+  <p>Veldu próf og kafla. Próf 3 fylgir sniði sýnisprófsins, með vísum og skriflegum spurningum. Undir <b>Niðurstöðum</b> sérðu prófin borin saman og hvar þú stendur veikast. Fyrsta svar við hverri spurningu gildir.</p>
+  <div class="tests" id="tests"></div>
+</header>
+<nav class="secs" id="secs" aria-label="Kaflar"></nav>
+</div>
+
+<style>
+main{padding:22px 0 60px}
+.head{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.ini{flex:none;width:72px;height:72px;border-radius:12px;background:var(--red);color:#fff;font:800 44px/72px Alegreya,serif;text-align:center}
+.head h2{font-size:clamp(24px,3.6vw,32px)}
+.head p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:12px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-family:Alegreya,serif;font-size:clamp(21px,2.8vw,25px);font-weight:700;line-height:1.25;margin:0 0 16px}
+.qn{color:var(--mut);font-size:14px;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--mut);font-size:14px;line-height:24px;text-align:center}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--red)}.opt.no .k{background:var(--red);color:#fff;border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.ex{margin-top:16px;padding:14px 16px;border-left:4px solid var(--ok);background:var(--card);border-radius:0 10px 10px 0}
+.ex.bad{border-left-color:var(--red)}
+.ex b{display:block;margin-bottom:2px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn.pri[disabled]{opacity:.4;cursor:default}
+.vs{margin:0 0 16px;padding:14px 18px;border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0;font:italic 19px/1.45 Alegreya,serif}
+.wl{display:block;font-size:14px;color:var(--mut);margin:4px 0 6px}
+.wa{width:100%;min-height:140px;font:16px/1.5 "Alegreya Sans",sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.wa:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex.model{border-left-color:#c99a2e}
+.gq{margin:16px 0 8px}
+.grade{display:flex;gap:10px;flex-wrap:wrap}
+.g1{border-color:var(--ok);color:var(--ok);font-weight:700}.g5{border-color:#c99a2e;color:#a37a17;font-weight:700}.g0{border-color:var(--red);color:var(--red);font-weight:700}
+.note{font-size:14px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<div class="wrap"><main id="main"></main></div>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 22px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.sum b{display:block;font:800 clamp(26px,4vw,36px)/1.1 Alegreya,serif}
+.sum span{font-size:14px;color:var(--mut)}
+.rows{display:grid;gap:8px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.row .m i{display:block;height:100%;border-radius:7px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.2em}.row .m{grid-column:1/-1;order:3}}
+.cmp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cmp .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m2{display:grid;gap:4px}.ln{display:grid;grid-template-columns:1.2em minmax(0,1fr) 4em;gap:8px;align-items:center}.ln em{font-style:normal;color:var(--mut);font-size:13px}
+.df{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.df.up{color:var(--ok)}.df.dn{color:var(--red)}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr) 3em}.cmp .m2{grid-column:1/-1;order:3}}
+ol.pri{counter-reset:p;list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+ol.pri li{counter-increment:p;padding:14px 16px 14px 58px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.pri li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:8px;background:var(--red);color:#fff;font:800 20px/32px Alegreya,serif;text-align:center}
+ol.pri h3{font-size:19px;margin-bottom:4px}
+ol.pri ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;background:var(--nobg);color:var(--red);margin-left:6px;vertical-align:2px}
+h3.sub{font-size:22px;margin:4px 0 12px}
+textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+
+<script>
+{
+const S=[
+{id:1,n:"Eddukvæði og Hávamál",p:"bls. 11–33",x:"Ekki til prófs: Hávamál 31–33, 39–41, 60–61, 64–67, 74"},
+{id:2,n:"Bókagerð og upphaf sagnaritunar",p:"bls. 37–38"},
+{id:3,n:"Sturlunga og Haukdæla þáttur",p:"bls. 44–50"},
+{id:4,n:"Völuspá",p:"bls. 88–109",x:"Dvergatal (vísur 10–16) ekki til prófs"},
+{id:5,n:"Heyr himna smiður",p:"bls. 113"},
+{id:6,n:"Heilagra manna sögur og Agnesar saga",p:"bls. 133–141"},
+{id:7,n:"Hetjukvæði og Atlakviða",p:"bls. 158–173"},
+{id:8,n:"Um Íslendingasögur",p:"bls. 190–193"},
+{id:9,n:"Gamanbókmenntir og Þrymskviða",p:"bls. 216–225"},
+{id:10,n:"Riddarasögur og Sigurðar saga fóts",p:"bls. 255–268"},
+{id:11,n:"Íslenska tvö: Samningar sviknir",p:"bls. 205–214 · með Völuspá"},
+{id:12,n:"Íslenska tvö: Oturgjöld",p:"bls. 218–224 · með Atlakviðu"}
+];
+/* [spurning, [rétt svar, rangt, rangt, rangt], skýring, efnisorð] – rétta svarið er alltaf fyrst í gögnunum og svörunum er stokkað */
+const Q={
+1:[
+["Í hvaða handriti eru flest eddukvæði varðveitt?",["Konungsbók eddukvæða (Codex Regius)","Flateyjarbók","Möðruvallabók","Ormsbók Snorra-Eddu"],"Konungsbók var skrifuð um 1270 og geymir flest eddukvæði sem varðveist hafa.","Konungsbók"],
+["Hver eignaðist Konungsbók árið 1643 og sendi hana síðar Danakonungi?",["Brynjólfur Sveinsson biskup í Skálholti","Árni Magnússon","Snorri Sturluson","Jón Arason biskup"],"Brynjólfur sendi hana Friðriki III árið 1662. Þaðan kemur nafnið Konungsbók.","Saga handritsins"],
+["Brynjólfur kallaði safnið „Sæmundar-Eddu“. Hvað var athugavert við það?",["Kvæðin eru nafnlaus og ekkert bendir til að Sæmundur fróði hafi ort þau eða safnað þeim","Snorri Sturluson orti kvæðin","Kvæðin eru norsk og Sæmundur kom aldrei til Noregs","Ekkert, Sæmundur orti kvæðin"],"Eddukvæði eru nafnlaus og varðveittust lengi í munnlegri geymd. Tengingin við Sæmund var ágiskun.","Höfundar og munnleg geymd"],
+["Hvaða ár kom Konungsbók eddukvæða heim til Íslands?",["1971","1944","1918","1997"],"Konungsbók og Flateyjarbók komu heim 21. apríl 1971.","Handritaheimkoman"],
+["Í hvaða tvo meginflokka er eddukvæðum oftast skipt?",["Goðakvæði og hetjukvæði","Dróttkvæði og rímur","Lofkvæði og níðkvæði","Ástarkvæði og erfikvæði"],"Hávamál og Völuspá eru goðakvæði. Atlakviða er hetjukvæði.","Flokkun eddukvæða"],
+["Hvað greinir eddukvæði einkum frá dróttkvæðum?",["Þau eru nafnlaus og ort undir einfaldari háttum","Þau eru alltaf rímuð","Þau eru öll yngri en dróttkvæði","Þau eru ort á latínu"],"Höfundar dróttkvæða eru oftast þekktir og hátturinn er flókinn. Eddukvæði eru ort undir fornyrðislagi, ljóðahætti eða málahætti.","Eddukvæði og dróttkvæði"],
+["Undir hvaða bragarhætti eru Hávamál að mestu ort?",["Ljóðahætti","Fornyrðislagi","Dróttkvæðum hætti","Málahætti"],"Ljóðaháttur hentar spakmælum og ræðukvæðum.","Bragarhættir"],
+["Hvað einkennir ljóðahátt?",["Á eftir tveimur skammlínum, sem tengjast með ljóðstöfum, kemur sjálfstæð lína sem stuðlar innbyrðis","Átta jafnlangar línur sem eru allar paraðar saman","Endarím í hverri línu","Innrím og sex atkvæði í línu"],"Þriðja og sjötta lína eru sjálfstæðar línur með eigin ljóðstafi.","Bragarhættir"],
+["Hver er talinn mæla Hávamál?",["Óðinn, „hinn hái“","Þór","Völvan","Loki"],"Hávamál merkir „orð hins háa“.","Hávamál – mælandi"],
+["Hávamál 1: „Gáttir allar / áður gangi fram …“ Hvert er ráðið?",["Að skima vel í kringum sig, því óvíst er hvar óvinir sitja","Að vera gestrisinn","Að ganga aldrei í ókunnug hús","Að læsa alltaf dyrum"],"Gesturinn á að vera á varðbergi.","Gestaþáttur"],
+["Hvað er besta byrðin á ferðalagi samkvæmt Hávamálum (t.d. v. 10)?",["Mannvit mikið","Gull og silfur","Gott vopn","Nóg nesti"],"„Byrði betri / berrat maður brautu að / en sé mannvit mikið.“","Vit og heimska"],
+["Hvað táknar óminnishegrinn (v. 13)?",["Ofdrykkju, sem stelur geði manna","Elli og gleymsku","Dauðann","Svik vina"],"Óðinn segist sjálfur hafa orðið „ölur“ hjá Gunnlöðu.","Drykkja"],
+["Hávamál 36–37: „Bú er betra, / þótt lítið sé …“ Hver er boðskapurinn?",["Eigið heimili, þótt lítið sé, er betra en að þurfa að biðja aðra um mat","Stórt bú er æðsta markmiðið","Geitur eru betri en kýr","Best er að búa einn"],"„blóðugt er hjarta / þeim er biðja skal / sér í mál hvert matar.“","Sjálfstæði"],
+["Hávamál 45: Hvernig á að mæta vini sem maður treystir illa?",["Tala fagurt en hyggja flátt og gjalda lausung við lygi","Slíta vináttunni strax","Segja honum hreint út að maður treysti honum ekki","Gefa honum stærri gjafir"],"Hávamál boða gagnkvæmni: tryggð á móti tryggð og fals á móti falsi.","Vinátta"],
+["Hávamál 47 endar á: „maður er manns …“",["gaman","vinur","bani","spegill"],"Félagsskapur annarra er mikils virði.","Vinátta"],
+["Af hverju á maður að vera „meðalsnotur“ (v. 54–56)?",["Hjarta of vitra manna verður sjaldan glatt og best er að vita ekki örlög sín fyrir","Vitrir menn eru óvinsælir hjá konungum","Vitið þreytir líkamann","Goðin refsa vitrum mönnum"],"Sá lifir fegurst sem veit vel margt en ekki of mikið.","Vit og heimska"],
+["Hávamál 58: „Ár skal rísa …“ Hvaða líking fylgir?",["Sjaldan liggjandi úlfur lær um getur, né sofandi maður sigur","Morgunstund gefur gull í mund","Örn snapir við sæ","Hrörnar þöll sú er stendur þorpi á"],"Sá sem vill ná einhverju þarf að vera snemma á fótum.","Dugnaður"],
+["Hávamál 70–71: „… nýtur manngi nás.“ Hver er hugsunin?",["Betra er að lifa, jafnvel með skerðingu, en að vera dauður","Fatlaðir menn eru gagnslausir","Hestar eru mikilvægastir","Blindir menn eiga að brenna"],"„Betra er lifðum / en sé ólifðum.“","Lífsviðhorf"],
+["Hávamál 76: Hvað deyr aldrei?",["Góður orðstír","Auðurinn","Goðin","Ættin"],"„en orðstír / deyr aldregi / hveim er sér góðan getur.“","Orðstír"],
+["Hávamál 78 (synir Fitjungs): Hvað segir vísan um auðinn?",["Hann er sem augabragð, valtastur vina","Hann er traustasti vinurinn","Hann erfist alltaf til sona","Hann vex með aldrinum"],"Synir Fitjungs áttu fullar grindur en bera nú betlistaf.","Auður"]
+],
+2:[
+["Úr hverju voru íslensk miðaldahandrit oftast gerð?",["Kálfskinni","Pappír","Papýrus","Birkiberki"],"Verkað kálfskinn kallast bókfell. Í stóra bók þurfti skinn af tugum eða hundruðum kálfa.","Efniviður"],
+["Hvað kallast verkað skinn sem skrifað var á?",["Bókfell","Vaðmál","Léreft","Hafurstakkur"],"Skinnið var bleytt, skafið, þanið og þurrkað áður en á það var skrifað.","Efniviður"],
+["Með hverju skrifuðu skrifarar?",["Fjaðurstaf (fjöðurpenna)","Blýanti","Krít","Málmgriffli á vax eingöngu"],"Fjaðrir, t.d. af álft eða gæs, voru skornar til.","Verkfæri"],
+["Hvað var oft notað til bleksgerðar á Íslandi?",["Jurtir, t.d. sortulyng","Smokkfiskblek","Tjara","Lýsi"],"Blek var soðið úr jurtum. Sortulyng er oftast nefnt.","Verkfæri"],
+["Hvað er talið fyrst hafa verið skráð á íslensku?",["Lögin (Hafliðaskrá, veturinn 1117–1118)","Njáls saga","Völuspá","Biblían"],"Lögin voru skráð á Breiðabólstað hjá Hafliða Mássyni.","Upphaf ritunar"],
+["Hver skrifaði Íslendingabók, elsta varðveitta sagnarit á íslensku?",["Ari fróði Þorgilsson","Snorri Sturluson","Sæmundur fróði","Sturla Þórðarson"],"Íslendingabók er rituð um 1122–1133. Sæmundur fróði skrifaði líklega á latínu.","Ari fróði"],
+["Af hverju fylgdi ritöld kristni?",["Kirkjan flutti með sér latneskt stafróf og bókmenningu","Rúnir voru bannaðar með lögum","Konungur skipaði svo fyrir","Pappír kom til landsins"],"Áður voru rúnir aðallega notaðar í stuttar áletranir.","Upphaf ritunar"],
+["Hvað gerði höfundur Fyrstu málfræðiritgerðarinnar (um 1150)?",["Lagaði latneska stafrófið að íslensku hljóðkerfi","Þýddi Biblíuna","Samdi fyrstu orðabókina","Skrifaði reglur um dróttkvæði"],"Ritgerðin er einstök heimild um íslenskt mál á 12. öld.","Upphaf ritunar"],
+["Hvar voru helstu ritmiðstöðvar á miðöldum?",["Í klaustrum og á biskupsstólum","Á Alþingi","Í verstöðvum","Í kaupstöðum"],"T.d. Þingeyraklaustur, Skálholt og Hólar.","Ritmiðstöðvar"]
+],
+3:[
+["Hvað er Sturlunga saga?",["Safn samtíðarsagna um atburði 12. og 13. aldar, sett saman um 1300","Ein saga um landnám Íslands","Konungasaga um Noregskonunga","Safn eddukvæða"],"Sögurnar fjalla um tímann frá um 1117 til 1264.","Hvað er Sturlunga"],
+["Hver er talinn hafa sett Sturlungu saman?",["Þórður Narfason lögmaður (d. 1308)","Snorri Sturluson","Ari fróði","Gissur jarl"],"Hann er líka talinn hafa samið Haukdæla þátt.","Safnandi"],
+["Hver er stærsti hluti Sturlungu?",["Íslendinga saga eftir Sturlu Þórðarson","Haukdæla þáttur","Hrafns saga","Geirmundar þáttur"],"Íslendinga saga er nær helmingur safnsins.","Hlutar Sturlungu"],
+["Hvað eru samtíðarsögur?",["Sögur ritaðar af mönnum sem lifðu atburðina eða stóðu þeim nærri í tíma","Sögur um landnámsmenn","Þýddar sögur","Skáldsögur um ímyndaða konunga"],"Þess vegna eru þær taldar traustari heimildir en Íslendingasögur.","Samtíðarsögur"],
+["Hvenær lauk Sturlungaöld?",["Þegar Íslendingar gengu Noregskonungi á hönd 1262–1264","Við kristnitökuna árið 1000","Við siðaskiptin 1550","Þegar Konungsbók var rituð"],"Gamli sáttmáli batt enda á þjóðveldið.","Sturlungaöld"],
+["Við hvaða stað eru Haukdælir kenndir?",["Haukadal í Biskupstungum","Haukadal í Dýrafirði","Hauksbók","Haukanes"],"Haukdælir voru ein valdamesta höfðingjaætt landsins.","Haukdælir"],
+["Frá hvaða landnámsmanni röktu Haukdælir ætt sína?",["Ketilbirni gamla","Ingólfi Arnarsyni","Skalla-Grími","Auði djúpúðgu"],"Ketilbjörn nam land í Grímsnesi.","Haukdælir"],
+["Hver var Teitur Ísleifsson?",["Sonur Ísleifs biskups, sem bjó í Haukadal og fóstraði Ara fróða","Fyrsti biskup Íslands","Jarl Noregskonungs","Höfundur Sturlungu"],"Haukadalur var mikið lærdómssetur. Ari fróði nam þar.","Haukdæla þáttur"],
+["Hvaða Haukdælingur varð jarl yfir Íslandi á 13. öld?",["Gissur Þorvaldsson","Gissur hvíti","Teitur Ísleifsson","Hallur í Haukadal"],"Gissur Þorvaldsson var lykilmaður á Sturlungaöld.","Haukdælir"],
+["Við hvaða atburð er Gissur hvíti, forfaðir Haukdæla, einkum kenndur?",["Kristnitökuna árið 1000","Örlygsstaðabardaga","Flugumýrarbrennu","Landnámið"],"Gissur hvíti var einn helsti stuðningsmaður kristni á Alþingi.","Haukdæla þáttur"]
+],
+4:[
+["Hver mælir Völuspá?",["Völva, sem talar við Óðin (Valföður)","Óðinn sjálfur","Þór","Snorri Sturluson"],"Völvan segir frá upphafi heims og endalokum hans.","Mælandi og umgjörð"],
+["„Hljóðs bið eg allar / helgar kindir, / meiri og minni / mögu …“ Hvers?",["Heimdallar","Óðins","Þórs","Baldurs"],"Mannkynið er kallað „synir Heimdallar“.","Upphafsvísa"],
+["Hvað var til áður en heimurinn var skapaður?",["Ginnungagap: „gap var ginnunga / en gras hvergi“","Ásgarður","Yggdrasill","Miðgarður"],"„Ár var alda / það er Ýmir byggði.“","Sköpun"],
+["Hverjir gáfu Aski og Emblu líf?",["Óðinn, Hænir og Lóður","Þór, Freyr og Njörður","Nornirnar þrjár","Dvergarnir"],"Þeir gáfu önd, óð, lá og litu góða.","Askur og Embla"],
+["Hvað heita nornirnar sem ráða örlögum?",["Urður, Verðandi og Skuld","Freyja, Frigg og Sif","Hel, Gullveig og Heiður","Sigyn, Iðunn og Gerður"],"Þær búa við brunn Urðar undir askinum.","Nornir"],
+["Hvað heitir heimstréð?",["Yggdrasill","Mímisbrunnur","Gjallarhorn","Valhöll"],"„Ask veit eg standa, / heitir Yggdrasill.“","Heimsmyndin"],
+["Hvaða fyrsta stríð í heimi segir Völuspá frá?",["Stríð Ása og Vana","Stríð Ása og dverga","Ragnarök","Stríð manna og jötna"],"Það tengist Gullveigu.","Siðferðileg hnignun"],
+["Hvað gerist í vísunni „Á gengust eiðar, / orð og særi“?",["Æsir rjúfa eiða sína","Æsir sverja frið við Vani","Óðinn fórnar auga sínu","Baldur er veginn"],"Eiðrofin eru vendipunktur. Sjá „Samningar sviknir“.","Siðferðileg hnignun"],
+["Hvernig deyr Baldur?",["Höður skýtur hann með mistilteini","Loki stingur hann","Fenrisúlfur gleypir hann","Hann drukknar"],"Dauði Baldurs boðar ragnarök.","Baldur"],
+["Hvert er viðlag Völuspár?",["„Vituð ér enn, eða hvað?“","„Deyr fé, deyja frændur“","„Heyr himna smiður“","„Ár var alda“"],"Völvan spyr hvort áheyrendur vilji vita meira.","Form"],
+["„Bræður munu berjast / og að bönum verðast …“ Hvað lýsir vísan?",["Siðrofi og upplausn fyrir ragnarök: skeggöld, skálmöld, vindöld, vargöld","Gullöld ásanna","Sköpun mannanna","Endurreisn heimsins"],"Frændur rjúfa sifjar áður en heimurinn ferst.","Ragnarök"],
+["Hver fellir Óðin í ragnarökum og hver hefnir hans?",["Fenrisúlfur; Víðar hefnir","Surtur; Þór hefnir","Miðgarðsormur; Baldur hefnir","Loki; Heimdallur hefnir"],"Víðar rekur hjör til hjarta úlfsins.","Ragnarök"],
+["Hvernig fer í viðureign Þórs og Miðgarðsorms?",["Þór drepur orminn en gengur níu fet og deyr af eitrinu","Ormurinn sleppur","Þór sigrar og lifir","Þeir sættast"],"Bæði falla.","Ragnarök"],
+["Hvað gerist eftir ragnarök?",["Jörð rís úr ægi iðjagræn og Baldur kemur aftur","Allt er eilíflega myrkt","Jötnar ríkja","Óðinn rís upp"],"Ný veröld með Gimlé þar sem dyggar dróttir búa.","Endurreisn"],
+["Undir hvaða bragarhætti er Völuspá?",["Fornyrðislagi","Ljóðahætti","Dróttkvæðum hætti","Runhendu"],"Átta línur í vísu, tvær áherslur í línu.","Form"],
+["Í hvaða handritum er Völuspá varðveitt?",["Konungsbók og Hauksbók (og brot í Snorra-Eddu)","Flateyjarbók eingöngu","Möðruvallabók","Skarðsbók"],"Hún er fyrsta kvæði Konungsbókar.","Varðveisla"]
+],
+5:[
+["Hver orti „Heyr himna smiður“?",["Kolbeinn Tumason","Hallgrímur Pétursson","Guðmundur Arason","Snorri Sturluson"],"Kolbeinn var höfðingi af ætt Ásbirninga í Skagafirði.","Höfundur"],
+["Hvenær er kvæðið talið ort?",["Skömmu fyrir dauða Kolbeins í Víðinesbardaga 1208","Um 1600","Við kristnitökuna 1000","Á 19. öld"],"Hann dó af steinshöggi í bardaganum.","Tilurð"],
+["Við hvern deildi Kolbeinn harðast?",["Guðmund Arason biskup á Hólum","Snorra Sturluson","Noregskonung","Gissur jarl"],"Deilur um vald kirkju og höfðingja.","Samhengi"],
+["Hvers konar kvæði er þetta?",["Bæn eða sálmur þar sem beðið er um miskunn Guðs","Níðkvæði","Erfikvæði um konung","Ástarljóð"],"Það er einn elsti sálmur á íslensku sem enn er sunginn.","Efni"],
+["Hver er „himna smiður“?",["Guð, skapari himins","Þór","Kolbeinn sjálfur","Smiður kirkjunnar"],"Þetta er kenning eða heiti fyrir Guð.","Myndmál"],
+["Hvaða formeinkenni hefur kvæðið?",["Bæði ljóðstafi og endarím","Aðeins endarím","Hvorki stuðla né rím","Ljóðahátt"],"Smiður/biður, mín/þín. Kristin áhrif á íslenskan kveðskap.","Form"],
+["„Eg em þrællinn þinn, / þú ert dróttinn minn.“ Hvaða afstöðu sýna línurnar?",["Auðmýkt og undirgefni fyrir Guði","Uppreisn gegn Guði","Hroka höfðingjans","Efa um trúna"],"Höfðinginn lýtur Guði.","Túlkun"],
+["Hver samdi þekktasta lagið við kvæðið?",["Þorkell Sigurbjörnsson","Jón Leifs","Sigvaldi Kaldalóns","Páll Ísólfsson"],"Lagið er frá 1973.","Viðtökur"]
+],
+6:[
+["Hvað eru heilagra manna sögur?",["Sögur um ævi og píslir dýrlinga, flestar þýddar úr latínu","Sögur um íslenska landnámsmenn","Riddarasögur","Konungasögur"],"Postulasögur og Maríu saga teljast til sama sviðs.","Skilgreining"],
+["Hvenær voru þær fyrst þýddar á íslensku?",["Á 12. öld, meðal elstu rita á íslensku","Á 16. öld","Á 19. öld","Á 14. öld eingöngu"],"Þær höfðu mikil áhrif á íslenska sagnaritun.","Aldur"],
+["Hver var tilgangur þeirra?",["Að uppfræða og gefa fordæmi um trú og dyggð","Að skemmta við hirð","Að skrá lög","Að kenna bragfræði"],"Þær voru m.a. lesnar á messudögum dýrlinganna.","Tilgangur"],
+["Hvað er píslarvottur?",["Sá sem líður dauða fyrir trú sína","Sá sem skrifar sögur","Prestur","Konungur sem tekur trú"],"Agnes er píslarvottur.","Hugtök"],
+["Hvers vegna neitaði Agnes að giftast syni höfðingjans?",["Hún var heitbundin Kristi","Hann var of fátækur","Hún var þegar gift","Faðir hennar bannaði það"],"Hún var ung rómversk mær, um 12–13 ára.","Agnes – söguþráður"],
+["Hvaða refsingu fékk Agnes fyrst?",["Hún var afklædd og send í hóruhús, en Guð verndaði hana","Hún var gerð útlæg","Hún var sett í fangelsi og gleymd","Hún var gefin öðrum manni"],"Hár hennar huldi hana og himneskt ljós umlukti hana.","Kraftaverk"],
+["Hvað gerðist þegar sonur höfðingjans reyndi að nálgast hana?",["Hann féll dauður en hún vakti hann upp með bæn","Hann tók trú","Hann flúði","Hann varð blindur ævilangt"],"Kraftaverkin sýna mátt trúarinnar.","Kraftaverk"],
+["Hvernig dó Agnes?",["Eldurinn vann ekki á henni og hún var vegin með sverði","Hún dó úr elli","Hún var grýtt","Hún drukknaði"],"Dauðinn er sigur hennar í augum sögunnar.","Agnes – endir"],
+["Hvaða tákn tengist Agnesi?",["Lamb (latína: agnus)","Lykill","Hjól","Dreki"],"Lambið táknar sakleysi og hreinleika.","Tákn"]
+],
+7:[
+["Um hvað fjalla hetjukvæði eddu?",["Germanskar hetjur, einkum Völsunga og Niflunga","Norræn goð","Íslenska landnámsmenn","Dýrlinga"],"Rætur þeirra liggja í þjóðflutningatímanum á 4.–6. öld.","Hetjukvæði"],
+["Hver er sögulega fyrirmynd Atla?",["Attila Húnakonungur (d. 453)","Karlamagnús","Ólafur Tryggvason","Þiðrekur af Bern"],"Búrgundar (Gjúkungar) féllu fyrir Húnum árið 437.","Sögulegur bakgrunnur"],
+["Hverja býður Atli til sín?",["Gunnar og Högna, bræður Guðrúnar","Sigurð og Brynhildi","Óðin og Loka","Hamði og Sörla"],"Atli vill ná Niflungaauðnum.","Söguþráður"],
+["Hvernig varar Guðrún bræður sína við?",["Hún sendir hring vafinn úlfshári","Hún skrifar þeim rúnir á staf","Hún sendir hrafn","Hún fer sjálf til þeirra"],"Úlfshárið táknar svik og hættu.","Söguþráður"],
+["Hvað krefst Gunnar áður en hann segir frá gullinu?",["Hjarta Högna, bróður síns","Hálfs ríkis Atla","Lausnar Guðrúnar","Sverðs Atla"],"Högni hló þegar hjartað var skorið úr honum.","Hetjuskapur"],
+["Af hverju vildi Gunnar sjá hjarta Högna?",["Þá vissi hann einn hvar gullið var og gat tryggt að Atli fengi það aldrei","Hann hataði bróður sinn","Hann vildi kaupa sér líf","Hann trúði ekki að Högni væri dauður"],"„Rín skal ráða rógmálmi skatna.“","Hetjuskapur"],
+["Hvernig deyr Gunnar?",["Í ormagarði, þar sem hann slær hörpu","Í bardaga","Á báli","Hann er hengdur"],"Hann mætir dauðanum óttalaus.","Söguþráður"],
+["Hvernig hefnir Guðrún bræðra sinna?",["Hún drepur syni sína og Atla, gefur Atla hjörtu þeirra að eta, drepur hann og brennir höllina","Hún flýr til Noregs","Hún eitrar fyrir Atla","Hún fær Sigurð til að drepa Atla"],"Ættarskylda við bræðurna vegur þyngra en hjúskapur og móðurhlutverk.","Hefnd"],
+["Hvaða gildi eru í forgrunni í Atlakviðu?",["Heiður, hugrekki andspænis dauða og hefndarskylda","Fyrirgefning og friður","Auðsöfnun","Kristin miskunn"],"Hetjan sigrar með því hvernig hún deyr.","Hetjuhugsjón"],
+["Hvað segir Konungsbók um uppruna Atlakviðu?",["Að hún sé „in grænlenska“","Að Snorri hafi ort hana","Að hún sé þýdd úr þýsku","Að hún sé frá 15. öld"],"Hún er engu að síður talin meðal elstu eddukvæða.","Varðveisla"]
+],
+8:[
+["Hvenær voru Íslendingasögur ritaðar?",["Einkum á 13. og 14. öld","Á landnámsöld","Á 17. öld","Á 11. öld"],"Atburðirnir sjálfir gerðust mun fyrr.","Ritunartími"],
+["Hvenær gerast flestar Íslendingasögur?",["Um 930–1030 (söguöld)","Á Sturlungaöld","Á 15. öld","Fyrir landnám"],"Bilið milli atburða og ritunar er 200–300 ár.","Söguöld"],
+["Hvað er vitað um höfunda þeirra?",["Flestir eru ókunnir","Þeir eru allir þekktir","Snorri skrifaði þær allar","Munkar í Noregi skrifuðu þær"],"Snorri hefur verið nefndur sem höfundur Egils sögu, en það er getgáta.","Höfundar"],
+["Hvað eru Íslendingasögur um það bil margar?",["Um 40","Um 5","Um 400","Nákvæmlega 12"],"Auk þeirra eru til fjölmargir þættir.","Fjöldi"],
+["Hvað einkennir frásagnarhátt þeirra?",["Hlutlæg frásögn; hugsanir birtast í orðum og verkum, ekki lýsingum sögumanns","Sögumaður lýsir tilfinningum ítarlega","Rímað mál","Fyrstu persónu frásögn"],"Úrdráttur og fá orð eru algeng.","Stíll"],
+["Til hvers eru ættartölur í sögunum?",["Til að staðsetja persónur í samfélaginu og tengja þær við áheyrendur","Til að lengja sögurnar","Til að skemmta","Þær eru seinni tíma viðbætur"],"Ætt skipti miklu máli fyrir heiður og stöðu.","Einkenni"],
+["Hver er lengsta Íslendingasagan?",["Brennu-Njáls saga","Hrafnkels saga","Gísla saga","Bandamanna saga"],"Njála er oft talin hátindur sagnaritunar.","Dæmi"],
+["Hvaða hlutverki gegna vísur í Íslendingasögum?",["Dróttkvæðar vísur eru lagðar persónum í munn og ljá frásögninni trúverðugleika","Þær eru allar eddukvæði","Þær eru ekki til í sögunum","Þær eru þýddar úr latínu"],"Skáldasögur eins og Egils saga byggja mikið á vísum.","Vísur"]
+],
+9:[
+["Hver stal hamri Þórs?",["Þrymur þursadróttinn","Loki","Fenrisúlfur","Útgarða-Loki"],"Hann faldi Mjölni átta röstum í jörðu.","Söguþráður"],
+["Hvað vildi Þrymur fá fyrir hamarinn?",["Freyju fyrir konu","Iðunni og eplin","Sól og mána","Gungni"],"Krafan minnir á borgarsmiðinn í „Samningum sviknum“.","Söguþráður"],
+["Hvernig brást Freyja við?",["Hún reiddist svo Brísingamen hrökk í sundur","Hún samþykkti strax","Hún grét gulli","Hún flúði til Vana"],"Hún vill ekki láta kalla sig „vergjarnasta“.","Freyja"],
+["Hver lagði til að Þór klæddist sem brúður?",["Heimdallur","Loki","Óðinn","Frigg"],"Þór óttast að Æsir kalli hann „argan“.","Ráðagerð"],
+["Hver fór með Þór sem ambátt?",["Loki","Heimdallur","Týr","Þjálfi"],"Loki er snjall og fljótur til svara.","Ráðagerð"],
+["Hvað át og drakk „brúðurin“?",["Einn uxa, átta laxa og þrjú sáld mjaðar","Eitt epli","Ekkert","Eitt brauð"],"Andstæðan við hæverska brúði er uppspretta gamansins.","Gaman"],
+["Hvernig útskýrði Loki átið og logandi augun?",["Freyja hefði hvorki etið né sofið átta nætur af löngun til Jötunheima","Freyja væri veik","Siður Vana","Brúðurin væri jötunn"],"Snjöll svör „ambáttarinnar“ eru stór þáttur í skopinu.","Gaman"],
+["Hvernig lýkur Þrymskviðu?",["Hamarinn er lagður í kné brúðar til vígslu og Þór drepur Þrym og ætt hans","Þór giftist Þrym","Freyja bjargar Þór","Loki svíkur Þór"],"„Svo kom Óðins sonur / endur að hamri.“","Endir"],
+["Hvað gerir Þrymskviðu að gamankvæði?",["Andstæður: karlmannlegasta goðið í brúðarkjól, og skopstæling á hetjukveðskap","Rímið","Lengdin","Að allir deyja"],"Hún hefur verið talin skopstæling (paródía) og jafnvel ung.","Gamanbókmenntir"],
+["Undir hvaða bragarhætti er Þrymskviða?",["Fornyrðislagi","Ljóðahætti","Dróttkvæðum hætti","Sonnettuformi"],"Eins og Völuspá.","Form"],
+["Hvað er skopstæling (paródía)?",["Eftirlíking af þekktu formi eða stíl í gamansömum tilgangi","Sorgarkvæði","Þýðing","Lofkvæði"],"Lokasenna og Bandamanna saga eru önnur dæmi um gaman í fornbókmenntum.","Gamanbókmenntir"]
+],
+10:[
+["Hvaðan komu fyrstu riddarasögurnar til Norðurlanda?",["Þær voru þýddar úr frönsku í Noregi á 13. öld að frumkvæði Hákonar gamla","Þær voru samdar á Íslandi á landnámsöld","Þær komu frá Rússlandi","Þær voru þýddar á 19. öld"],"Hirðin vildi kynnast evrópskri hirðmenningu.","Þýddar riddarasögur"],
+["Hver er talin fyrsta þýdda riddarasagan?",["Tristrams saga og Ísöndar (1226)","Sigurðar saga fóts","Njáls saga","Völsunga saga"],"Bróðir Róbert þýddi hana.","Þýddar riddarasögur"],
+["Hvað eru frumsamdar riddarasögur?",["Sögur samdar á Íslandi að fyrirmynd þýddra riddarasagna, einkum á 14.–15. öld","Þýðingar úr latínu","Íslendingasögur","Sögur um dýrlinga"],"Sögusviðið er oftast í útlöndum, með konungum, bardögum og ævintýrum.","Frumsamdar riddarasögur"],
+["Hvers konar saga er Sigurðar saga fóts?",["Stutt frumsamin íslensk riddarasaga","Íslendingasaga","Þýdd frönsk saga","Heilagra manna saga"],"Hún hefur verið talin dæmigerð fyrir greinina.","Sigurðar saga fóts"],
+["Um hverja er barist í Sigurðar sögu fóts?",["Signýju, dóttur Knúts konungs af Sjólandi","Ísönd","Brynhildi","Guðrúnu Gjúkadóttur"],"Ásmundur Húnakonungur festir sér hana meðan faðir hennar er fjarri.","Söguþráður"],
+["Hvaða meginminni er í sögunni?",["Bónorðsför og fóstbræðralag","Hefnd fyrir föðurvíg","Kristniboð","Landnám"],"Hetjan vinnur brúðina með aðstoð fóstbróður.","Minni"],
+["Hvernig er samband Sigurðar og Ásmundar?",["Þeir byrja sem keppinautar en verða fóstbræður og Ásmundur lætur Signýju af hendi","Þeir eru bræður frá upphafi","Ásmundur drepur Sigurð","Þeir hittast aldrei"],"Það óvenjulega er að fóstbræðurnir keppa fyrst um sömu konu.","Söguþráður"],
+["Hvaða framhaldslíf fékk sagan?",["Ortar voru út af henni rímur og færeyskur danskvæði","Hún gleymdist strax","Hún var bönnuð","Hún var þýdd á latínu"],"Rímur voru vinsælasta skáldskaparformið á síðmiðöldum.","Viðtökur"]
+],
+11:[
+["Hvað bauðst smiðurinn til að gera fyrir æsi?",["Reisa borg (virki) um Ásgarð gegn jötnum","Smíða Mjölni","Byggja Valhöll","Smíða skipið Skíðblaðni"],"Sagan er í Gylfaginningu Snorra-Eddu.","Söguþráður"],
+["Hvað vildi smiðurinn fá að launum?",["Freyju, sól og mána","Gull og hringa","Hamar Þórs","Sæti í Valhöll"],"Gjaldið hefði svipt heiminn ljósi og fegurð.","Söguþráður"],
+["Hvaða skilyrði settu æsir?",["Að ljúka verkinu á einum vetri og fá aðeins hjálp hestsins Svaðilfara","Að vinna aðeins á nóttu","Að nota engin verkfæri","Að ljúka á einni viku"],"Æsir töldu verkið ógerlegt.","Söguþráður"],
+["Hver réð ásum til að ganga að samningnum?",["Loki","Óðinn","Heimdallur","Freyr"],"Þegar illa fór kröfðust æsir að Loki leysti málið.","Persónur"],
+["Hvernig tafði Loki smiðinn?",["Hann brá sér í merarlíki og lokkaði Svaðilfara burt","Hann stal verkfærunum","Hann kveikti í borginni","Hann sendi Þór"],"Án hestsins gat smiðurinn ekki lokið verkinu.","Söguþráður"],
+["Hvað leiddi af þessu?",["Loki ól Sleipni, áttfættan hest Óðins","Freyja giftist smiðnum","Sól hvarf","Fenrisúlfur fæddist"],"Sleipnir verður besti hestur goða og manna.","Afleiðingar"],
+["Hvernig fór fyrir smiðnum?",["Þór drap hann með Mjölni þótt æsir hefðu svarið honum grið","Hann fékk launin","Hann varð að steini","Hann flúði"],"Æsir rufu því eiða sína.","Svikin"],
+["Hvaða vísa í Völuspá vísar til þessara svika?",["„Á gengust eiðar, / orð og særi …“","„Hljóðs bið eg allar …“","„Ask veit eg standa …“","„Sér hún upp koma …“"],"Í Völuspá er eiðrofið hluti af siðferðilegri hnignun goðanna.","Tengsl við Völuspá"],
+["Hvers vegna skipta svikin máli í heimsmynd Völuspár?",["Þau sýna að goðin sjálf brjóta grið og siðgæði hnignar, sem leiðir að ragnarökum","Þau sýna að æsir eru óskeikulir","Þau tryggja eilífan frið","Þau skipta engu máli"],"Upphaf siðrofs: fyrst stríð Ása og Vana, síðan eiðrof, síðan dauði Baldurs.","Tengsl við Völuspá"]
+],
+12:[
+["Hverjir drápu otrinn?",["Óðinn, Hænir og Loki; Loki kastaði steininum","Sigurður og Reginn","Þór og Loki","Fáfnir"],"Otrinn sat við foss og át lax.","Söguþráður"],
+["Hver var otrinn í raun?",["Otur, sonur Hreiðmars og bróðir Fáfnis og Regins","Dvergurinn Andvari","Loki í dulargervi","Jötunn"],"Þess vegna kröfðust Hreiðmar og synir hans bóta.","Persónur"],
+["Hvert var gjaldið (oturgjöldin)?",["Að fylla otursbelginn gulli og hylja hann að utan","Að gefa Freyju","Hringurinn Draupnir","Hálft Ásgarð"],"Þess vegna er gull kallað „oturgjöld“ í kenningum.","Kenningar"],
+["Hvaðan fékk Loki gullið?",["Frá dvergnum Andvara, sem var í geddulíki í fossi","Úr Valhöll","Frá Freyju","Úr haugi Fáfnis"],"Loki veiddi hann í net Ránar.","Söguþráður"],
+["Hvað gerði Andvari þegar Loki tók síðasta hringinn?",["Hann lagði á hann bölvun: hringurinn skyldi verða hverjum eiganda að bana","Hann gaf hann með glöðu geði","Hann drap Loka","Hann flúði"],"Hringurinn heitir Andvaranaut.","Bölvunin"],
+["Af hverju varð Óðinn að láta hringinn af hendi?",["Eitt granahár stóð út og hringurinn var lagður yfir það","Hreiðmar heimtaði hann sérstaklega","Loki stal honum","Hann týndist"],"Þannig fluttist bölvunin til nýrra eigenda.","Bölvunin"],
+["Hvað gerði Fáfnir við gullið?",["Hann drap föður sinn, lagðist á gullið og varð að ormi","Hann gaf Regin helminginn","Hann sökkti því í Rín","Hann gaf það ásum"],"Sigurður Fáfnisbani drepur hann síðar.","Framhald"],
+["Hvernig tengjast Oturgjöld Atlakviðu?",["Sama bölvaða gull kemst til Gjúkunga og leiðir til dauða Gunnars og Högna hjá Atla","Engin tengsl","Atli drap otrinn","Guðrún er dóttir Hreiðmars"],"Gullið er rauði þráðurinn í Völsunga- og Niflungasögnum.","Tengsl við Atlakviðu"],
+["Hvaða minni gengur í gegnum söguna frá otrinum til Atla?",["Bölvað gull veldur dauða og ættarvígum hjá hverjum eiganda","Ást sigrar allt","Goðin bjarga hetjunum","Gull færir hamingju"],"Gunnar sekkur gullinu í Rín frekar en að Atli fái það.","Tengsl við Atlakviðu"]
+]
+};
+
+const Q2={
+1:[
+["Hvaða kvæði stendur fyrst í Konungsbók eddukvæða?",["Völuspá","Hávamál","Þrymskviða","Grímnismál"],"Völuspá er fremst og Hávamál koma næst.","Konungsbók"],
+["Hvert af þessu er EKKI bragarháttur eddukvæða?",["Dróttkvæður háttur","Fornyrðislag","Ljóðaháttur","Málaháttur"],"Dróttkvæður háttur er háttur dróttkvæða (skáldakvæða), ekki eddukvæða.","Bragarhættir"],
+["Hvað skilur málahátt helst frá fornyrðislagi?",["Línur málaháttar eru lengri, oftast fimm atkvæði eða fleiri","Málaháttur er rímaður","Málaháttur hefur engar ljóðstafi","Málaháttur hefur sjálfstæðar heillínur"],"Að öðru leyti er uppbyggingin svipuð.","Bragarhættir"],
+["Hvað kallast fyrsti hluti Hávamála, um hegðun gesta og almenn hyggindi?",["Gestaþáttur","Loddfáfnismál","Rúnatal","Ljóðatal"],"Aðrir hlutar eru m.a. ástarævintýri Óðins, Loddfáfnismál, Rúnatal og Ljóðatal.","Hlutar Hávamála"],
+["Hávamál 15: „Þagalt og hugalt / skyli þjóðans barn …“ Hvaða kröfur eru gerðar til höfðingjabarns?",["Að vera þögult, hugsandi og vígdjarft, og glatt til dauðadags","Að vera málgefið og skemmtilegt","Að forðast bardaga","Að safna auði"],"„glaður og reifur / skyli gumna hver, / uns sinn bíður bana.“","Hetjuhugsjón"],
+["Hávamál 16: Hverju trúir ósnjall (huglaus) maður?",["Að hann lifi að eilífu ef hann forðast bardaga, en ellin gefur honum engan frið","Að goðin verndi hann","Að auður kaupi honum líf","Að vinir hans hefni hans"],"„en elli gefur / honum engi frið, / þótt honum geirar gefi.“","Hetjuhugsjón"],
+["Hávamál 18: „Sá einn veit / er víða ratar …“ Hvað veit sá sem víða hefur farið?",["Hvernig geði hvers manns er stýrt, þ.e. hann hefur mannþekkingu","Hvar gull er falið","Hvenær ragnarök verða","Allar rúnir"],"Reynsla af ferðalögum gefur skilning á fólki.","Vit og reynsla"],
+["Hávamál 27: Af hverju er best að ósnotur maður þegi í fjölmenni?",["Enginn veit að hann kann ekki neitt nema hann mæli of margt","Það er kurteisi","Hann gæti móðgað konunginn","Þögn er heilög"],"Heimskan kemur upp um sig þegar menn tala of mikið.","Vit og heimska"],
+["Hávamál 34: Hvað segir vísan um leiðina til vinar?",["Krókurinn er mikill til ills vinar þótt hann búi við götu, en beinar leiðir liggja til góðs vinar þótt hann búi fjarri","Allir vinir búa nærri","Aldrei skal heimsækja vin óboðinn","Langt er til allra vina"],"„til góðs vinar / liggja gagnvegir, / þótt hann sé firr farinn.“","Vinátta"],
+["Hávamál 44: Hvernig á að rækta vináttu við þann sem maður treystir vel?",["Blanda geði við hann, skiptast á gjöfum og heimsækja hann oft","Gefa honum aldrei neitt","Láta hann alltaf koma til sín","Biðja hann um lán"],"„geði skaltu við þann blanda / og gjöfum skipta, / fara að finna oft.“","Vinátta"],
+["Hávamál 50: „Hrörnar þöll / sú er stendur þorpi á …“ Hver er líkingin?",["Maður sem enginn elskar visnar eins og tré á berangri sem hvorki börkur né barr skýlir","Gamalt tré gefur bestan við","Tré og menn deyja jafnt","Þorpið verður að verja trén"],"„svo er maður / sá er manngi ann. / Hvað skal hann lengi lifa?“","Einsemd"],
+["Hávamál 57: „Brandur af brandi / brennur …“ Hvað lærir maður af líkingunni?",["Maður verður kunnur og vitur af samræðum við aðra en heimskur af einangrun","Eldur er hættulegur","Brennur eru refsing","Ætt kviknar af ætt"],"„maður af manni / verður að máli kuður, / en til dælskur af dul.“","Vit og samfélag"],
+["Hver er munurinn á Hávamálum 76 og 77?",["76 segir að góður orðstír deyi aldrei; 77 að dómurinn um hvern dauðan mann deyi aldrei","Enginn munur","77 fjallar um auð","76 fjallar um goðin"],"77 er víðari: dómurinn lifir, hvort sem hann er góður eða slæmur.","Orðstír"],
+["Hávamál 28: „Fróður sá þykist / er fregna kann / og segja ið sama.“ Hvað er metið?",["Að kunna bæði að spyrja og að segja frá","Að þegja alltaf","Að kunna rúnir","Að eiga margar bækur"],"Fróðleikur felst í samræðu.","Vit og samfélag"]
+],
+2:[
+["Hvar og hjá hverjum voru lögin skráð veturinn 1117–1118?",["Á Breiðabólstað í Vesturhópi hjá Hafliða Mássyni","Á Þingvöllum hjá lögsögumanni","Í Skálholti hjá Gissuri biskupi","Á Hólum hjá Jóni Ögmundssyni"],"Ritið hefur verið kallað Hafliðaskrá.","Hafliðaskrá"],
+["„En hvatki er missagt er í fræðum þessum, þá er skylt að hafa það heldur er sannara reynist.“ Hver skrifaði þetta?",["Ari fróði í Íslendingabók","Snorri Sturluson í Heimskringlu","Sturla Þórðarson","Höfundur Fyrstu málfræðiritgerðarinnar"],"Orðin lýsa gagnrýnni afstöðu Ara til heimilda.","Ari fróði"],
+["Hvað einkennir Ara fróða sem sagnaritara?",["Hann nafngreinir heimildarmenn sína og leitast við að hafa áreiðanlegar heimildir","Hann skáldar óhikað","Hann skrifar á latínu","Hann vitnar aðeins í Biblíuna"],"Hann nefnir t.d. Teit Ísleifsson og Hall í Haukadal.","Ari fróði"],
+["Á hvaða máli er talið að Sæmundur fróði hafi skrifað?",["Latínu","Íslensku","Grísku","Dönsku"],"Ari er því talinn fyrstur til að skrifa sagnarit á íslensku.","Upphaf ritunar"],
+["Frá hvaða tíma eru elstu varðveittu íslensku handritin?",["Seinni hluta 12. aldar","Landnámsöld","10. öld","16. öld"],"Brot frá um 1150–1200 eru elst.","Aldur handrita"],
+["Hvaða skref eru í réttri röð í vinnslu bókfells?",["Bleyta skinnið, skafa hárin af, þenja það á grind og þurrka, skafa slétt","Þurrka, lita, skrifa, bleyta","Sauma, binda, skafa, bleyta","Skrifa fyrst, verka svo"],"Verkunin tók langan tíma og krafðist kunnáttu.","Bókfell"],
+["Af hverju voru bækur svo dýrmætar á miðöldum?",["Í eina stóra bók þurfti skinn af tugum eða hundruðum kálfa og mikla sérhæfða vinnu","Pappír var dýr innfluttur","Konungur skattlagði bækur","Blekið var úr gulli"],"Flateyjarbók er t.d. sögð gerð úr um 113 kálfskinnum.","Bókfell"],
+["Hvaða rit segir frá landnámi og landnámsmönnum?",["Landnámabók","Sturlunga","Konungsbók","Hauksbók eingöngu"],"Ari fróði er talinn hafa átt þátt í elstu gerð hennar.","Sagnarit"],
+["Til hvers voru stórir og litaðir upphafsstafir notaðir í handritum?",["Til að skreyta og auðvelda lesanda að rata um textann","Til að sýna hver skrifaði","Til að spara skinn","Til að fela villur"],"Oft voru þeir rauðir eða í mörgum litum.","Bókagerð"]
+],
+3:[
+["Hvaða tímabil spanna sögur Sturlungu um það bil?",["Um 1117–1264","Um 870–930","Um 930–1030","Um 1400–1550"],"Frá Þorgils sögu og Hafliða til loka þjóðveldis.","Tímabil"],
+["Hver var Sturla Þórðarson?",["Bróðursonur Snorra Sturlusonar, lögmaður og sjálfur þátttakandi í atburðunum","Sonur Gissurar jarls","Ábóti á Þingeyrum","Noregskonungur"],"Hann skrifaði Íslendinga sögu, stærsta hluta Sturlungu.","Höfundar"],
+["Hvað gerðist á Örlygsstöðum 1238?",["Stærsta orrusta Íslandssögunnar: Sighvatur Sturluson og Sturla sonur hans féllu fyrir Gissuri og Kolbeini unga","Gamli sáttmáli var gerður","Snorri var veginn","Flugumýri brann"],"Um 3000 manns tóku þátt.","Atburðir"],
+["Hvað gerðist á Flugumýri 1253?",["Óvinir brenndu bæinn í brúðkaupsveislu; Gissur Þorvaldsson bjargaðist í sýrukeri en synir hans fórust","Snorri var veginn í kjallara","Gissur var gerður jarl","Biskup var kjörinn"],"Ein frægasta frásögn Sturlungu.","Atburðir"],
+["Hvað skilur samtíðarsögur einkum frá Íslendingasögum?",["Stutt bil er milli atburða og ritunar og höfundar þekktu oft sjálfir til","Samtíðarsögur eru í bundnu máli","Þær gerast í útlöndum","Þær eru þýddar"],"Í Íslendingasögum eru 200–300 ár á milli.","Samtíðarsögur"],
+["Um hvað fjallar Haukdæla þáttur einkum?",["Ættir og upphaf Haukdæla, frá Ketilbirni gamla, Gissuri hvíta og Teiti","Bardaga Sturlunga","Kristniboð í Noregi","Riddara í Frakklandi"],"Hann tengir Haukdæli við helstu menn kristni og lærdóms.","Haukdæla þáttur"],
+["Hver var fyrsti biskup Íslands og hvernig tengdist hann Haukdælum?",["Ísleifur Gissurarson, sonur Gissurar hvíta og faðir Teits","Jón Ögmundsson, fóstri Ara","Þorlákur helgi, sonur Ketilbjarnar","Guðmundur Arason, afi Gissurar jarls"],"Ísleifur var vígður biskup 1056.","Haukdælir"],
+["Fyrir hvað er Gissur Ísleifsson biskup einkum þekktur?",["Að koma á tíundarlögum (1096/97) og gefa Skálholt undir biskupsstól","Að skrifa Íslendingabók","Að berjast á Örlygsstöðum","Að yrkja Heyr himna smiður"],"Hann var bróðir Teits í Haukadal.","Haukdælir"],
+["Af hverju var Haukadalur mikilvægur í sögu íslenskrar menntunar?",["Þar var lærdómssetur; Ari fróði ólst þar upp hjá Halli og Teiti","Þar var fyrsta prentsmiðjan","Þar var Alþingi háð","Þar var Konungsbók skrifuð"],"Ari kallar Teit „fóstra“ sinn.","Haukadalur"]
+],
+4:[
+["„Ár var alda / það er Ýmir byggði, / vara sandur né sær …“ Hvað er lýst?",["Tóminu áður en heimurinn var skapaður","Ragnarökum","Iðavelli","Endurreisn heimsins"],"Hvorki var jörð né himinn, aðeins ginnungagap.","Sköpun"],
+["Hvað gaf Óðinn Aski og Emblu?",["Önd (andardrátt, líf)","Óð (vit)","Lá (blóð, hold)","Litu góða"],"„Önd gaf Óðinn, / óð gaf Hænir, / lá gaf Lóður / og litu góða.“","Askur og Embla"],
+["Hvað gerðu æsir á Iðavelli og hvað batt enda á það?",["Smíðuðu, hlóðu hörga og tefldu glaðir þar til þrjár þursameyjar komu","Börðust við Vani þar til Baldur dó","Bjuggu til menn þar til Loki kom","Sváfu þar til Heimdallur blés"],"Gullöldin endar með komu jötunmeyjanna.","Gullöld"],
+["Hvað var gert við Gullveigu?",["Hún var stungin geirum og brennd þrisvar en lifði samt","Hún var gefin jötnum","Hún varð að gulli","Henni var útskúfað til Heljar"],"Atburðurinn leiðir til fyrsta stríðsins, milli Ása og Vana.","Vanastríð"],
+["Hvernig hófst fyrsta stríð í heimi samkvæmt Völuspá?",["Óðinn skaut spjóti yfir fylkingu óvinanna","Þór kastaði hamri","Loki drap Baldur","Vanir rufu borgarvegginn fyrst"],"„Fleygði Óðinn / og í fólk um skaut.“","Vanastríð"],
+["Hvar hefur Óðinn falið auga sitt?",["Í Mímisbrunni","Í Urðarbrunni","Í Valhöll","Undir Yggdrasli"],"Hann gaf auga sitt fyrir visku.","Óðinn"],
+["Hver situr hjá Loka bundnum?",["Sigyn, kona hans","Angurboða","Hel","Frigg"],"„þar situr Sigyn / þeygi um sínum / ver vel glýjuð.“","Loki"],
+["Hvaða annað stef endurtekst í Völuspá, auk „Vituð ér enn, eða hvað?“",["„Geyr nú Garmur mjög / fyr Gnipahelli“","„Deyr fé, deyja frændur“","„Heyr himna smiður“","„Ár var alda“"],"Stefið boðar að ragnarök nálgist.","Form"],
+["Hver kemur úr suðri með eldi og við hvern berst Freyr?",["Surtur; Freyr berst við hann","Hrymur; Freyr berst við Loka","Fenrir; Freyr berst við hann","Garmur; Týr berst við hann"],"Freyr fellur fyrir Surti.","Ragnarök"],
+["Hver blæs í Gjallarhorn?",["Heimdallur","Óðinn","Bragi","Víðar"],"Hornið boðar upphaf ragnaraka.","Ragnarök"],
+["Hvaða mynd er í lok Völuspár?",["Níðhöggur flýgur með nái í fjöðrum og völvan sekkur","Baldur situr í hásæti","Sól rís yfir Gimlé","Óðinn hlær"],"Þessi tvíræði endir hefur verið túlkaður á ýmsa vegu.","Endir"],
+["Hvaða vísa (aðeins í Hauksbók) hefur verið túlkuð sem kristin áhrif?",["„Þá kemur inn ríki / að regindómi …“","„Hljóðs bið eg allar …“","„Bræður munu berjast …“","„Ask veit eg standa …“"],"„Hinn ríki“ hefur verið talinn Kristur.","Kristin áhrif"],
+["Hvaða röð atburða er rétt?",["Sköpun → gullöld → Vanastríð → dauði Baldurs → ragnarök → ný jörð","Ragnarök → sköpun → dauði Baldurs","Dauði Baldurs → Vanastríð → gullöld","Ný jörð → Vanastríð → sköpun"],"Völuspá fylgir tímaröð frá upphafi til endaloka og nýs upphafs.","Bygging kvæðisins"]
+],
+5:[
+["Af hvaða höfðingjaætt var Kolbeinn Tumason?",["Ásbirningum","Haukdælum","Sturlungum","Oddaverjum"],"Ásbirningar réðu í Skagafirði.","Höfundur"],
+["Hvernig var samband Kolbeins og Guðmundar Arasonar í upphafi?",["Kolbeinn studdi kjör Guðmundar til biskups 1203 en varð síðan andstæðingur hans","Þeir voru alltaf óvinir","Guðmundur var bróðir hans","Þeir hittust aldrei"],"Kolbeinn vænti áhrifa á biskupinn sem urðu ekki.","Samhengi"],
+["Hvernig dó Kolbeinn?",["Hann fékk stein í höfuðið í Víðinesbardaga 1208","Hann var brenndur inni","Hann drukknaði","Hann dó í elli"],"Víðines er í Hjaltadal, skammt frá Hólum.","Tilurð"],
+["Hvaða mynd er orðið „Heyr“ í upphafi kvæðisins?",["Boðháttur: ákall til Guðs","Nafnorð","Þátíð","Lýsingarorð"],"Kvæðið hefst sem bein bæn.","Málfar"],
+["Hvað merkir „mildingur“ í „Gæt þú, mildingur, mín“?",["Guð; orðið er gamalt heiti um gjafmildan höfðingja","Kolbeinn sjálfur","Prestur","Engill"],"Veraldlegt skáldamál er notað um Guð.","Myndmál"],
+["Hvað er sérstakt við form kvæðisins í íslenskri bókmenntasögu?",["Það sameinar fornan ljóðstafasetningu og endarím, sem varð algengt í kristnum kveðskap","Það er fyrsta kvæði undir ljóðahætti","Það er órímað","Það er undir dróttkvæðum hætti"],"Endarím í línupörum: smiður/biður, mín/þín.","Form"],
+["„komi mjúk til mín / miskunnin þín.“ Um hvað biður skáldið?",["Miskunn Guðs","Sigur í bardaga","Auð","Langlífi"],"Bæn um náð frá höfðingja sem gengur til bardaga.","Efni"],
+["Hvað segir kvæðið um samband manns og Guðs?",["Maðurinn er þræll og Guð drottinn; maðurinn er algerlega háður miskunn hans","Þeir eru jafningjar","Guð þarfnast mannsins","Guð er fjarlægur og áhugalaus"],"„Eg em þrællinn þinn, / þú ert dróttinn minn.“","Túlkun"]
+],
+6:[
+["Hver er munurinn á píslarvotti og játara?",["Píslarvottur deyr fyrir trúna; játari er dýrlingur sem dó ekki píslardauða","Enginn munur","Játari er prestur","Píslarvottur er alltaf konungur"],"Agnes er píslarvottur.","Hugtök"],
+["Hvenær er Agnes talin hafa dáið?",["Í ofsóknum gegn kristnum mönnum í Róm um 300","Á 12. öld","Við kristnitökuna á Íslandi","Á 1. öld"],"Hún varð einn þekktasti kvendýrlingur kirkjunnar.","Samhengi"],
+["Hvað einkennir málfar þýddra helgisagna?",["Lærður stíll með latneskum áhrifum, t.d. löngum setningum og lýsingarhætti nútíðar","Knappur stíll Íslendingasagna","Dróttkvæðar vísur","Mikið slangur"],"Stundum kallaður lærður stíll eða skrúðstíll.","Stíll"],
+["Hvað fylgir nær alltaf frásögn helgisögu?",["Kraftaverk sem sanna heilagleika dýrlingsins","Hefndarvíg","Ástarævintýri","Ættartölur Íslendinga"],"Kraftaverk í lífi og eftir dauða eru einkenni greinarinnar.","Bygging"],
+["Hvernig svarar Agnes biðli sínum?",["Hún segist þegar heitbundin öðrum og göfugri elskhuga, Kristi","Hún segist of ung","Hún segist elska annan Rómverja","Hún segir ekkert"],"Hún lýsir Kristi sem brúðguma sínum.","Agnes"],
+["Hver var faðir biðilsins?",["Borgarstjóri (landstjóri) Rómar","Keisarinn","Biskup","Kaupmaður"],"Vald hans gerir ofsóknina mögulega.","Persónur"],
+["Hvaða dyggðir eru dregnar fram í Agnesar sögu?",["Skírlífi og staðföst trú","Hugrekki í bardaga","Auðsöfnun","Hefndarskylda"],"Hún var fyrirmynd, ekki síst ungra kvenna.","Boðskapur"],
+["Hvaða áhrif er talið að helgisögur hafi haft á íslenska sagnaritun?",["Þær kenndu Íslendingum að segja langar sögur í lausu máli á móðurmálinu","Engin áhrif","Þær komu í veg fyrir sagnaritun","Þær voru aðeins á latínu"],"Þær voru meðal fyrstu langra prósarita á íslensku.","Bókmenntasaga"],
+["Hvað gerðist þegar átti að brenna Agnesi?",["Eldurinn skiptist og vann ekki á henni","Hún dó strax","Rigning slökkti hann","Hún flúði"],"Hún var síðan vegin með sverði.","Kraftaverk"]
+],
+7:[
+["Hver flytur boð Atla til Gjúkunga?",["Knéfröður","Hjalli","Vingi","Erpur"],"Hann býður þeim gjafir og lönd.","Persónur"],
+["Hvernig þekkti Gunnar að fyrsta hjartað var ekki Högna?",["Það skalf; það var hjarta Hjalla hins huglausa","Það var of stórt","Það var svart","Högni hafði merkt það"],"Hjarta Högna skalf ekki: „bifðist þá lítt“.","Hetjuskapur"],
+["Hvað merkir „rógmálmur“ í „Rín skal ráða / rógmálmi skatna“?",["Gull, málmurinn sem veldur deilum","Járn í vopnum","Silfur Atla","Eir í hjálmum"],"Gullið veldur rógi og vígum.","Kenningar"],
+["Hver er Guðrún Gjúkadóttir?",["Systir Gunnars og Högna, ekkja Sigurðar Fáfnisbana og kona Atla","Dóttir Atla","Valkyrja","Kona Gunnars"],"Hún er í miðju ættarátaka.","Persónur"],
+["Hvaða bragarháttur er á Atlakviðu?",["Fornyrðislag blandað málaháttarlínum","Hreinn ljóðaháttur","Dróttkvæður háttur","Runhenda"],"Hátturinn er óreglulegur, sem bendir til forns uppruna.","Form"],
+["Hvað einkennir stíl Atlakviðu?",["Knappur, fornlegur og þéttur stíll með torræðum orðum","Langar lýsingar og endarím","Gamansamur tónn","Kristilegt myndmál"],"Hún er talin meðal elstu eddukvæða.","Stíll"],
+["Hvaða hvöt rekur Atla til að bjóða mágum sínum?",["Ágirnd: hann vill ná Niflungaauðnum","Ást á Guðrúnu","Ótti við Gjúkunga","Kristin trú"],"Hann er andstæða hetjanna.","Persónur"],
+["Hvað segir Guðrún Atla eftir að hann hefur etið?",["Að hann hafi etið hjörtu sona sinna","Að Gunnar lifi","Að hún sé barnshafandi","Að gullið sé í Rín"],"Hryllingurinn er hámark hefndarinnar.","Hefnd"],
+["Hvernig skilar sér hetjuhugsjónin í dauða Gunnars og Högna?",["Þeir sigra Atla siðferðilega með því að deyja óttalausir og leyna gullinu","Þeir flýja og lifa","Þeir gefast upp og játa","Þeir drepa Atla"],"Ósigur í verki en sigur í heiðri.","Hetjuhugsjón"],
+["Hvenær var sögulegur bakgrunnur Atlakviðu?",["Á þjóðflutningatímanum, 4.–6. öld","Á víkingaöld","Á Sturlungaöld","Í fornöld Grikkja"],"Búrgundar féllu fyrir Húnum árið 437.","Sögulegur bakgrunnur"]
+],
+8:[
+["Hvað segir sagnfestukenningin?",["Að sögurnar hafi varðveist í munnlegri geymd og verið skráðar nokkurn veginn eins og þær voru sagðar","Að höfundar hafi samið sögurnar frá grunni","Að sögurnar séu þýddar","Að sögurnar séu allar ósannar"],"Andstæðan er bókfestukenningin.","Kenningar"],
+["Hvað segir bókfestukenningin?",["Að sögurnar séu verk höfunda sem unnu úr munnlegum og skriflegum heimildum og sköpuðu listaverk","Að sögurnar séu orðréttar munnmælasögur","Að Ari fróði hafi skrifað þær allar","Að þær séu þýddar úr latínu"],"Íslenski skólinn (m.a. Sigurður Nordal) hélt henni fram.","Kenningar"],
+["Hvað kallast það stílbragð að segja minna en átt er við?",["Úrdráttur","Ýkjur","Endurtekning","Viðlag"],"T.d. særður maður sem segir að sárið sé „ekki mikið“.","Stíll"],
+["Hvaða hlutverki gegna draumar og spár oft?",["Þeir eru fyrirboðar sem byggja upp spennu og örlagatrú","Þeir eru skraut án merkingar","Þeir leysa allar flækjur","Þeir eru gamanmál"],"Áheyrandinn veit oft hvað verður, en ekki hvernig.","Frásagnartækni"],
+["Hvað er „þáttur“?",["Stutt frásögn, oft sjálfstæð eða felld inn í lengri sögu","Kafli í lögbók","Bragarháttur","Ættartala"],"T.d. Haukdæla þáttur og Íslendingaþættir.","Hugtök"],
+["Er hlutlæg frásögn sagnanna það sama og hlutleysi?",["Nei, höfundur stýrir samúð lesenda með vali, röðun og orðum persóna","Já, höfundar taka aldrei afstöðu","Já, sögurnar eru alltaf sannar","Nei, því höfundar lýsa skoðunum sínum beint"],"Hlutlægur stíll getur verið mjög áhrifaríkur.","Stíll"],
+["Hvert er algengt meginþema Íslendingasagna?",["Sæmd og hefnd","Kristniboð eingöngu","Ástir við hirð","Ferðir til tunglsins"],"Deilur og lausn þeirra eru drifkraftur sagnanna.","Efni"],
+["Hvaða hlutverki gegnir útlitslýsing persóna?",["Hún gefur oft vísbendingu um eðli þeirra og örlög","Hún er alltaf hlutlaus","Hún er aldrei til staðar","Hún er aðeins um klæði"],"T.d. lýsingar Hallgerðar og Gunnars í Njálu.","Persónulýsingar"]
+],
+9:[
+["Hver fór fyrst til Jötunheima að leita hamarsins og hvernig?",["Loki, í fjaðurham Freyju","Þór, í kerru sinni","Heimdallur, á Gulltoppi","Óðinn, á Sleipni"],"Fjaðurhamurinn gerir honum kleift að fljúga.","Söguþráður"],
+["Hvað var Þrymur að gera þegar Loki kom?",["Snúa gullbönd á hunda sína og jafna mön á hestum sínum","Sofa","Éta uxa","Smíða hamar"],"Myndin sýnir sjálfumglaðan jötun.","Persónulýsing"],
+["Hve djúpt faldi Þrymur hamarinn?",["Átta röstum fyrir neðan jörð","Í hafinu","Undir rúmi sínu","Á fjallstindi"],"Talan átta endurtekst í kvæðinu.","Söguþráður"],
+["Hvað merkir það að Þór óttist að vera kallaður „argur“?",["Ókarlmannlegur, sem var mikil smán","Reiður","Latur","Heimskur"],"Grunnur gamansins: sterkasta karlmannsímyndin í brúðarkjól.","Gaman"],
+["Hver fór verst út úr endalokunum fyrir utan Þrym?",["Systir Þryms, sem bað um brúðfé og fékk högg í staðinn","Freyja","Loki","Heimdallur"],"„hún skell um hlaut / fyr skillinga.“","Endir"],
+["Hvaða stílbragð er áberandi í Þrymskviðu?",["Endurtekningar heilla vísuhelminga","Endarím","Margar torræðar kenningar","Fyrstu persónu frásögn"],"Endurtekningin minnir á þjóðkvæði og eykur spennu.","Stíll"],
+["Hvað er sérstakt við söguna af Þrymi miðað við Snorra-Eddu?",["Hana er hvergi að finna í Snorra-Eddu","Snorri segir hana ítarlegast","Hún er aðeins í Snorra-Eddu","Snorri orti kvæðið"],"Það er ein ástæða þess að margir telja kvæðið ungt.","Aldur"],
+["Af hverju telja sumir fræðimenn Þrymskviðu unga, jafnvel frá 13. öld?",["Vegna gamansams og skopstælandi tóns, málfars og fjarveru í Snorra-Eddu","Vegna þess að hún er rímuð","Vegna þess að hún er á latínu","Vegna þess að höfundurinn er þekktur"],"Aðrir telja hana forna. Málið er umdeilt.","Aldur"],
+["Hvaða gamanbrögð nota gamanbókmenntir oftast?",["Ýkjur, hlutverkaskipti og kaldhæðni","Harmleik og dauða","Langar ættartölur","Lærðar tilvitnanir"],"Í Þrymskviðu fara öll þrjú saman.","Gamanbókmenntir"],
+["Hver var tilgangurinn með því að leggja Mjölni í kné brúðar?",["Að vígja brúðina, samkvæmt siðum","Að gefa henni hann","Að prófa styrk hennar","Að fela hann"],"Siðurinn verður Þrymi að falli.","Söguþráður"]
+],
+10:[
+["Hvaða franska skáld samdi fyrirmyndir margra þýddra riddarasagna?",["Chrétien de Troyes","Dante","Chaucer","Petrarca"],"T.d. Ívens saga, Erex saga og Parcevals saga.","Þýddar riddarasögur"],
+["Hvaða saga af þessum er EKKI þýdd?",["Sigurðar saga fóts","Ívens saga","Erex saga","Tristrams saga og Ísöndar"],"Sigurðar saga fóts er frumsamin á íslensku.","Flokkun"],
+["Hvaða heiti hafa frumsamdar riddarasögur stundum fengið?",["Lygisögur","Samtíðarsögur","Konungasögur","Biskupasögur"],"Heitið vísar til ýkna og ævintýra.","Hugtök"],
+["Hvers vegna lét Hákon gamli þýða riddarasögur?",["Til að efla evrópska hirðmenningu og siðfágun (kurteisi) við norsku hirðina","Til að kenna latínu","Til að breiða út kristni","Til að skemmta bændum"],"„Kurteisi“ merkti upphaflega hirðsiði.","Þýddar riddarasögur"],
+["Hvað einkennir frumsamdar riddarasögur?",["Ýkjur, furðuverur, bónorðsferðir og formúlubundin bygging","Raunsæ lýsing íslensks samfélags","Ljóðaháttur","Kristnar píslir"],"Sögusviðið er fjarlægt og ævintýralegt.","Frumsamdar riddarasögur"],
+["Hvenær voru Sigurðar rímur fóts ortar?",["Á fyrri hluta 15. aldar","Á 12. öld","Á 19. öld","Á landnámsöld"],"Sagan sjálf er því eldri.","Viðtökur"],
+["Hvað felst í fóstbræðralagi?",["Svarinn eiður um gagnkvæma hjálp og hefndarskyldu, eins og blóðbönd","Uppeldi á sama bæ","Viðskiptasamningur","Hjónaband"],"Í Sigurðar sögu er það lykill að sigri hetjunnar.","Minni"],
+["Hvað er óvenjulegt við fóstbræðralagið í Sigurðar sögu fóts?",["Fóstbræðurnir keppa fyrst um sömu konuna","Þeir eru bræður","Annar er dvergur","Þeir berjast við Óðin"],"Ásmundur lætur Signýju eftir fyrir fóstbræðralagið.","Söguþráður"],
+["Hvernig hafa fræðimenn litið á riddarasögur?",["Lengi var litið niður á þær sem síðri bókmenntir en á seinni árum hafa þær verið endurmetnar","Þær hafa alltaf verið taldar hátindur","Enginn hefur rannsakað þær","Þær eru taldar sögulegar heimildir"],"Vinsældir þeirra á síðmiðöldum voru miklar.","Viðhorf"]
+],
+11:[
+["Hvenær átti smiðurinn að ljúka verkinu?",["Fyrir sumardaginn fyrsta; hann hóf verkið fyrsta vetrardag","Á einni viku","Fyrir jól","Á þremur árum"],"Ef eitthvað væri ógert missti hann kaupið.","Skilmálar"],
+["Hvenær var hættan mest fyrir æsi?",["Þegar þrír dagar voru til sumars og aðeins borgarhliðið var ógert","Fyrsta vetrardag","Þegar Þór kom heim","Á jólum"],"Þá kröfðust æsir að Loki fyndi ráð.","Söguþráður"],
+["Hvar var Þór þegar samið var við smiðinn?",["Í austurvegi að berja tröll","Í Valhöll","Hjá Þrymi","Í Miðgarði að veiða"],"Því var enginn til að hindra samninginn.","Söguþráður"],
+["Hvað var smiðurinn í raun?",["Bergrisi (jötunn)","Dvergur","Vanur","Maður"],"Æsir sáu það þegar jötunmóðurinn rann á hann.","Persónur"],
+["Í Völuspá: „Þá gengu regin öll / á rökstóla …“ Um hvað ræddu goðin?",["Hverjir hefðu blandað loftið lævi og gefið jötnum Óðs mey","Hvernig ætti að drepa Baldur","Hvernig ætti að skapa menn","Hver ætti að blása í Gjallarhorn"],"Vísað er til samningsins við smiðinn.","Tengsl við Völuspá"],
+["Hver er „Óðs mey“?",["Freyja, kona Óðs","Frigg, kona Óðins","Iðunn","Gullveig"],"Óður er eiginmaður Freyju.","Tengsl við Völuspá"],
+["Hver einn barðist þar samkvæmt Völuspá?",["Þór: „Þór einn þar vá / þrunginn móði“","Óðinn","Loki","Týr"],"Hann „sjaldan situr / er hann slíkt um fregn“.","Tengsl við Völuspá"],
+["Hvaða siðferðilega val taka æsir?",["Þeir velja eigin hag fram yfir eiða og heiðarleika","Þeir halda öll loforð","Þeir láta Freyju af hendi","Þeir gefast upp fyrir jötnum"],"Eiðrofið er hluti af siðrofinu sem leiðir til ragnaraka.","Siðferði"],
+["Hvaða hlutverki gegnir Loki í sögunni?",["Hann veldur vandanum með ráðum sínum og leysir hann með bragði","Hann er hetja sögunnar","Hann drepur smiðinn","Hann kemur ekki fyrir"],"Tvíeðli Loka er einkennandi fyrir hann.","Persónur"]
+],
+12:[
+["Við hvaða foss var otrinn?",["Andvarafoss","Gullfoss","Dettifoss","Rínarfoss"],"Þar bjó dvergurinn Andvari líka, í geddulíki.","Sögusvið"],
+["Hverjir voru synir Hreiðmars?",["Fáfnir, Reginn og Otur","Gunnar, Högni og Guttormur","Sigurður og Sinfjötli","Hamðir og Sörli"],"Otur var veginn og hinir tveir kröfðust gullsins.","Persónur"],
+["Hvernig náði Loki Andvara?",["Hann fékk lánað net Ránar","Með öngli","Með því að lokka hann með gulli","Með galdri Óðins"],"Rán er gyðja hafsins.","Söguþráður"],
+["Af hverju vildi Andvari halda hringnum?",["Hann gat aukið sér fé af honum","Hann var gjöf frá föður hans","Hann var úr járni","Hann var töfrasverð"],"Þegar Loki tók hann lagði Andvari á bölvunina.","Andvaranaut"],
+["Hver var Reginn í sögunni af Sigurði?",["Fóstri Sigurðar og smiður sem eggjaði hann að drepa Fáfni","Faðir Sigurðar","Konungur Húna","Bróðir Guðrúnar"],"Hann smíðaði sverðið Gram.","Persónur"],
+["Hvernig drap Sigurður Fáfni?",["Hann gróf gröf á leið ormsins og lagði sverðinu upp í hann neðan frá","Hann eitraði fyrir honum","Hann brenndi hann","Þór hjálpaði honum"],"Síðar drap hann Regin líka.","Fáfnisvíg"],
+["Hvernig barst gull Fáfnis til Gjúkunga?",["Eftir dauða Sigurðar tóku Gjúkungar gullið sem verður Niflungaauður","Atli gaf þeim það","Þeir fundu það í Rín","Óðinn gaf þeim það"],"Því vill Atli fá það í Atlakviðu.","Tengsl við Atlakviðu"],
+["Hvert af þessu er EKKI kenning fyrir gull?",["Hrafnasveltir","Oturgjöld","Rínarmálmur","Rógmálmur"],"„Hrafnasveltir“ er heiti á huglausum manni, sem sveltir hrafna af því hann vegur engan.","Kenningar"],
+["Hvaða mynstur tengir Oturgjöld, Fáfnismál og Atlakviðu?",["Bölvun gullsins fylgir hverjum eiganda og leiðir til dauða og ættarvíga","Gullið gerir alla hamingjusama","Goðin bjarga alltaf eigendunum","Gullið glatast strax"],"Hreiðmar, Fáfnir, Reginn, Sigurður, Gunnar og Högni farast allir.","Tengsl við Atlakviðu"]
+]
+};
+
+/* Próf 3: snið sýnisprófs. Krossaspurning: [spurning, [rétt, rangt, rangt, rangt], skýring, efnisorð, vísa?]
+   Skrifleg: {w:1, q, v:vísa?, m:fyrirmyndarsvar, t:efnisorð} */
+const Q3={
+1:[
+["Hvað merkir „ár“ í línunni?",["snemma","árlega","á árinu","með árum"],"„Ár“ merkir snemma, eins og í „árla morguns“. Sá sem vill ná fé eða fjöri annars verður að vakna snemma.","Orðskýringar","Ár skal rísa\nsá er annars vill\nfé eða fjör hafa."],
+["Hvað merkja línurnar „með hálfum hleif / og með höllu keri“?",["með lítilli gjöf","með miklum veislum","með hálfum huga","með sviknum loforðum"],"Hálfur brauðhleifur og hallt (hálftómt) drykkjarker eru lítilræði. Vináttu þarf ekki að kaupa dýrt.","Orðskýringar","Mikið eitt\nskala manni gefa,\noft kaupir sér í litlu lof.\nMeð hálfum hleif\nog með höllu keri\nfékk eg mér félaga."],
+["Hver er meginhugmynd sömu vísu?",["Litlar gjafir afla vina","Stórar gjafir afla lofs","Gjafmildi leiðir til fátæktar","Vinir krefjast mikils af manni"],"Vinátta, sem gefur lífinu gildi, fæst „í litlu“.","Vinátta"],
+["Hvað merkir orðið „fljóð“ í Hávamálum?",["kona","fljót","flóð","flótti"],"Fljóð = kona. Önnur algeng orð: halur og gumi = maður.","Orðskýringar"],
+["Hvað merkir „snotur“ í Hávamálum?",["vitur","ríkur","fríður","glaður"],"Snotur = skynsamur, vitur. Andstæðan er ósnotur eða ósviður.","Orðskýringar"],
+["Hver mælir þessar línur?",["Óðinn","Loki","Þór","Fjalar"],"Óðinn segir frá því þegar hann varð ölvaður hjá Fjalari (Suttungi) og Gunnlöðu.","Mælandi","Ölur eg varð,\nvarð ofurölvi\nað ins fróða Fjalars."],
+["Í hvaða handriti eru Hávamál varðveitt?",["Konungsbók","Hauksbók","Flateyjarbók","Möðruvallabók"],"Hávamál eru aðeins varðveitt í Konungsbók. Völuspá er líka í Hauksbók.","Varðveisla"],
+["Hvert af þessum kvæðum er hetjukvæði?",["Atlakviða","Þrymskviða","Völuspá","Hávamál"],"Hin þrjú eru goðakvæði.","Flokkun"],
+["Hvað af þessu á við um öll eddukvæði?",["Höfundar þeirra eru óþekktir","Þau eru öll ort á 13. öld","Þau eru öll undir ljóðahætti","Þau fjalla öll um norræn goð"],"Aldur, bragarháttur og efni eru mismunandi, en kvæðin eru öll nafnlaus.","Einkenni eddukvæða"],
+{w:1,q:"Hvaða meginhugmynd um það sem gefur lífinu gildi kemur fram í þessu erindi? Rökstyddu með dæmum úr vísunni.",v:"Mikið eitt\nskala manni gefa,\noft kaupir sér í litlu lof.\nMeð hálfum hleif\nog með höllu keri\nfékk eg mér félaga.",m:"Vináttan gefur lífinu gildi og hana þarf ekki að kaupa dýru verði. Ekki þarf að gefa stórar gjafir („Mikið eitt skala manni gefa“), því lof og velvild fást oft „í litlu“. Mælandinn eignaðist félaga með hálfum brauðhleif og hálftómu drykkjarkeri, þ.e. lítilli gjöf. Hugmyndin tengist t.d. v. 47: „maður er manns gaman“.",t:"Vinátta"},
+{w:1,q:"Hvað merkir nafnið Hávamál og hvaða bragarháttur er á kvæðinu? Lýstu einkennum háttarins.",m:"Hávamál = orð (mál) hins háa, þ.e. Óðins. Bragarhátturinn er ljóðaháttur. Hvert erindi skiptist í tvo helminga. Í hvorum þeirra eru fyrst tvær skammlínur sem tengjast með ljóðstöfum (stuðlum og höfuðstaf), síðan ein sjálfstæð lína (3. og 6. lína) með eigin ljóðstöfum.",t:"Bragarhættir"},
+{w:1,q:"Hvaða heilræði Hávamála finnst þér mikilvægast og hvers vegna?",m:"Hér er ekkert eitt rétt svar. Gott svar nefnir vísuna eða vitnar í hana, t.d. „Deyr fé, deyja frændur …“ eða „Byrði betri / berrat maður brautu að / en sé mannvit mikið“. Það útskýrir hvað vísan merkir og rökstyður hvers vegna heilræðið skiptir máli, t.d. í nútímanum. Gefðu þér „Rétt“ ef allt þrennt er með.",t:"Persónuleg túlkun"}
+],
+2:[
+["Hver skrifaði fyrstur sagnarit á íslensku?",["Ari fróði","Sæmundur fróði","Snorri Sturluson","Sturla Þórðarson"],"Sæmundur skrifaði líklega á latínu.","Ari fróði"],
+["Hvað er bókfell?",["Verkað kálfskinn","Bundin pappírsörk","Vaxborin trétafla","Ofinn hörstrangi"],"Bókfell var skrifefni íslenskra miðaldahandrita.","Bókfell"],
+["Hvað var skráð veturinn 1117–1118?",["Lög landsins","Ættir landnámsmanna","Ævir biskupanna","Kvæði Eddu"],"Hafliðaskrá var skráð á Breiðabólstað í Vesturhópi.","Hafliðaskrá"],
+["Hvenær er Íslendingabók talin rituð?",["Um 1122–1133","Um 1030–1050","Um 1220–1240","Um 1300–1320"],"Hún var rituð fyrir biskupana Þorlák og Ketil.","Ari fróði"],
+["Hvaða atburður er forsenda þess að ritöld hófst á Íslandi?",["Kristnitakan","Landnámið","Gamli sáttmáli","Siðaskiptin"],"Með kirkjunni kom latneska stafrófið.","Upphaf ritunar"],
+["Um hvað fjallar Fyrsta málfræðiritgerðin einkum?",["stafsetningu","bragfræði","orðsifjar","setningafræði"],"Höfundurinn lagaði latneska stafrófið að íslensku.","Upphaf ritunar"],
+["Til hvers var sortulyng notað í bókagerð?",["Í blek","Í bókband","Í skinnverkun","Í fjaðurpenna"],"Blek var soðið úr jurtum.","Verkfæri"],
+{w:1,q:"Lýstu í stuttu máli hvernig bók var gerð á Íslandi á miðöldum.",m:"Kálfskinn var lagt í bleyti, hárin skafin af, skinnið þanið á grind, þurrkað og skafið slétt. Það var þá orðið bókfell. Skinnið var skorið í arkir og línur strikaðar. Skrifað var með fjaðurpenna og jurtableki, t.d. úr sortulyngi. Upphafsstafir voru oft litaðir og skreyttir. Örkunum var raðað í kver, þau saumuð saman og bundin, oft milli tréspjalda. Í stóra bók þurfti skinn af tugum eða hundruðum kálfa.",t:"Bókagerð"}
+],
+3:[
+["Hver er talinn hafa sett Sturlungu saman?",["Þórður Narfason","Sturla Þórðarson","Ari fróði","Gissur jarl"],"Sturla skrifaði Íslendinga sögu, stærsta hlutann, en safnið er talið verk Þórðar Narfasonar, um 1300.","Safnandi"],
+["Hver skrifaði Íslendinga sögu?",["Sturla Þórðarson","Þórður Narfason","Snorri Sturluson","Sighvatur Sturluson"],"Sturla var bróðursonur Snorra.","Höfundar"],
+["Hvaða ættar var Gissur Þorvaldsson?",["Haukdæla","Sturlunga","Ásbirninga","Oddaverja"],"Gissur var síðar gerður jarl.","Haukdælir"],
+["Hvar er Haukadalur, setur Haukdæla?",["Í Biskupstungum","Í Dýrafirði","Í Skagafirði","Í Borgarfirði"],"Haukadalur var lærdómssetur á 11. öld.","Haukdælir"],
+["Hvenær gengu Íslendingar Noregskonungi á hönd?",["1262–1264","1238","1253","1117–1118"],"1238 er Örlygsstaðabardagi og 1253 Flugumýrarbrenna.","Sturlungaöld"],
+["Hver var fyrsti biskup í Skálholti?",["Ísleifur Gissurarson","Gissur Ísleifsson","Teitur Ísleifsson","Jón Ögmundsson"],"Ísleifur var vígður 1056. Gissur sonur hans tók við. Jón Ögmundsson var fyrsti biskup á Hólum.","Haukdælir"],
+["Hvað kallast sögurnar í Sturlungu?",["Samtíðarsögur","Íslendingasögur","Konungasögur","Fornaldarsögur"],"Þær eru ritaðar skömmu eftir atburðina.","Samtíðarsögur"],
+{w:1,q:"Hvað er Sturlunga saga og hvers vegna er hún talin góð heimild um 13. öld?",m:"Sturlunga er safn samtíðarsagna um atburði 12. og 13. aldar, einkum Sturlungaöld, sett saman um 1300, líklega af Þórði Narfasyni. Stærsti hlutinn er Íslendinga saga Sturlu Þórðarsonar. Hún er góð heimild því höfundar sagnanna lifðu sjálfir atburðina eða stóðu þeim nærri í tíma og þekktu til fólksins. Sturla tók sjálfur þátt í mörgum atburðum. Höfundar voru þó flokkspólitískir og tóku afstöðu.",t:"Hvað er Sturlunga"},
+{w:1,q:"Segðu frá Haukdælum: hvaðan voru þeir og hvaða menn af ættinni eru þekktir?",m:"Haukdælir voru höfðingjaætt kennd við Haukadal í Biskupstungum. Þeir röktu ætt sína til Ketilbjarnar gamla landnámsmanns. Þekktir menn: Gissur hvíti (kristnitakan árið 1000), Ísleifur Gissurarson fyrsti biskupinn, Gissur Ísleifsson biskup (tíundarlög), Teitur Ísleifsson sem fóstraði Ara fróða í Haukadal, og Gissur Þorvaldsson jarl á 13. öld. Haukdæla þáttur, hluti Sturlungu, segir frá ættinni.",t:"Haukdæla þáttur"}
+],
+4:[
+["Hver talar í vísubrotinu?",["Völvan","Óðinn","Heimdallur","Ýmir"],"Völvan segist muna jötna sem fæddu hana (fóstruðu) fyrr á tímum.","Mælandi","Eg man jötna\nár um borna,\nþá er forðum mig\nfædda höfðu."],
+["Hvað merkir „ár“ í „ár um borna“?",["í árdaga","fyrir ári","við ána","með árum"],"Jötnarnir voru bornir í árdaga, löngu fyrir sköpun heimsins.","Orðskýringar"],
+["Hvern sér völvan liggja bundinn (haft)?",["Loka","Fenrisúlf","Baldur","Garm"],"„Loka áþekkjan“, en Sigyn situr hjá honum.","Loki","Haft sá hún liggja\nundir hvera lundi,\nlægjarn líki\nLoka áþekkjan.\nÞar situr Sigyn\nþeygi um sínum\nver vel glýjuð.\nVituð ér enn, eða hvað?"],
+["Hvað merkir „ver“ í sömu vísu?",["eiginmaður","veiðistöð","vetur","sjór"],"Sigyn er „þeygi um sínum ver vel glýjuð“: hún er ekki glöð yfir eiginmanni sínum.","Orðskýringar"],
+["Hvað merkir „þeygi … vel glýjuð“?",["alls ekki glöð","afar ánægð","vel klædd","vel vakandi"],"Þeygi = alls ekki. Glýjuð = glöð.","Orðskýringar"],
+["Hvað kallast endurtekin lína eins og „Vituð ér enn, eða hvað?“",["stef","kenning","heiti","hending"],"Stef (viðlag) er endurtekin lína eða línur í kvæði.","Hugtök"],
+["Hverjir eru „menn meinsvara“?",["Þeir sem sverja meinsæri","Þeir sem valda öðrum meini","Þeir sem svara engu","Þeir sem svíkja konunga"],"Meinsæri = rangur eiður. Þeir vaða þunga strauma sem refsingu.","Orðskýringar","Sá hún þar vaða\nþunga strauma\nmenn meinsvara\nog morðvarga\nog þann er annars glepur\neyrarúnu."],
+["Hvað merkir „sá er annars glepur eyrarúnu“?",["Sá sem tælir konu annars","Sá sem les rúnir annars","Sá sem stelur eyri annars","Sá sem lýgur í eyru annars"],"Eyrarúna = trúnaðarkona, eiginkona. Að glepja = að tæla.","Orðskýringar"],
+["Hver er Hlín?",["Frigg","Freyja","Sif","Iðunn"],"Hlín er annað heiti Friggjar, konu Óðins.","Heiti","Þá kemur Hlínar\nharmur annar fram\ner Óðinn fer\nvið úlf vega."],
+["Hver er „annar harmur“ Hlínar?",["Fall Óðins","Dauði Baldurs","Fall Þórs","Fjötrar Loka"],"Fyrri harmurinn var dauði Baldurs, sonar hennar. Sá síðari er að Óðinn fellur fyrir Fenrisúlfi.","Ragnarök"],
+["Hvað er Gimlé?",["Salur dyggra eftir ragnarök","Salur fallinna hermanna","Salur Heljar í undirheimum","Salur ása á Iðavelli"],"Valhöll er salur fallinna hermanna. Gimlé er í nýja heiminum.","Endurreisn","Sal sér hún standa\nsólu fegra,\ngulli þaktan,\ná Gimlé.\nÞar skulu dyggvar\ndróttir byggja\nog um aldurdaga\nyndis njóta."],
+["Hver er „yggjungur ása“?",["Óðinn","Þór","Heimdallur","Týr"],"Völvan situr úti þegar „inn aldni“, Óðinn, kemur og spyr hana.","Heiti","Ein sat hún úti\nþá er inn aldni kom\nyggjungur ása\nog í augu leit."],
+["Hvað merkir „sifjum spilla“?",["rjúfa frændsemi","spilla uppskeru","brjóta vopn","svíkja konung"],"Sifjar = tengsl, frændsemi. Ættmenn rjúfa bönd sín áður en heimurinn ferst.","Orðskýringar","Bræður munu berjast\nog að bönum verðast,\nmunu systrungar\nsifjum spilla."],
+["Hvað merkir „skálmöld“?",["sverðöld","skáldaöld","skuldaöld","skammdegi"],"Skálm = sverð. Skeggöld = öxaöld (skeggja = öx).","Orðskýringar"],
+["Hverju er lýst í línunum?",["Sól myrkvast og jörð sekkur","Sól rís og jörð grær","Sól sest og jörð sefur","Sól skín og jörð rís"],"Ragnarök. Jörðin rís aftur síðar „iðjagræn“.","Ragnarök","Sól tér sortna,\nsígur fold í mar,\nhverfa af himni\nheiðar stjörnur."],
+{w:1,q:"Hvaða sýn er lýst í vísunni?",v:"Sal sér hún standa\nsólu fegra,\ngulli þaktan,\ná Gimlé.\nÞar skulu dyggvar\ndróttir byggja\nog um aldurdaga\nyndis njóta.",m:"Völvan sér inn í framtíðina eftir ragnarök. Í nýjum heimi stendur salur á Gimlé, fegri en sólin og þakinn gulli. Þar munu dyggar (trúar, góðar) dróttir (fólk) búa og njóta yndis (sælu) um aldur og ævi. Þetta er sýn um sæluvist hinna góðu, sem minnir á kristnar hugmyndir um himnaríki.",t:"Endurreisn"},
+{w:1,q:"Hvers konar mönnum er lýst í síðustu fjórum línunum og hvað bíður þeirra?",v:"Sá hún þar vaða\nþunga strauma\nmenn meinsvara\nog morðvarga\nog þann er annars glepur\neyrarúnu.",m:"Meinsærismönnum (þeim sem sverja rangan eið), morðvörgum (morðingjum) og þeim sem tæla konu annars manns. Þeir vaða þunga, eitraða strauma, í Náströndum, sem er refsing eftir dauðann. Vísan sýnir siðferðilega heimsmynd þar sem illvirkjum er refsað, og hún hefur verið talin bera kristin áhrif.",t:"Siðferði"},
+{w:1,q:"Rektu byggingu Völuspár í stuttu máli.",m:"Völvan biður sér hljóðs og segist muna aftur fyrir sköpun. Fyrst kemur ginnungagap og Ýmir, síðan sköpun heimsins og gullöld ása á Iðavelli. Askur og Embla fá líf, og Yggdrasill og nornirnar koma fyrir. Þá hefst hnignun: Gullveig, stríð Ása og Vana, eiðrof og dauði Baldurs, og Loki er bundinn. Ragnarök koma: siðrof, Fenrisúlfur, Surtur og fall goðanna. Loks rís ný jörð iðjagræn, Baldur kemur aftur og Gimlé stendur. Kvæðinu lýkur á Níðhöggi.",t:"Bygging kvæðisins"}
+],
+5:[
+["Hver er „skáldið“ í línunni?",["Kolbeinn sjálfur","Guðmundur biskup","Kristur","Davíð konungur"],"Skáldið talar um sjálft sig í þriðju persónu.","Mælandi","Heyr, himna smiður,\nhvers skáldið biður."],
+["Hver er „meyjar mögur“?",["Kristur","Jóhannes","Guð faðir","Kolbeinn"],"Mögur = sonur. Sonur meyjarinnar (Maríu) er Kristur.","Kenningar","Set þú, meyjar mögur,\nmálsefnin fögur."],
+["Hvað merkir „á hölda grund“?",["á jörðinni","í helvíti","á Hólum","í kirkjugarði"],"Höldar = menn. Grund manna = jörðin.","Orðskýringar","Gæt þú, mildingur, mín,\nmest þurfum þín\nhelst hverja stund\ná hölda grund."],
+["Hvers vegna heitir skáldið á Guð?",["Af því Guð skapaði hann","Af því Guð gaf honum sigur","Af því biskup bauð honum það","Af því hann skuldar Guði fé"],"„því heit eg á þig, / þú hefur skapað mig.“","Túlkun"],
+["Í hvaða dal var Víðinesbardagi háður?",["Hjaltadal","Haukadal","Svarfaðardal","Eyjafirði"],"Víðines er skammt frá Hólum.","Samhengi"],
+["Hvaða ár féll Kolbeinn Tumason?",["1208","1238","1253","1262"],"Hann fékk stein í höfuðið.","Samhengi"],
+{w:1,q:"Hvaða mynd af sambandi manns og Guðs birtist í kvæðinu? Nefndu dæmi.",m:"Maðurinn er auðmjúkur og algerlega háður náð Guðs. Hann kallar sig þræl og Guð drottin („Eg em þrællinn þinn, / þú ert dróttinn minn“). Hann biður um miskunn („komi mjúk til mín / miskunnin þín“) og vernd á hverri stund. Hann heitir á Guð af því að Guð skapaði hann. Athyglisvert er að voldugur höfðingi, sem stóð í deilum við biskup, lýtur Guði svo algerlega.",t:"Túlkun"}
+],
+6:[
+["Hvaða bókmenntagrein tilheyrir Agnesar saga?",["Heilagra manna sögum","Riddarasögum","Fornaldarsögum","Samtíðarsögum"],"Helgisögur fjalla um ævi og píslir dýrlinga.","Bókmenntagrein"],
+["Úr hvaða máli var hún þýdd?",["Latínu","Frönsku","Grísku","Þýsku"],"Flestar helgisögur voru þýddar úr latínu.","Þýðingar"],
+["Hvaða dyggð er Agnes einkum fyrirmynd um?",["Skírlífi","Hugrekki í stríði","Gjafmildi","Hlýðni við föður"],"Hún vill frekar deyja en giftast og brjóta heit sitt við Krist.","Boðskapur"],
+["Hver bað Agnesar?",["Greifasonur","Keisarasonur","Prestssonur","Kaupmannssonur"],"Faðir hans fór með vald í Róm.","Persónur"],
+["Hvað varð um biðilinn þegar hann reyndi að nálgast hana?",["Hann féll dauður","Hann tók trú","Hann flúði","Hann blindaðist"],"Agnes vakti hann upp með bæn.","Kraftaverk"],
+["Hvað huldi Agnesi þegar hún var afklædd?",["Hár hennar","Kápa engils","Ský af himni","Skjöldur"],"Hárið óx og huldi hana, og himneskt ljós umlukti hana.","Kraftaverk"],
+{w:1,q:"Hvers vegna vildi Agnes ekki verða við bónorði greifasonarins?",m:"Hún var heitbundin Kristi. Hún leit á Krist sem brúðguma sinn, göfugri, fegurri og ríkari en nokkurn jarðneskan biðil, og vildi halda skírlífi sínu og trú.",t:"Agnes"},
+{w:1,q:"Hver er boðskapur Agnesar sögu?",m:"Staðföst trú og skírlífi eru ofar öllum jarðneskum gæðum, auði og lífinu sjálfu. Guð verndar þá sem treysta honum, eins og kraftaverkin sýna. Píslardauðinn er sigur, ekki ósigur. Sagan var fyrirmynd lesenda, ekki síst ungra kvenna.",t:"Boðskapur"}
+],
+7:[
+["Hver mælir við hvern í vísunni?",["Guðrún við Atla","Atli við Guðrúnu","Gunnar við Atla","Högni við Gunnar"],"Guðrún segir Atla að hann hafi etið hjörtu sona þeirra.","Mælandi","Sona hefur þinna\nsverða deilir\nhjörtu hrædreyrug\nvið hunang of tuggin."],
+["Hver er „sverða deilir“?",["Atli","Gunnar","Högni","Knéfröður"],"Kenning fyrir konung: sá sem útdeilir sverðum.","Kenningar"],
+["Hvað merkir „hrædreyrug“?",["blóði drifin","hrædd og titrandi","hrá og ósoðin","brennd og svört"],"Hræ + dreyri (blóð).","Orðskýringar"],
+["Hver urðu viðbrögð Húna við orðum Guðrúnar?",["Þeir grétu, nema Guðrún","Þeir hlógu og fögnuðu","Þeir réðust á Guðrúnu","Þeir flúðu úr höllinni"],"„grétu börn Húna / nema ein Guðrún, / er hún æva grét.“","Hefnd"],
+["Hvað merkir „beð broddi / gaf blóð að drekka“?",["Hún vó Atla í rúminu","Hún gaf sofendum vín","Hún særði sig sjálfa","Hún bar blóð í rúmið"],"Hún lagði sverði (broddi) í hvílu Atla, svo að rúmið drakk blóð hans.","Orðskýringar","Hún beð broddi\ngaf blóð að drekka\nhendi helfússi\nog hvelpa leysti,\nhratt fyr hallardyr\nog húskarla vakti\nbrandi, brúður, heitum;\nþau lét hún gjöld bræðra."],
+["Hvað merkir að hún „húskarla vakti / brandi heitum“?",["Hún kveikti í höllinni","Hún barði þá vakandi","Hún gaf þeim vopn","Hún kallaði þá á þing"],"Brandur = logandi spýta. Hún brennir höllina.","Orðskýringar"],
+["Hvaða orð í vísunni skýra hvers vegna hún gerir þetta?",["gjöld bræðra","hvelpa leysti","hendi helfússi","fyr hallardyr"],"Hefndin er gjald fyrir bræður hennar, Gunnar og Högna.","Hefnd"],
+["Hver hló þegar hjartað var skorið úr honum?",["Högni","Hjalli","Gunnar","Atli"],"Hjalli skalf af ótta. Hjarta Högna „bifðist lítt“.","Hetjuskapur"],
+["Hver mælir: „Rín skal ráða / rógmálmi skatna“?",["Gunnar","Högni","Guðrún","Atli"],"Gunnar veit nú einn hvar gullið er og Atli fær það aldrei.","Mælandi"],
+{w:1,q:"Hver er kjarninn í orðum Guðrúnar, hvaða frétt er sögð hér?",v:"Sona hefur þinna\nsverða deilir\nhjörtu hrædreyrug\nvið hunang of tuggin.",m:"Guðrún segir Atla („sverða deili“) að hann hafi sjálfur etið blóðug hjörtu sona þeirra (Erps og Eitils) með hunangi í veislunni. Hún hefur drepið syni þeirra og matreitt hjörtun til að hefna bræðra sinna, Gunnars og Högna, sem Atli lét drepa.",t:"Hefnd"},
+{w:1,q:"Endursegðu vísuna með eigin orðum.",v:"Hún beð broddi\ngaf blóð að drekka\nhendi helfússi\nog hvelpa leysti,\nhratt fyr hallardyr\nog húskarla vakti\nbrandi, brúður, heitum;\nþau lét hún gjöld bræðra.",m:"Guðrún drap Atla í rúmi hans með sverði, svo hvílan varð blóðug. Hún gerði það með hendi sem var fús til dráps. Hún leysti hundana og rak þá út fyrir hallardyrnar. Svo kveikti hún í höllinni með logandi brandi og vakti húskarlana þannig. Þetta voru gjöld hennar fyrir bræður sína.",t:"Endursögn"}
+],
+8:[
+["Hvað kallast tímabilið þegar flestar Íslendingasögur gerast?",["Söguöld","Sturlungaöld","Ritöld","Landnámsöld"],"Söguöld er um 930–1030. Landnámsöld er á undan, um 870–930.","Söguöld"],
+["Hvaða kenning segir sögurnar munnmæli sem skráð voru nær óbreytt?",["Sagnfestukenning","Bókfestukenning","Íslenski skólinn","Ritfestukenning"],"Íslenski skólinn hélt fram bókfestukenningunni.","Kenningar"],
+["Hvaða stílbragð er í svarinu „Ekki er sárið mikið“, sagt um banasár?",["Úrdráttur","Ýkjur","Viðlag","Kenning"],"Sagt er minna en átt er við.","Stíll"],
+["Hvaða saga hefur verið eignuð Snorra Sturlusyni?",["Egils saga","Njáls saga","Laxdæla saga","Grettis saga"],"Það er getgáta en útbreidd.","Höfundar"],
+["Hvað er sjaldgæft í Íslendingasögum?",["Lýsingar á hugsunum","Ættartölur","Bardagalýsingar","Samtöl persóna"],"Hlutlægur stíll: hugsanir birtast í orðum og verkum.","Stíll"],
+["Hvenær voru Íslendingasögur einkum ritaðar?",["Á 13. og 14. öld","Á 11. og 12. öld","Á 15. og 16. öld","Á 10. og 11. öld"],"Atburðirnir gerðust 200–300 árum fyrr.","Ritunartími"],
+{w:1,q:"Nefndu þrjú einkenni Íslendingasagna og skýrðu eitt þeirra með dæmi.",m:"Dæmi um einkenni: höfundar óþekktir; gerast á söguöld (um 930–1030) en ritaðar á 13.–14. öld; hlutlægur frásagnarháttur (hugsanir birtast í orðum og verkum); úrdráttur og knappur stíll; ættartölur; fyrirboðar (draumar, spár); sæmd og hefnd sem meginþema; dróttkvæðar vísur lagðar persónum í munn. Dæmi: Í Njálu segir Skarphéðinn fátt um tilfinningar sínar, en glottið og stutt svörin sýna hug hans.",t:"Einkenni"}
+],
+9:[
+["Hver er Vingþór?",["Þór","Óðinn","Þrymur","Loki"],"Vingþór er heiti á Þór.","Heiti","Reiður var þá Vingþór\ner hann vaknaði\nog síns hamars\num saknaði."],
+["Hver mælir?",["Þrymur","Loki","Þór","Heimdallur"],"Þrymur segir Loka hvar hann faldi hamarinn.","Mælandi","Eg hef Hlórriða\nhamar um fólginn\nátta röstum\nfyr jörð neðan."],
+["Hver er Hlórriði?",["Þór","Óðinn","Freyr","Heimdallur"],"Hlórriði er annað heiti á Þór.","Heiti"],
+["Hvað merkir „vætr“ í vísunni?",["ekki neitt","í vætu","vel og mikið","um vetur"],"Freyja át ekkert í átta nætur.","Orðskýringar","Át vætr Freyja\nátta nóttum,\nsvo var hún óðfús\ní Jötunheima."],
+["Hver mælir þau orð?",["Loki","Freyja","Heimdallur","Þór"],"„Ambáttin“ Loki útskýrir mathák brúðarinnar.","Mælandi"],
+["Hver mælir?",["Loki","Heimdallur","Óðinn","Freyja"],"Loki hvetur Þór til að klæðast brúðarlíni.","Mælandi","Þegi þú, Þór,\nþeira orða!\nÞegar munu jötnar\nÁsgarð búa\nnema þú þinn hamar\nþér um heimtir."],
+["Hvers vegna eru orðin sögð?",["Þór vill ekki vera brúður","Þór vill ráðast á Þrym","Þór vill senda Freyju","Þór vill gefast upp"],"Þór óttast að æsir kalli hann „argan“.","Söguþráður"],
+["Hvenær hló „Hlórriða hugur í brjósti“?",["Þegar hamarinn kom inn","Þegar hann klæddist líni","Þegar Freyja neitaði","Þegar Loki kom heim"],"Hamarinn var lagður í kné brúðarinnar.","Söguþráður"],
+{w:1,q:"Hvað er gamansamt í Þrymskviðu? Nefndu að minnsta kosti tvö dæmi.",m:"Þór, karlmannlegasta goðið, er klæddur brúðarlíni og óttast að vera kallaður „argur“. Brúðurin étur heilan uxa, átta laxa og drekkur þrjú sáld mjaðar. Augun loga undir slæðunni. Loki, sem „ambátt“, finnur alltaf skýringu: Freyja hafi hvorki etið né sofið í átta nætur af löngun í Jötunheima. Þrymur er sjálfumglaður og grunlaus. Systir Þryms biður um brúðfé en fær högg. Endurtekningar og kaldhæðni ýta undir gamanið.",t:"Gaman"}
+],
+10:[
+["Hvaða konungur lét þýða riddarasögur á 13. öld?",["Hákon gamli","Ólafur helgi","Haraldur hárfagri","Sverrir konungur"],"Hákon vildi efla hirðmenningu.","Þýddar riddarasögur"],
+["Hver þýddi Tristrams sögu og Ísöndar?",["Róbert bróðir","Ari fróði","Snorri Sturluson","Sturla Þórðarson"],"Árið 1226.","Þýddar riddarasögur"],
+["Hver af þessum sögum er frumsamin á íslensku?",["Sigurðar saga fóts","Ívens saga","Erex saga","Parcevals saga"],"Hinar eru þýddar úr frönsku (eftir Chrétien de Troyes).","Flokkun"],
+["Hvaða konu vill Ásmundur fá?",["Signýju","Ísönd","Brynhildi","Guðrúnu"],"Signý er dóttir Knúts konungs.","Söguþráður"],
+["Yfir hvaða landi ríkir Ásmundur?",["Húnalandi","Sjólandi","Noregi","Garðaríki"],"Ásmundur Húnakonungur.","Persónur"],
+["Hver er faðir Signýjar?",["Knútur","Ásmundur","Hákon","Atli"],"Knútur konungur af Sjólandi.","Persónur"],
+["Hvaða heiti hafa frumsamdar riddarasögur stundum fengið?",["Lygisögur","Samtíðarsögur","Konungasögur","Biskupasögur"],"Heitið vísar til ýkna og ævintýra.","Hugtök"],
+{w:1,q:"Hver er munurinn á þýddum og frumsömdum riddarasögum?",m:"Þýddar riddarasögur voru þýddar úr frönsku (og öðrum málum) í Noregi á 13. öld, að frumkvæði Hákonar gamla. Þær áttu að efla hirðmenningu og kurteisi; dæmi eru Tristrams saga og Ívens saga. Frumsamdar riddarasögur voru samdar á Íslandi á 14.–15. öld að fyrirmynd þeirra. Þær eru ævintýralegri og ýktari, með furðuverum, bónorðsferðum og formúlubundinni byggingu. Sögusviðið er í útlöndum. Dæmi er Sigurðar saga fóts.",t:"Flokkun"}
+],
+11:[
+["Hvað hét hestur smiðsins?",["Svaðilfari","Sleipnir","Gulltoppur","Grani"],"Hesturinn vann tvöfalt á við smiðinn.","Söguþráður"],
+["Hvaða afkvæmi varð til við bragð Loka?",["Sleipnir","Fenrisúlfur","Hel","Miðgarðsormur"],"Loki brá sér í merarlíki.","Afleiðingar"],
+["Hvað vildi smiðurinn fá að launum?",["Freyju, sól og mána","Iðunni, sól og stjörnur","Freyju, Mjölni og Gungni","Sif, gull og mána"],"Gjaldið hefði rænt heiminn ljósi.","Söguþráður"],
+["Hver er „Óðs mey“?",["Freyja","Frigg","Iðunn","Sif"],"Óður er eiginmaður Freyju.","Tengsl við Völuspá"],
+["Hver „einn þar vá / þrunginn móði“?",["Þór","Óðinn","Týr","Loki"],"Völuspá vísar til þess að Þór drap smiðinn.","Tengsl við Völuspá"],
+["Í hvaða hluta Snorra-Eddu er frásögnin?",["Gylfaginningu","Skáldskaparmálum","Háttatali","Formála"],"Gylfaginning segir goðasögurnar.","Heimild"],
+{w:1,q:"Hvernig tengist frásögnin Völuspá og hvaða máli skiptir eiðrofið fyrir heimsmynd kvæðisins?",m:"Í Völuspá (v. 25–26) ganga goðin á rökstóla til að ræða hver hafi gefið jötnum „Óðs mey“ (Freyju). Þór vegur smiðinn og „á gengust eiðar, / orð og særi“: æsir rjúfa griðin sem þeir sóru. Eiðrofið er hluti af siðferðilegri hnignun goðanna sem hefst með Gullveigu og Vanastríði og leiðir að dauða Baldurs og ragnarökum. Goðin sjálf brjóta grundvallarreglu samfélagsins.",t:"Tengsl við Völuspá"}
+],
+12:[
+["Hver kastaði steininum að otrinum?",["Loki","Óðinn","Hænir","Reginn"],"Loki stærði sig af að hafa fengið bæði otur og lax í einu höggi.","Söguþráður"],
+["Hvað var Andvari?",["Dvergur í geddulíki","Jötunn í arnarlíki","Áss í laxlíki","Álfur í otursmynd"],"Hann bjó í Andvarafossi.","Persónur"],
+["Á hvaða hlut lagði Andvari bölvun?",["Hringinn Andvaranaut","Hringinn Draupni","Sverðið Gram","Ægishjálminn"],"Draupnir er hringur Óðins.","Bölvunin"],
+["Hvað huldi Óðinn með hringnum?",["Eitt granahár","Annað augað","Halann allan","Loppurnar"],"Granahár = skegghár á trýni.","Bölvunin"],
+["Hver smíðaði sverðið Gram?",["Reginn","Andvari","Hreiðmar","Fáfnir"],"Sigurður drap Fáfni með Gram.","Persónur"],
+["Hvert fór gull Niflunga að lokum?",["Í Rín","Í Andvarafoss","Á Gnitaheiði","Í haug Atla"],"Gnitaheiði var bæli Fáfnis.","Tengsl við Atlakviðu"],
+{w:1,q:"Rektu feril gullsins frá otrinum til Atlakviðu.",m:"Æsir drepa Otur, son Hreiðmars. Í bætur sækir Loki gull dvergsins Andvara, sem leggur bölvun á hringinn Andvaranaut. Fáfnir drepur föður sinn Hreiðmar og liggur á gullinu sem ormur á Gnitaheiði. Sigurður drepur Fáfni (og Regin) og eignast gullið. Eftir dauða Sigurðar komast Gjúkungar, Gunnar og Högni, yfir það. Atli vill ná því og drepur þá, en Gunnar segir að Rín skuli ráða gullinu. Bölvunin fylgir hverjum eiganda til dauða.",t:"Tengsl við Atlakviðu"}
+]
+};
+
+const T={1:{n:"Próf 1",d:"Grunnur",key:"isl-prof-v1",Q:Q},2:{n:"Próf 2",d:"Erfiðara",key:"isl-prof-v2",Q:Q2},3:{n:"Próf 3",d:"Snið sýnisprófs",key:"isl-prof-v3",Q:Q3}};
+const TIDS=[1,2,3];
+const AK="isl-prof-active";
+const load=k=>{try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.a)return s}catch(e){}return{a:{},cur:1,i:{}}};
+const D={};TIDS.forEach(t=>D[t]=load(T[t].key));
+let tid=3;try{const v=+localStorage.getItem(AK+"-seen3");if(v===1){const a=+localStorage.getItem(AK);if(TIDS.includes(a))tid=a}}catch(e){}
+let st=D[tid];
+const save=()=>{try{localStorage.setItem(T[tid].key,JSON.stringify(st));localStorage.setItem(AK,String(tid));localStorage.setItem(AK+"-seen3","1")}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L="ABCD";
+const isW=it=>!Array.isArray(it);
+const qText=it=>isW(it)?it.q:it[0];
+const topic=it=>isW(it)?it.t:it[3];
+const sc=v=>v.s!==undefined?v.s:(v.ok?1:0);
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",");
+const order={};
+const shuf=(sec,qi)=>{const k=tid+"-"+sec+"-"+qi;if(!order[k]){const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}order[k]=a}return order[k]};
+const ans=(sec,t=tid)=>D[t].a[sec]||(D[t].a[sec]={});
+const stat=(sec,t=tid)=>{const a=ans(sec,t),n=T[t].Q[sec].length,d=Object.keys(a).length,c=Object.values(a).reduce((m,v)=>m+sc(v),0);return{n,d,c,pct:d?Math.round(100*c/d):null}};
+const total=t=>S.reduce((m,s)=>{const r=stat(s.id,t);return{d:m.d+r.d,c:m.c+r.c,n:m.n+r.n}},{d:0,c:0,n:0});
+let reveal={};
+
+function tests(){
+  $("#tests").innerHTML=TIDS.map(t=>{const x=total(t);return `<button class="tb" data-t="${t}" aria-pressed="${t===tid}"><b>${T[t].n}</b> · ${T[t].d}<small>${x.d?`${fmt(x.c)}/${x.d} stig (${Math.round(100*x.c/x.d)} %)`:`${x.n} spurningar, ekki byrjað`}</small></button>`}).join("");
+}
+function chips(){
+  $("#secs").innerHTML=S.map(s=>{const t=stat(s.id);const lab=t.d?`${fmt(t.c)}/${t.d} stig`:`${t.n} spurningar`;return `<button class="chip" data-s="${s.id}" aria-pressed="${st.cur===s.id}"><b>${s.id}</b>${esc(s.n)}<small>${lab}</small></button>`}).join("")+`<button class="chip res" data-s="r" aria-pressed="${st.cur==="r"}"><b style="color:inherit">∑</b>Niðurstöður<small>Samanburður og forgangsröð</small></button>`;
+}
+function view(){tests();chips();st.cur==="r"?results():quiz(st.cur);save()}
+const verse=v=>v?`<blockquote class="vs">${esc(v).replace(/\n/g,"<br>")}</blockquote>`:"";
+
+function quiz(sec){
+  const s=S.find(x=>x.id===sec),list=T[tid].Q[sec];
+  let qi=st.i[sec]||0;if(qi>=list.length)qi=list.length-1;
+  const it=list[qi],a=ans(sec)[qi],t=stat(sec);
+  let body;
+  if(isW(it)){
+    st.wd=st.wd||{};const dk=sec+"-"+qi;const draft=st.wd[dk]||"";
+    const shown=a||reveal[tid+"-"+dk];
+    const gl={1:"Rétt",0.5:"Að hluta",0:"Rangt"};
+    body=`<div class="qn">Spurning ${qi+1} af ${list.length} · skrifleg</div><p class="q">${esc(it.q)}</p>${verse(it.v)}
+    <label class="wl" for="wa">Þitt svar</label><textarea id="wa" class="wa" placeholder="Skrifaðu svarið eins og á prófi …">${esc(draft)}</textarea>
+    ${shown?`<div class="ex model"><b>Fyrirmyndarsvar</b>${esc(it.m)}</div>`:`<div class="nav" style="margin-top:12px"><button class="btn pri" id="show">Sýna fyrirmyndarsvar</button></div>`}
+    ${shown&&!a?`<p class="gq">Berðu svarið þitt saman við fyrirmyndina. Hvernig gekk?</p><div class="grade"><button class="btn g1" data-g="1">Rétt</button><button class="btn g5" data-g="0.5">Að hluta</button><button class="btn g0" data-g="0">Rangt</button></div>`:""}
+    ${a?`<p class="gq">Þín einkunn: <b>${gl[sc(a)]}</b></p>`:""}`;
+  }else{
+    const [q,opts,ex,,v]=it,o=shuf(sec,qi);
+    const optH=o.map((oi,k)=>{let cls="";if(a){if(oi===0)cls="ok";else if(oi===a.pick)cls="no"}return `<button class="opt ${cls}" data-o="${oi}" ${a?"disabled":""}><span class="k">${L[k]}</span><span>${esc(opts[oi])}</span></button>`}).join("");
+    const exH=a?`<div class="ex ${a.ok?"":"bad"}"><b>${a.ok?"Rétt!":"Ekki rétt. Rétt svar: "+esc(opts[0])}</b>${esc(ex)}</div>`:"";
+    body=`<div class="qn">Spurning ${qi+1} af ${list.length}${t.d?` · ${fmt(t.c)} af ${t.d} stigum hingað til`:""}</div>${verse(v)}<p class="q">${esc(q)}</p><div class="opts">${optH}</div>${exH}`;
+  }
+  const done=t.d===t.n;
+  $("#main").innerHTML=`<div class="head"><div class="ini">${s.id}</div><div><h2>${esc(s.n)}</h2><p>${T[tid].n} · ${esc(s.p)}${s.x?" · "+esc(s.x):""}</p></div></div>
+  <div class="bar"><i style="width:${Math.round(100*t.d/t.n)}%"></i></div>${body}
+  <div class="nav"><button class="btn" id="prev" ${qi===0?"disabled":""}>← Fyrri</button>
+  ${done&&qi===list.length-1?`<button class="btn pri" id="nextsec">${sec<12?"Næsti kafli →":"Sjá niðurstöður →"}</button>`:`<button class="btn pri" id="next" ${qi===list.length-1?"disabled":""}>Næsta →</button>`}</div>
+  <p class="note">${sec===3||sec===10?"Spurningarnar um þennan kafla byggja á almennri þekkingu á efninu. Berðu þær saman við texta bókarinnar. ":""}<button class="btn" id="reset" style="min-height:36px;padding:4px 12px;font-size:14px">Hreinsa svör í þessum kafla (${T[tid].n})</button></p>`;
+  document.querySelectorAll(".opt:not([disabled])").forEach(b=>b.onclick=()=>{const p=+b.dataset.o;ans(sec)[qi]={ok:p===0,pick:p};view()});
+  const wa=$("#wa");if(wa)wa.oninput=()=>{st.wd[sec+"-"+qi]=wa.value;save()};
+  const sh=$("#show");if(sh)sh.onclick=()=>{reveal[tid+"-"+sec+"-"+qi]=1;view()};
+  document.querySelectorAll(".grade .btn").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;ans(sec)[qi]={s:g,ok:g===1,w:1};view()});
+  const go=d=>{st.i[sec]=qi+d;view();window.scrollTo({top:0})};
+  $("#prev").onclick=()=>go(-1);
+  const n=$("#next");if(n)n.onclick=()=>go(1);
+  const ns=$("#nextsec");if(ns)ns.onclick=()=>{st.cur=sec<12?sec+1:"r";view();window.scrollTo({top:0})};
+  $("#reset").onclick=()=>{st.a[sec]={};st.i[sec]=0;for(const k in order)if(k.startsWith(tid+"-"+sec+"-"))delete order[k];view()};
+}
+
+function results(){
+  const col=p=>p===null?"var(--line)":p>=80?"var(--ok)":p>=60?"#c99a2e":"var(--red)";
+  const pc=x=>x.d?Math.round(100*x.c/x.d):null;
+  const cmpH=S.map(s=>{const ps=TIDS.map(t=>stat(s.id,t).pct);const av=ps.filter(p=>p!==null);const diff=av.length>1?av[av.length-1]-av[0]:null;
+    return `<div class="cmp"><span class="t">${s.id}. ${esc(s.n)}</span><span class="m2">${TIDS.map((t,i)=>`<span class="ln"><em>${t}</em><span class="m"><i style="width:${ps[i]??0}%;background:${col(ps[i])}"></i></span><span class="v">${ps[i]===null?"–":ps[i]+" %"}</span></span>`).join("")}</span><span class="df ${diff===null?"":diff<0?"dn":"up"}">${diff===null?"":(diff>0?"+":"")+diff}</span></div>`}).join("");
+  /* forgangur byggður á öllum prófum; Próf 3 vegur tvöfalt því það líkist raunverulega prófinu */
+  const W={1:1,2:1,3:2};
+  const rows=S.map(s=>{let d=0,c=0,n=0,dw=0,cw=0;const per={};
+    TIDS.forEach(t=>{const r=stat(s.id,t);d+=r.d;c+=r.c;n+=r.n;dw+=r.d*W[t];cw+=r.c*W[t];per[t]=r});
+    const miss=TIDS.flatMap(t=>Object.entries(ans(s.id,t)).filter(([,v])=>sc(v)<1).map(([k])=>({t,it:T[t].Q[s.id][k]})));
+    const cov=d/n;const score=d?(cw/dw)*0.75+cov*0.25:-1;return{s,d,c,n,per,miss,cov,score}});
+  const weak=rows.filter(r=>r.score<0||r.score<0.9||r.miss.length).sort((x,y)=>x.score-y.score||y.miss.length-x.miss.length).slice(0,6);
+  const priH=weak.length?weak.map(r=>{
+    const topics=[...new Set(r.miss.map(m=>topic(m.it)))];
+    const tag=r.d===0?`<span class="tag">ekki byrjað</span>`:`<span class="tag">${fmt(r.c)}/${r.d} stig alls</span>`;
+    const sub=`<span style="color:var(--mut);font-size:15px">Lestu ${esc(r.s.p)} · ${TIDS.map(t=>`P${t}: ${r.per[t].d?fmt(r.per[t].c)+"/"+r.per[t].d:"–"}`).join(" · ")}</span>`;
+    const tips=r.d===0?`<ul><li>Taktu spurningarnar í þessum kafla fyrst. Annars sést ekki hvar þú stendur.</li></ul>`:topics.length?`<ul>${topics.map(t=>`<li>Lestu betur: <b>${esc(t)}</b></li>`).join("")}</ul>`:`<ul><li>Kláraðu ósvaraðar spurningar.</li></ul>`;
+    return `<li><h3>${r.s.id}. ${esc(r.s.n)} ${tag}</h3>${sub}${tips}</li>`}).join(""):`<li><h3>Engir augljósir veikleikar</h3>90 % eða meira í öllum köflum. Rifjaðu upp tilvitnanir og ártöl rétt fyrir prófið.</li>`;
+  const missAll=rows.flatMap(r=>r.miss.map(m=>`[Próf ${m.t}] ${r.s.id}. ${r.s.n}: ${qText(m.it)} → ${isW(m.it)?"(skriflegt)":m.it[1][0]}`));
+  const line=t=>{const x=total(t);return `${T[t].n} (${T[t].d}): ${fmt(x.c)}/${x.d} stig (${x.d?Math.round(100*x.c/x.d):0} %), ${x.n-x.d} ósvarað`};
+  const txt=`Niðurstöður prófæfingar\n${TIDS.map(line).join("\n")}\n\n`+S.map(s=>`${s.id}. ${s.n}: `+TIDS.map(t=>{const r=stat(s.id,t);return `P${t} ${r.d?fmt(r.c)+"/"+r.d:"–"}`}).join(" · ")).join("\n")+(missAll.length?"\n\nRangt eða að hluta:\n"+missAll.join("\n"):"");
+  const box=t=>{const x=total(t),p=pc(x);return `<div><b>${p===null?"–":p+" %"}</b><span>${T[t].n} · ${T[t].d}<br>${fmt(x.c)}/${x.d} stig · ${x.n-x.d} ósvarað</span></div>`};
+  $("#main").innerHTML=`<div class="head"><div class="ini">∑</div><div><h2>Hvar stendurðu?</h2><p>Öll prófin borin saman · fyrsta svar gildir · skriflegar spurningar eftir þínu mati</p></div></div>
+  <div class="sum">${TIDS.map(box).join("")}</div>
+  <h3 class="sub">Samanburður eftir köflum</h3><p style="margin:-6px 0 10px;font-size:15px;color:var(--mut)">Talan lengst til hægri er breytingin frá fyrsta til síðasta prófs sem þú hefur tekið í kaflanum.</p><div class="rows">${cmpH}</div>
+  <h3 class="sub">Lestu þetta betur, í þessari röð</h3><p style="margin:-6px 0 12px;font-size:15px;color:var(--mut)">Byggt á öllum prófunum. Próf 3 vegur tvöfalt, því það líkist raunverulega prófinu mest.</p><ol class="pri">${priH}</ol>
+  <h3 class="sub">Afrita niðurstöður</h3><p style="margin:0 0 8px;font-size:15px;color:var(--mut)">Límdu þetta í spjallið við Claude ef þú vilt fá ítarlegri upprifjun á veiku köflunum.</p>
+  <textarea id="out" readonly>${esc(txt)}</textarea>
+  <div class="nav"><button class="btn pri" id="copy">Afrita</button><button class="btn" id="all">Hreinsa öll svör í ${T[tid].n}</button></div>`;
+  $("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent="Afritað ✓"}catch(err){$("#out").select();e.target.textContent="Veldu textann og afritaðu"}};
+  $("#all").onclick=()=>{D[tid]=st={a:{},cur:"r",i:{}};for(const k in order)if(k.startsWith(tid+"-"))delete order[k];for(const k in reveal)if(k.startsWith(tid+"-"))delete reveal[k];view()};
+}
+
+$("#tests").addEventListener("click",e=>{const b=e.target.closest(".tb");if(!b)return;save();tid=+b.dataset.t;st=D[tid];view();window.scrollTo({top:0})});
+$("#secs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.cur=b.dataset.s==="r"?"r":+b.dataset.s;view()});
+document.addEventListener("keydown",e=>{if(st.cur==="r"||e.target.tagName==="TEXTAREA")return;const k="abcd1234".indexOf(e.key.toLowerCase());if(k>=0){const b=document.querySelectorAll(".opt")[k%4];if(b&&!b.disabled)b.click()}if(e.key==="ArrowRight")$("#next")?.click();if(e.key==="ArrowLeft")$("#prev")?.click()});
+view();
+
+}
+</script>
+</body>
+</html>
