@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Líffræði AA – prófæfing 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: skýrt og hlutlægt námsverkfæri, eins og vel uppsett rannsóknarstofublað
+   IDEA: litaðar bakteríur á agarskál: hvítur grunnur, Gram-fjólublár áherslulitur
+   PICTURE: sjálf spurningin er myndin, kaflanúmer í hringlaga „agarskál“
+   COLOUR and TYPE: hvítt, blek, fjólublátt #6b2d84, grænt fyrir rétt, rautt fyrir rangt; Literata + Source Sans 3
+   LAYOUT: próf efst, kaflar í röð, spurning í einum dálki, niðurstöður með súlum og forgangslista */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141217);--ink:light-dark(#1b1820,#ebe6ef);--mut:light-dark(#655d6d,#a69bb0);--line:light-dark(#e5e0ea,#2e2934);--card:light-dark(#f9f7fb,#1c1921);--red:light-dark(#6b2d84,#b884d0);--bad:light-dark(#b3261e,#ef6b5f);--ok:light-dark(#2f6b45,#6cbf88);--okbg:light-dark(#e9f3ec,#16271c);--nobg:light-dark(#f9e8e6,#2c1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 10px}
+header h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px;max-width:68ch}
+details.about{margin-top:12px;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.about summary{cursor:pointer;font-weight:600;min-height:28px}
+details.about ul{margin:8px 0 2px;padding-left:20px}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.tb{min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font-size:16px;line-height:1.25}
+.tb b{font-family:Literata,serif;font-size:19px}
+.tb small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.tb[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.tb[aria-pressed=true] small{color:#fff;opacity:.85}
+.secs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scroll-snap-type:x proximity;border-bottom:1px solid var(--line)}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;max-width:220px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font-size:14px;line-height:1.2}
+.chip b{font-family:Literata,serif;color:var(--red);font-size:17px;margin-right:4px}
+.chip small{display:block;color:var(--mut);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.chip.res{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.res small{color:inherit;opacity:.75}
+</style>
+<div class="wrap">
+<header>
+  <h1>Líffræði AA – prófæfing 4</h1>
+  <p>Fjögur próf, samin upp úr lesefni bókarinnar: inngangur, frumur, flokkun lífvera I og II (bakteríur, frumverur, sveppir, plöntur, dýr og veirur) og vistfræði. Veldu próf og kafla. Undir <b>Niðurstöðum</b> sérðu hvar þú stendur og hvað þarf að lesa betur.</p>
+  <details class="about"><summary>Hvernig virkar þetta?</summary><ul>
+    <li><b>Próf A</b> spyr um grunnhugtök. <b>Próf B</b> er sett upp eins og gamla sýnisprófið, með krossaspurningum og skriflegum svörum. <b>Próf C</b> reynir á beitingu, dæmi og gögn. <b>Próf D</b> er erfiðust og blandar saman hugtökum eins og á lokaprófi.</li>
+    <li>Fyrsta svar við hverri krossaspurningu gildir. Í skriflegum spurningum berðu svarið saman við fyrirmyndarsvar og metur það sjálf(ur): Rétt, Að hluta (½ stig) eða Rangt.</li>
+    <li>Árangurinn vistast aðeins í þessum vafra, í þessu tæki. Enginn annar sér hann nema þú afritir hann og sendir.</li>
+  </ul></details>
+  <div class="tests" id="tests"></div>
+</header>
+<nav class="secs" id="secs" aria-label="Kaflar"></nav>
+</div>
+<style>
+main{padding:22px 0 60px}
+.head{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.ini{flex:none;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--red) 70%,#fff),var(--red));box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--red) 60%,#000);color:#fff;font:800 30px/72px Literata,serif;text-align:center}
+.head h2{font-size:clamp(24px,3.6vw,32px)}
+.head p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:12px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-family:Literata,serif;font-size:clamp(21px,2.8vw,25px);font-weight:700;line-height:1.25;margin:0 0 16px}
+.qn{color:var(--mut);font-size:14px;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--mut);font-size:14px;line-height:24px;text-align:center}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--bad)}.opt.no .k{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.ex{margin-top:16px;padding:14px 16px;border-left:4px solid var(--ok);background:var(--card);border-radius:0 10px 10px 0}
+.ex.bad{border-left-color:var(--bad)}
+.ex b{display:block;margin-bottom:2px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn.pri[disabled]{opacity:.4;cursor:default}
+.vs{margin:0 0 16px;padding:14px 18px;border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0;font:italic 19px/1.45 Literata,serif}
+.wl{display:block;font-size:14px;color:var(--mut);margin:4px 0 6px}
+.wa{width:100%;min-height:140px;font:16px/1.5 "Source Sans 3",sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.wa:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex.model{border-left-color:#c99a2e}
+.gq{margin:16px 0 8px}
+.grade{display:flex;gap:10px;flex-wrap:wrap}
+.g1{border-color:var(--ok);color:var(--ok);font-weight:700}.g5{border-color:#c99a2e;color:#a37a17;font-weight:700}.g0{border-color:var(--bad);color:var(--bad);font-weight:700}
+.note{font-size:14px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<div class="wrap"><main id="main"></main></div>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 22px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.sum b{display:block;font:800 clamp(26px,4vw,36px)/1.1 Literata,serif}
+.sum span{font-size:14px;color:var(--mut)}
+.rows{display:grid;gap:8px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.row .m i{display:block;height:100%;border-radius:7px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.2em}.row .m{grid-column:1/-1;order:3}}
+.cmp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cmp .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m2{display:grid;gap:4px}.ln{display:grid;grid-template-columns:1.2em minmax(0,1fr) 4em;gap:8px;align-items:center}.ln em{font-style:normal;color:var(--mut);font-size:13px}
+.df{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.df.up{color:var(--ok)}.df.dn{color:var(--bad)}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr) 3em}.cmp .m2{grid-column:1/-1;order:3}}
+ol.pri{counter-reset:p;list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+ol.pri li{counter-increment:p;padding:14px 16px 14px 58px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.pri li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:8px;background:var(--red);color:#fff;font:800 20px/32px Literata,serif;text-align:center}
+ol.pri h3{font-size:19px;margin-bottom:4px}
+ol.pri ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;background:var(--nobg);color:var(--red);margin-left:6px;vertical-align:2px}
+h3.sub{font-size:22px;margin:4px 0 12px}
+textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+
+<style>.dt{margin:0 0 16px;padding:14px 16px;border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto}</style>
+<script>
+{
+const S=[
+{id:1,n:"Inngangur að líffræði",p:"Kafli 1 · einkenni lífvera, skipulag, flokkun"},
+{id:2,n:"Frumur: rannsóknir og dreifkjörnungar",p:"Kafli 4.1–4.3"},
+{id:3,n:"Heilkjarna frumur og frumulíffæri",p:"Kafli 4.4"},
+{id:4,n:"Frumuhimnan og flutningur",p:"Kafli 4.5"},
+{id:5,n:"Bakteríur, fornbakteríur og frumverur",p:"Kafli 6.1–6.5"},
+{id:6,n:"Sveppir og plöntur",p:"Kafli 6.6–6.7"},
+{id:7,n:"Hryggleysingjar",p:"Kafli 7.1 · svampar til skrápdýra"},
+{id:8,n:"Seildýr og veirur",p:"Kafli 7.1–7.2"},
+{id:9,n:"Vistfræði",p:"Kafli 9 · stytt útgáfa"}
+];
+/* Krossaspurning: [spurning, [rétt, rangt, rangt, rangt], skýring, efnisorð, gögn?]
+   Skrifleg: {w:1, q, v:gögn?, m:fyrirmyndarsvar, t:efnisorð} */
+const QA={
+1:[
+["Hvaða hugtak vísar til jafnvægisástands í frumum og vefjum sem nauðsynlegt er til að halda lífi?",["Samvægi","Aðlögun","Efnasækni","Orkuvinnsla"],"Samvægi er jafnvægisástand í frumum og vefjum; stjórnkerfi bregðast við breytingum á t.d. hitastigi, sýrustigi og efnastyrk. Líkamshitastjórnun er dæmi um samvægi.","Einkenni lífvera"],
+["Hvað kallast það þegar bakteríur hreyfa sig í átt að eða frá efnum?",["Efnasækni","Ljóssækni","Samvægi","Náttúruval"],"Efnasækni er hreyfing að eða frá efnum, en ljóssækni hreyfing að eða frá ljósi. Hreyfing í átt að áreiti er jákvæð svörun, frá áreiti neikvæð svörun.","Skynjun og viðbrögð"],
+["Hvaða skipulagseining er efst í skipulagi lífheimsins?",["Lífhvolfið","Vistkerfið","Samfélagið","Stofninn"],"Lífhvolfið samanstendur af öllum vistkerfum Jarðar og er efsta skipulagseiningin. Röðin neðan frá er m.a. stofn → samfélag → vistkerfi → lífhvolf.","Skipulagseiningar"],
+["Hvað kallast allir einstaklingar sömu tegundar sem lifa á tilteknu svæði?",["Stofn","Samfélag","Vistkerfi","Ættkvísl"],"Stofn er allir einstaklingar einnar tegundar á svæði. Allir stofnar á svæðinu saman mynda samfélag.","Skipulagseiningar"],
+["Hvaða flokkunarstigi var bætt við síðar, fyrir ofan ríki?",["Lén","Fylking","Flokkur","Ættbálkur"],"Linnaeus notaði stigin frá tegund upp í ríki; síðar var léni bætt við ofan á. Lénin eru þrjú: bakteríur, fyrnur og heilkjörnungar.","Flokkunarstig"],
+["Hver setti fram tvínafnakerfið sem enn er notað til að nefna tegundir?",["Carl Linnaeus","Carl Woese","Robert Hooke","Lynn Margulis"],"Sænski vísindamaðurinn Carl Linnaeus kom á 18. öld fram bæði með flokkunarstigin og tvínafnakerfið. Carl Woese teiknaði þróunartré byggt á erfðaefnisrannsóknum.","Tvínafnakerfi"]
+],
+2:[
+["Hver var fyrstur til að nota hugtakið „cell“ (fruma)?",["Robert Hooke","Antonie van Leeuwenhoek","Theodor Schwann","Matthias Schleiden"],"Robert Hooke skoðaði þunnar sneiðar af trjáberki og sá litla klefa; ritið Micrographia kom út 1665. Orðið kemur af latneska orðinu cella, „lítill klefi“.","Frumukenningin"],
+["Hvaða tvær gerðir linsa eru í ljóssmásjá?",["Augnlinsa og hlutlinsa","Augnlinsa og víðlinsa","Hlutlinsa og rafeindalinsa","Grófstillir og fínstillir"],"Ljósgeislinn fer í gegnum tvær stækkunarlinsur, augnlinsu og hlutlinsu. Grófstillir og fínstillir eru stillar, ekki linsur.","Smásjár"],
+["Hvaða fjórir hlutar finnast í öllum frumum?",["Frumuhimna, umfrymi, DNA og netkorn","Frumuhimna, kjarni, DNA og netkorn","Frumuveggur, umfrymi, DNA og netkorn","Frumuhimna, umfrymi, kjarni og hvatberar"],"Allar frumur, bæði dreif- og heilkjarna, hafa frumuhimnu, umfrymi, DNA og netkorn. Dreifkjörnunga vantar kjarna og hvatbera.","Almennt um frumur"],
+["Hvað kallast svæðið þar sem litningur dreifkjörnungs er geymdur?",["Kjarnasvæði","Kjarnakorn","Kjarnafrymi","Kjarnahimna"],"Í dreifkjörnungum er DNA í hringlaga litningi í umfryminu, á svæði sem kallast kjarnasvæði. Það er ekki umlukið himnu eins og kjarni heilkjörnunga.","Dreifkjörnungar"],
+["Úr hvaða efni er frumuveggur baktería gerður?",["Slímpeptíðum","Beðmi (sellulósa)","Kólesteróli","Kollageni"],"Frumuveggur baktería er gerður úr slímpeptíðum og veitir vörn og ákveðna lögun. Frumuveggur plantna er hins vegar aðallega úr beðmi.","Dreifkjörnungar"],
+["Hvað eru plasmíð?",["Litlar, hringlaga DNA sameindir","Stuttir þræðir til að festa sig","Hreyfifæri úr örpíplum","Ysta varnarlag sumra baktería"],"Plasmíð eru litlar hringlaga DNA sameindir; gen í þeim eru ekki lífsnauðsynleg en geta verið gagnleg, t.d. gen fyrir sýklalyfjaónæmi. Þau geta flust á milli baktería við tengiæxlun.","Dreifkjörnungar"]
+],
+3:[
+["Hvað kallast frumulíffærið sem myndar netkorn inni í kjarnanum?",["Kjarnakorn","Kjarnaop","Deilikorn","Oxunarkorn"],"Í kjarnanum eru eitt eða fleiri kjarnakorn sem mynda netkorn. Netkornin flytjast síðan út í umfrymið og taka þátt í prótínmyndun.","Kjarni"],
+["Hvaða gerð þráða frymisgrindarinnar er þynnst?",["Örþræðir","Milliþræðir","Örpíplur","Deilikorn"],"Örþræðir eru þynnstir og taka þátt í hreyfingu, t.d. við frumuskiptingu og vöðvasamdrátt. Örpíplur eru sverastar og milliþræðir þar á milli.","Frymisgrind"],
+["Hvaða frumulíffæri flokkar, pakkar og merkir prótín og fituefni áður en þau eru send á endastöð?",["Frymisfléttan","Kornótta frymisnetið","Slétta frymisnetið","Leysibólan"],"Frymisfléttan (golgíkerfið) er klasi af bólum og flötum sekkjum. Algengasta breytingin þar er að bæta stuttri sykrukeðju á efnin.","Frymisflétta"],
+["Í hvaða frumulíffæri er vetnisperoxíði (H₂O₂) breytt í vatn og súrefni?",["Oxunarkornum","Leysibólum","Hvatberum","Grænukornum"],"Í oxunarkornum eru fitusýrur og amínósýrur brotnar niður og efni afeitruð; H₂O₂ myndast og ensím breyta því í vatn og súrefni. Þannig er komið í veg fyrir skemmdir á öðrum frumuhlutum.","Oxunarkorn"],
+["Úr hvaða fjölsykru er frumuveggur plöntufruma aðallega gerður?",["Beðmi (sellulósa)","Mjölva (sterkju)","Slímpeptíðum","Glýkógeni"],"Frumuveggur plantna er aðallega úr beðmi. Í fæðu kallast beðmi trefjar og þær eru mikilvægar fyrir meltingu manna.","Frumuveggur"],
+["Hvaða millifrumutengingar eru göng í gegnum frumuvegg samliggjandi plöntufruma?",["Frymisbrýr","Tengideplar","Þétttengi","Frumutenglar"],"Frymisbrýr tengja frymisvökva samliggjandi plöntufruma og flytja t.d. boðsameindir og næringarefni. Tengideplar eru svipuð göng í dýrafrumum en ólík að byggingu.","Millifrumutengingar"]
+],
+4:[
+["Hvað þýðir að frumuhimnan sé valgegndræp?",["Hún stjórnar því hvað fer inn og út","Hún hleypir öllum efnum jafnt í gegn","Hún hleypir aðeins vatni í gegnum sig","Hún er stíf og breytir aldrei lögun"],"Valgegndræp himna stjórnar því hvaða efni fara inn og út úr frumunni. Bygging himnunnar, með vatnsfælnum hölum og prótínum, stuðlar að þessu.","Valgegndræpi"],
+["Hvað kallast prótín sem ná alveg í gegnum frumuhimnuna?",["Íhimnuprótín","Áhimnuprótín","Sykruprótín","Viðtakaprótín"],"Íhimnuprótín ná í gegnum himnuna og eru mörg hver göng eða dælur. Áhimnuprótín liggja utan á himnunni eða ná aðeins í gegnum hluta hennar.","Bygging frumuhimnu"],
+["Hvað af eftirfarandi lýsir osmósu best?",["Flæði vatns um valgegndræpa himnu","Flæði jóna um prótíngöng","Flutningur efna á móti styrkfallanda","Flutningur stórra agna í himnublöðrum"],"Osmósa er flæði vatns um valgegndræpa himnu frá svæði með lægri styrk uppleystra efna yfir á svæði með hærri styrk þeirra.","Osmósa"],
+["Hvaða orkusameind þarf til virks flutnings?",["ATP","Glúkósa","DNA","Kólesteról"],"Virkur flutningur flytur efni á móti styrkfallanda og krefst orku í formi ATP. Óvirkur flutningur (flæði) krefst ekki orku.","Virkur flutningur"],
+["Hvað kallast það þegar fruma tekur inn vökva í himnublöðru?",["Frymisdrykkja","Agnát","Útfrumun","Örvað flæði"],"Frymisdrykkja og agnát eru tvær gerðir innfrumunar: við frymisdrykkju er vökvi tekinn inn en við agnát föst efni.","Innfrumun"],
+["Hvað af eftirfarandi myndar ytra og innra yfirborð frumuhimnunnar?",["Vatnssæknir fosfathópar","Vatnsfælnar fitusýrur","Kólesteról sameindir","Þræðir úr frymisgrind"],"Fosfathópurinn (hausinn) er vatnssækinn og snýr út að vökvanum báðum megin. Fitusýrurnar (halarnir) eru vatnsfælnar og snúa inn að miðju himnunnar.","Bygging frumuhimnu"]
+],
+5:[
+["Hvað kallast þrjár megindeildir lífheimsins sem byggja á samanburði á erfðaefni lífvera?",["Fylki","Ríki","Fylkingar","Ættbálkar"],"Út frá erfðagreiningu skiptist lífheimurinn í þrjú fylki: fornbakteríur, bakteríur og kjörnunga. Fylkin lýsa skyldleika betur en fimm ríkja kerfið.","Meginflokkun"],
+["Hvaða flokkunareining kemur næst fyrir neðan flokk?",["Ættbálkur","Ætt","Fylking","Ættkvísl"],"Röðin er ríki, fylking, flokkur, ættbálkur, ætt, ættkvísl, tegund. Hundurinn er t.d. í flokki spendýra og ættbálki rándýra.","Flokkunareiningar"],
+["Hvað kallast bakteríur sem þarfnast óbundins súrefnis og anda?",["Loftháðar bakteríur","Loftfirrtar bakteríur","Loftóháðar bakteríur","Gerjunarbakteríur"],"Loftháðar bakteríur anda og hafa sams konar ensímakerfi og hvatberar kjarnafrumna. Loftfirrtar bakteríur nýta ekki súrefni en fá orku við gerjun.","Bakteríur og súrefni"],
+["Hvaðan fá frumbjarga fornbakteríur orku til að nýmynda lífræn efni?",["Með efnatillífun úr efnum í umhverfinu","Með ljóstillífun úr geislum sólar","Með gerjun á leifum dauðra lífvera","Með því að taka inn aðrar örverur"],"Fornbakteríur sækja ekki orku í sólarljós heldur í efni eins og brennisteinssambönd í hveravatni eða járnsambönd í bergi. Í bergi úr Surtsey fundust t.d. fornbakteríur.","Fornbakteríur"],
+["Hvaða samlífsform er gestinum til gagns en hýsillinn hefur hvorki gagn né tjón af?",["Gistilíf","Samhjálp","Sníkjulíf","Rotlíf"],"Í gistilífi græðir gesturinn en hýsillinn finnur ekkert fyrir því, eins og meinlausar bakteríur í húð okkar. Í samhjálp græða báðir, í sníkjulífi skaðast hýsillinn.","Samlíf"],
+["Hvaða fylking frumdýra hreyfir sig með skinfótum?",["Slímdýr","Svipudýr","Brádýr","Gródýr"],"Slímdýr, t.d. ömbur, skjóta út frymistotum, skinfótum, og draga frumuna inn í þá. Þau umlykja líka fæðu með skinfótum.","Frumdýr"]
+],
+6:[
+["Hvaða hluti hattsvepps er æxlunarfæri hans og myndar gró?",["Hatturinn","Sveppþræðirnir","Svepprótin","Frumuveggurinn"],"Gróin myndast í hattinum og dreifast með vindi. Fyrirferðarmesti hluti sveppsins er þó kerfi sveppþráða í moldinni.","Sveppir"],
+["Hvað kallast festiþræðir mosa?",["Rætlingar","Rótarhár","Æðastrengir","Sveppþræðir"],"Festiþræðir mosa kallast rætlingar en ekki rætur, því þeir hafa hvorki rótarhár né æðastrengi.","Mosar"],
+["Hvaða þörungar vaxa neðst í fjörunni, allt niður á um 50 metra dýpi?",["Rauðþörungar","Brúnþörungar","Grænþörungar","Kísilþörungar"],"Rauðþörungar mynda neðsta beltið, að mestu neðan fjöruborðs. Efst eru grænþörungar og þar á milli brúnþörungar.","Þörungar"],
+["Hvaða fylking byrkninga hefur liðskipta, hola stöngla?",["Elftingar","Jafnar","Burknar","Mosar"],"Elftingar hafa liðskipta, hola stöngla með tenntum samskeytum, og tennurnar eru örsmá laufblöð. Efst á sumum stönglum eru kólfar með gróhirslum.","Byrkningar"],
+["Hvað á barrtrjám samsvarar blómum dulfrævinga?",["Könglar","Barrnálar","Gróhirslur","Baukar"],"Könglar eru stuttir stilkar þéttsettir hreisturkenndum blöðum. Á karlkönglum myndast frjókorn en á kvenkönglum egg og síðan fræ.","Berfrævingar"],
+["Hvað kallast ysti kransinn í blómi, ofan á blómbotninum, sem er yfirleitt grænn?",["Bikarinn","Krónan","Fræflarnir","Frævan"],"Bikarinn er úr bikarblöðum og hlífir ásamt krónunni innri hlutum blómsins. Innar koma krónan, fræflarnir og í miðið frævan.","Blómhlutar"]
+],
+9:[
+["Hvað kallast allar lífverur á tilteknu svæði ásamt lífvana umhverfi þeirra?",["Vistkerfi","Líffélag","Stofn","Lífhvolf"],"Vistkerfi er líffélagið og búsvæðið saman. Líffélag er aðeins lífverurnar sjálfar.","Vistkerfi"],
+["Kræklingar, hrúðurkarlar og skíðishvalir ná sér í smálífverur úr umhverfi sínu. Hvað kallast slík dýr?",["Síarar","Dreggætur","Vökvasugur","Hrædýr"],"Síarar sía smálífverur eða lífrænar smáörður úr umhverfinu. Dreggætur eins og ánamaðkar éta efju og vökvasugur eins og lýs nærast á fljótandi fæðu.","Fæðuöflun"],
+["Hvað kallast dýr sem lifa á leifum dauðra dýra, til dæmis gammar?",["Hrædýr","Rándýr","Síarar","Alætur"],"Hrædýr lifa á hræjum en rándýr veiða sér til matar. Oft lifa sömu dýrin á hvoru tveggja, eins og ljón og hýenur.","Neytendur"],
+["Hvað kallast dýr sem eru bæði grasætur og kjötætur?",["Alætur","Hrædýr","Dreggætur","Síarar"],"Alætur koma inn í fæðukeðjur bæði sem fyrsta stigs neytendur og neytendur á hærra stigi. Dæmi eru mýs, rottur, birnir, svín og menn.","Neytendur"],
+["Um það bil hve stór hluti af þurru lofti næst jörð er óbundið súrefni?",["Nærri 21%","Nærri 78%","Um 0,03%","Um 1%"],"Um 21% loftsins er súrefni, 78% nitur og um 0,03% koltvíoxíð. Magn súrefnis hefur haldist nær óbreytt lengi vegna hringrásar þess.","Hringrás súrefnis"],
+["Hvernig berst orka um vistkerfi?",["Í eina átt og endar sem varmi","Í hringrás milli lífvera","Frá sundrendum til plantna","Frá neytendum aftur til sólar"],"Orkan kemur inn með sólarljósi, berst eftir fæðukeðjum og breytist að lokum öll í varma. Orkustreymið er gegnumstreymi, en efnin eru á hringrás.","Orkuflæði"]
+],
+7:[
+["Hvað kallast frumurnar með svipum sem halda uppi vatnsstraumnum í rásum svamps og taka til sín fæðuagnir?",["Kragafrumur","Brennifrumur","Þekjufrumur","Opfrumur"],"Kragafrumurnar sitja innan á rásunum; svipurnar knýja vatnið áfram og kraginn fangar fæðuagnir. Brennifrumur eru hins vegar á örmum holdýra.","Svampar"],
+["Hvað nefnist fellingin sem vex niður frá bakhlið bolsins í lindýrum og myndar skelina?",["Möttull","Hamur","Skrápur","Belti"],"Möttullinn lykur um bolinn og myndar kalkskelina, sem vex með honum. Glufan milli bols og möttuls kallast möttulhol og þar eru tálknin.","Lindýr"],
+["Hvað kallast það þegar liðdýr sprengir af sér gamla haminn svo það geti stækkað?",["Hamskipti","Myndbreyting","Lagskipting","Ranghvolfing"],"Hamurinn getur ekki vaxið og því verður dýrið að skipta um ham. Nýi hamurinn er linur í fyrstu en harðnar á nokkrum klukkustundum.","Liðdýr"],
+["Hver eru öndunarfæri skordýra?",["Loftæðar","Tálkn","Lungu","Sjóæðar"],"Loftæðar opnast á síðum dýrsins og flytja súrefni beint til allra vefja. Þess vegna flytur blóð skordýra næringu en ekki súrefni.","Skordýr"],
+["Hvað nefnist stigið í algerri myndbreytingu þegar lirfan liggur í dvala umlukt hlífðarham?",["Púpa","Gyðla","Sundlirfa","Sullur"],"Í púpunni sundrast flestir vefir lirfunnar og vefir fullorðins skordýrs myndast. Gyðla er afkvæmið í hálfgerðri myndbreytingu.","Skordýr"],
+["Hvað er rétt um æxlun hrúðurkarla?",["Þeir eru tvíkynja en geta ekki frjóvgað eigin egg","Þeir eru einkynja og hrygna eggjum í sjóinn","Þeir eru tvíkynja og frjóvga yfirleitt eigin egg","Þeir æxlast eingöngu kynlaust með knappskoti"],"Hrúðurkarlar eru í senn karl og kerling en verða að vera tveir eða fleiri saman til að makast. Lirfurnar laðast að efni frá breiðum hrúðurkarla og setjast þar.","Krabbadýr"]
+],
+8:[
+["Hvað kallast strengurinn sem liggur eftir bakinu og einkennir seildýr?",["Seil","Mæna","Rák","Hryggur"],"Seilin gefur fylkingunni nafn. Í hryggdýrum er hún aðeins í fóstrinu en hryggur úr hryggjarliðum kemur í hennar stað.","Seildýr"],
+["Hvaða útlimum landhryggdýra svara eyruggar fiska til?",["Framlimum","Afturlimum","Halanum","Rifjunum"],"Eyruggar og kviðuggar eru samstæðir uggar; eyruggar samsvara framlimum og kviðuggar afturlimum. Bakuggar, raufaruggar og sporður eru stakir uggar.","Fiskar"],
+["Hvaða spendýr verpa eggjum?",["Nefdýr","Pokadýr","Leðurblökur","Hvalir"],"Nefdýrin í Ástralíu og á Nýju-Gíneu verpa eggjum og minna um fleira á skriðdýr. Fyrstu spendýrin hafa trúlega líka orpið eggjum.","Spendýr"],
+["Hvar halda ungar pokadýra áfram að þroskast eftir fæðingu?",["Í húðfellingu á kvið móðurinnar","Í eggi með skurn í hreiðri","Í fylgju inni í legi móðurinnar","Í vatni þar sem þeir anda með tálknum"],"Ungar pokadýra fæðast smáir og óþroskaðir og þroskast áfram í pokanum. Önnur spendýr (fylgjuspendýr) ala mun þroskaðri unga.","Spendýr"],
+["Hvað þýðir orðið vírus, sem veirur draga nafn sitt af?",["Eitur","Smáfruma","Sýkill","Kristall"],"Menn vissu ekki hvort smitefnið væri lifandi eða lífvana og kölluðu það vírus, sem þýðir eitur. Íslenska orðið er veira.","Veirur"],
+["Hvaðan voru hreindýr flutt til Íslands á árunum 1771–1787?",["Frá Noregi","Frá Grænlandi","Frá Skotlandi","Frá Finnlandi"],"Hreindýrin þrífast hér vel en eru nú aðeins á Austurlandi. Sauðnaut voru hins vegar sótt til Grænlands 1929–1930 en drápust öll.","Aðflutt dýr"]
+]
+};
+const QB={
+1:[
+["Taflan sýnir flokkun heimskautarefsins. Hvaða orð vantar í auðu línuna?",["Seildýr","Spendýr","Rándýr","Hundaætt"],"Röðin er ríki → fylking → flokkur → ættbálkur → ætt → ættkvísl → tegund. Heimskautarefurinn tilheyrir fylkingu seildýra, flokki spendýra og ættbálki rándýra.","Flokkunarstig","Ríki: Dýraríkið\nFylking: ?\nFlokkur: Spendýr\nÆttbálkur: Rándýr\nÆtt: Hundaætt\nÆttkvísl: Vulpes"],
+["Nemandi skrifar fræðiheiti heimskautarefsins á fjóra vegu. Hver ritháttur er réttur samkvæmt tvínafnakerfinu (skáletrun sleppt)?",["Vulpes lagopus","vulpes Lagopus","Vulpes Lagopus","Lagopus vulpes"],"Fyrra orðið er ættkvíslarheitið, skrifað með stórum staf; seinna orðið lýsir tegundinni og er skrifað með litlum staf. Bæði orðin eru skáletruð á prenti.","Tvínafnakerfi","1) Vulpes lagopus\n2) vulpes Lagopus\n3) Vulpes Lagopus\n4) Lagopus vulpes"],
+["Pottaplanta í glugga hallar sér smám saman að ljósinu. Hvernig er best að lýsa þessu?",["Jákvæð svörun við ljósi","Neikvæð svörun við ljósi","Jákvæð svörun við efnum","Neikvæð svörun við efnum"],"Plantan bregst við ljósi sem áreiti (ljóssækni) og hreyfist í átt að því, sem er jákvæð svörun. Hreyfing frá áreiti væri neikvæð svörun.","Skynjun og viðbrögð"],
+["Mölfluga hefur tungu sem passar við lengd blómanna sem hún sýgur blómsafa úr. Hvaða einkenni lífvera er þetta dæmi um?",["Aðlögun","Samvægi","Vöxt og þroska","Orkuvinnslu"],"Mölflugan með 28,5 cm tungu er dæmi bókarinnar um aðlögun. Aðlögun verður vegna þróunar með náttúruvali og eykur líkur á að lifa af og fjölga sér.","Aðlögun"],
+["Vísindamaður finnur einfrumung í heitum hver. Fruman hefur engan kjarna og erfðaefni hennar er mjög ólíkt erfðaefni baktería. Í hvaða lén á hún líklega heima?",["Fyrnur","Bakteríur","Heilkjörnunga","Frumverur"],"Fyrnur eru einfrumungar án kjarna sem lifa oft við öfgakenndar aðstæður, t.d. í heitum hverum. Þær eru erfðafræðilega svo ólíkar bakteríum að þær eru sérstakt lén.","Lén"],
+["Taflan sýnir skipulagseiningar í ruglaðri röð. Hver er rétt röð frá minnstu til stærstu?",["C – A – D – B","A – C – D – B","C – D – A – B","D – C – A – B"],"Röðin er frumur → vefir → líffæri → líffærakerfi. Vefur er hópur svipaðra frumna, líffæri eru úr nokkrum vefjagerðum og líffærakerfi úr mörgum líffærum.","Skipulagseiningar","A: Vefur\nB: Líffærakerfi\nC: Fruma\nD: Líffæri"]
+],
+2:[
+["Títuprjónshaus er um 2 mm í þvermál og rautt blóðkorn um 8 µm. Hve mörg rauð blóðkorn kæmust í röð þvert yfir títuprjónshausinn?",["Um 250","Um 25","Um 2 500","Um 4"],"2 mm = 2000 µm og 2000 µm ÷ 8 µm = 250. Þetta sýnir hversu smáar frumur eru; þær sjást ekki með berum augum.","Stærð fruma","Títuprjónshaus: 2 mm\nRautt blóðkorn: 8 µm\n1 mm = 1000 µm"],
+["Taflan sýnir yfirborð og rúmmál teningslaga frumna. Hvað sýnir hún?",["Hlutfall yfirborðs og rúmmáls lækkar með stærð","Hlutfall yfirborðs og rúmmáls hækkar með stærð","Yfirborð og rúmmál vaxa jafnhratt","Rúmmál vex hægar en yfirborð"],"Rúmmál eykst hlutfallslega meira en yfirborð þegar fruman stækkar. Of stór fruma gæti því ekki flutt inn efni og losað úrgang nógu hratt.","Stærð fruma","Hlið (µm) | Yfirborð (µm²) | Rúmmál (µm³) | Yfirborð/rúmmál\n1 | 6 | 1 | 6\n2 | 24 | 8 | 3\n4 | 96 | 64 | 1,5"],
+["Líffræðingur vill skoða lifandi bifdýr synda í vatnsdropa. Hvaða tæki hentar best?",["Ljóssmásjá","Rafeindasmásjá","Víðsjá","Rafeindasmásjá með litun"],"Einn helsti kostur ljóssmásjár er að skoða má lifandi sýni. Ekki er hægt að skoða lifandi sýni í rafeindasmásjá.","Smásjár"],
+["Nemandi vill skoða byggingu heillar flugu í þrívídd. Hvaða tæki hentar best?",["Víðsjá","Rafeindasmásjá","Ljóssmásjá með mikla stækkun","Ljóssmásjá með litun"],"Víðsjá stækkar minna en smásjá en sýnið sést í þrívídd og má vera þykkt; jafnvel má skoða líkamsbyggingu lífvera í heilu lagi.","Smásjár"],
+["Fruma mælist 2 µm í þvermál, hefur frumuvegg, svipu og engan kjarna. Hvað er hún líklega?",["Baktería","Dýrafruma","Plöntufruma","Sveppafruma"],"Dreifkjörnungar eru um 0,1–5,0 µm og hafa engan kjarna; heilkjörnungar eru um 10–100 µm. Margar bakteríur hafa svipu sem hreyfifæri.","Dreifkjörnungar","Þvermál: 2 µm\nFrumuveggur: já\nSvipa: já\nKjarni: nei"],
+["Gen sem veitir ónæmi gegn sýklalyfi berst frá einni bakteríu til annarrar. Hvaða frumuhlutar koma líklegast við sögu?",["Tengiþræðir og plasmíð","Festiþræðir og slímhjúpur","Svipur og netkorn","Frumuveggur og kjarnasvæði"],"Við tengiæxlun mynda bakteríur göng með tengiþráðum og flytja plasmíð á milli sín. Plasmíð geta borið gen fyrir sýklalyfjaónæmi.","Dreifkjörnungar"]
+],
+3:[
+["Taflan sýnir fjölda frumulíffæra í tveimur frumugerðum. Hvað er fruma X líklegast?",["Fruma sem seytir meltingarensímum","Fruma sem geymir fitu","Fruma sem afeitrar alkóhól","Fruma sem ljóstillífar mikið"],"Frumur sem losa mikið af prótínum (t.d. meltingarensímum eða mótefnum) hafa mikið af kornóttu frymisneti, netkornum og frymisfléttu.","Himnukerfi","Frumulíffæri | Fruma X | Fruma Y\nNetkorn | mjög mörg | fá\nKornótt frymisnet | mikið | lítið\nFrymisflétta | mikil | lítil"],
+["Vöðvafruma þarf mikla orku. Hvaða frumulíffæri má búast við að sé sérlega mikið af í henni?",["Hvatberar","Grænukorn","Oxunarkorn","Kjarnakorn"],"Í hvatberum myndast ATP við bruna (loftháða öndun). Fjöldi hvatbera fer eftir virkni frumunnar og mjög margir eru í vöðva-, lifrar- og nýrnafrumum.","Hvatberi"],
+["Lifrarfrumur afeitra lyf og eiturefni. Hvaða frumulíffæri er óvenju mikið af í þeim?",["Slétta frymisnetinu","Kornótta frymisnetinu","Miðlægri safabólu","Deilikornum"],"Slétta frymisnetið myndar sykrur og fituefni, afeitrar lyf og eiturefni og geymir kalsíumjónir. Oftast er minna af því en kornótta, en lifrarfrumur eru undantekning.","Frymisnet"],
+["Taflan sýnir frumuhluta í óþekktri heilkjarnafrumu. Hvaða frumugerð er þetta líklegast?",["Plöntufruma","Dýrafruma","Bakteríufruma","Fyrnufruma"],"Frumuveggur, grænukorn og stór miðlæg safabóla einkenna plöntufrumur. Deilikorn finnast í dýrafrumum en ekki plöntufrumum.","Dýra- og plöntufrumur","Frumuveggur: já\nGrænukorn: já\nMiðlæg safabóla: já\nDeilikorn: nei"],
+["Hvaða millifrumutenging kemur í veg fyrir að þvag leki á milli þekjufruma þvagblöðrunnar?",["Þétttengi","Tengideplar","Frumutenglar","Frymisbrýr"],"Í þétttengjum halda prótín frumunum þétt saman svo efni leka ekki á milli þeirra. Þau finnast t.d. í þekjuvef.","Millifrumutengingar"],
+["Átfruma gleypir bakteríu. Hvaða frumulíffæri brýtur bakteríuna niður eftir að hún hefur verið innlimuð?",["Leysibóla","Frymisflétta","Oxunarkorn","Netkorn"],"Blaðran með sýklinum rennur saman við leysibólu og niðurbrotsensím hennar brjóta sýkilinn niður. Leysibólur eru sorphirðustöð frumunnar.","Leysibólur"]
+],
+4:[
+["Taflan sýnir þrjár lausnir með rauðum blóðkornum. Í hvaða glasi springa frumurnar líklega?",["Glasi C","Glasi A","Glasi B","Í öllum glösunum"],"Hreint vatn er undirþrýstin lausn; vatn flæðir inn í frumuna með osmósu og hún getur sprungið. Í yfirþrýstinni saltlausn skreppur fruman saman.","Osmósa","Glas A: mjög salt vatn\nGlas B: lausn með sama styrk og frumuvökvi\nGlas C: hreint vatn"],
+["Taflan sýnir þrjú efni. Hvaða leið fer hvert þeirra yfir frumuhimnuna?",["1 einfalt flæði, 2 prótíngöng, 3 flutningsprótín","1 prótíngöng, 2 einfalt flæði, 3 flutningsprótín","1 flutningsprótín, 2 prótíngöng, 3 einfalt flæði","1 einfalt flæði, 2 flutningsprótín, 3 prótíngöng"],"Lítil óhlaðin efni eins og O₂ fara beint á milli fosfólípíða (einfalt flæði). Jónir fara um sérstök prótíngöng og glúkósi með flutningsprótínum; hvort tveggja er örvað flæði.","Flutningsleiðir","1: O₂\n2: Na⁺\n3: Glúkósi"],
+["Á hverja umferð flytur natríum-kalíum dælan eftirfarandi. Hvert er hlutfallið?",["3 Na⁺ út og 2 K⁺ inn","2 Na⁺ út og 3 K⁺ inn","3 Na⁺ inn og 2 K⁺ út","2 Na⁺ inn og 3 K⁺ út"],"Na⁺/K⁺ dælan dælir þremur natríumjónum út og tveimur kalíumjónum inn gegn styrkfallanda með orku úr ATP. Þannig myndast hleðslumunur sem taugafrumur þurfa til að senda boð.","Virkur flutningur"],
+["Fruma notar 100 ATP-einingar á tilteknum tíma. Um það bil hve margar þeirra fara í virkan flutning samkvæmt bókinni?",["Um 40","Um 4","Um 60","Um 90"],"Um 40% af ATP frumunnar fer í virkan flutning, sem er mjög orkufrekt ferli. 40% af 100 eru 40.","Virkur flutningur","Heildarnotkun: 100 ATP\nHlutfall í virkan flutning: um 40%"],
+["Ilmvatn er úðað í öðru horni stofunnar og lyktin finnst smám saman um allt herbergið. Hvað veldur?",["Flæði eftir styrkfallanda","Virkur flutningur","Osmósa","Útfrumun"],"Flæði er flutningur efna frá meiri styrk til minni þar til styrksmunurinn hverfur. Það krefst ekki orku heldur byggist á hreyfiorku efnisagna.","Flæði"],
+["Í hvaða aðstæðum flæðir sama efni hraðast eftir styrkfallanda sínum?",["Mikill styrksmunur og hár hiti","Lítill styrksmunur og hár hiti","Mikill styrksmunur og lágur hiti","Lítill styrksmunur og lágur hiti"],"Flæði er hraðara eftir því sem styrksmunur er meiri og hitastig hærra (agnir hreyfast hraðar). Stærri agnir flæða hægar.","Flæði"]
+],
+5:[
+["Baktería vex aðeins neðst í tilraunaglasi þar sem ekkert súrefni er, og hún drepst ef hún kemst í snertingu við loft. Hvers konar baktería er þetta?",["Loftfirrt","Loftháð","Loftóháð","Ljóstillífandi"],"Margar loftfirrtar bakteríur drepast í snertingu við súrefni, sem er þeim eitur. Þær fá orku úr fæðuefnum við gerjun.","Bakteríur og súrefni"],
+["Þrjár bakteríur (A, B og C) voru ræktaðar með og án súrefnis. Hver þeirra er loftóháð?",["C","A","B","A og B"],"Loftóháð baktería notar súrefni til öndunar þegar það býðst en kemst af án þess. A er loftháð og B loftfirrt.","Bakteríur og súrefni","Baktería | Með súrefni | Án súrefnis\nA | vex vel | vex ekki\nB | vex ekki | vex vel\nC | vex vel | vex, en hægar"],
+["Úlfurinn heitir Canis lupus og sléttuúlfurinn Canis latrans. Hvað má álykta af fræðiheitunum?",["Þeir eru af sömu ættkvísl","Þeir eru af sömu tegund","Þeir eru af sömu undirtegund","Þeir eru af ólíkum ættum"],"Fyrra nafnið í fræðiheiti er heiti ættkvíslarinnar, hér Canis. Seinna nafnið, viðurnafnið, greinir tegundina frá skyldum tegundum sömu ættkvíslar.","Fræðiheiti"],
+["Í ljóstillífunarjöfnunni 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 H₂O + 6 O₂ er vatn bæði hvarfefni og myndefni. Hvað er verið að sýna með því?",["Að súrefnið sem losnar kemur úr vatninu","Að súrefnið sem losnar kemur úr koltvíoxíði","Að sykurinn klofnar aftur í vatn","Að vatnið tekur ekki þátt í efnahvarfinu"],"Óbundna súrefnið verður til þegar vatn klofnar í frumefni sín með ljósorku. Súrefnið úr koltvíoxíðinu endar í sykrinum og nýja vatninu.","Frumbjarga bakteríur"],
+["Í vömb jórturdýra lifa örverur sem sundra beðmi og hjálpa til við meltinguna, en fá sjálfar hlýju, skjól og fæðu. Hvaða samlífsform er þetta?",["Samhjálp","Gistilíf","Sníkjulíf","Rotlíf"],"Samhjálp er báðum aðilum til gagns. Annað dæmi eru bakteríur í görnum manna sem mynda vítamín sem nýtast báðum.","Samlíf"],
+["Frumdýr hefur engin hreyfifæri, lifir í rauðkornum manna og berst á milli manna með biti moskítóflugna. Til hvaða fylkingar telst það?",["Gródýra","Svipudýra","Slímdýra","Brádýra"],"Malaríusýkillinn er gródýr. Gródýr eru öll sníklar í frumum og breiðast út við hýsilskipti, þar sem þau taka á sig nýja mynd.","Frumdýr"]
+],
+6:[
+["Taflan lýsir fjórum plöntum. Hver þeirra er berfrævingur?",["S","R","Q","P"],"Berfrævingar, t.d. barrtré, hafa fræ sem sjást utan á blöðum kvenköngla. Hjá dulfrævingum þroskast fræin inni í lokaðri frævu (R).","Fræplöntur","Planta | Æðastrengir | Fjölgun og dreifing\nP | engir | gró\nQ | já | gró\nR | já | fræ inni í lokaðri frævu\nS | já | fræ utan á blöðum kvenköngla"],
+["Þú ert með plöntu með rauðum blómum, fjórum krónublöðum og spjótlaga blöðum. Hvaða tegund er hún samkvæmt lyklinum?",["Hundasúra","Túnsúra","Ólafssúra","Blóðkollur"],"Í greiningarlykli er eitt einkenni tekið fyrir í einu og valið milli kosta þar til tegundin finnst. Spjótlaga blöð leiða hér beint að hundasúru.","Greiningarlyklar","Rauð blóm – fjögur eða færri krónublöð:\n1. Örlaga blöð → Túnsúra\n2. Spjótlaga blöð → Hundasúra\n3. Nýrlaga, handstrengjótt blöð → Ólafssúra\n4. Fjöðruð blöð → Blóðkollur"],
+["Hvers vegna geta rauðþörungar ljóstillífað neðar í sjónum en grænþörungar?",["Rauð litarefni binda ljós sem blaðgræna nýtir illa","Þeir hafa enga blaðgrænu og nota aðeins rautt ljós","Þeir fá orkuna með efnatillífun á botninum","Ljósið verður sterkara eftir því sem neðar dregur"],"Litir sólarljóssins berast misvel niður í sjó. Rauð og brún litarefni binda ljós af bylgjulengdum sem blaðgrænan nýtir illa og koma orkunni til hennar.","Þörungar"],
+["Birki, víðir og grös hafa ósjáleg blóm og mynda mikið af frjókornum. Hvernig berast frjókorn þeirra líklegast á milli blóma?",["Með vindi","Með skordýrum","Með vatni","Með fuglum"],"Vindfrævaðar plöntur mynda mikið frjó og hafa ósjáleg blóm. Skordýrafrævaðar plöntur hafa skærlit blóm og sykurlög sem laðar að dýr.","Frævun"],
+["Ein mygla vex á gömlu brauði en önnur ræðst á lifandi kartöflugrös. Hvernig er réttast að lýsa þeim?",["Brauðmyglan er rotvera en kartöflumyglan sníkill","Báðar eru rotverur sem lifa á dauðu efni","Brauðmyglan er sníkill en kartöflumyglan rotvera","Báðar lifa í samhjálp með hýsli sínum"],"Brauðmygla lifir á dauðum leifum og er dæmigerður rotsveppur. Kartöflumygla ræðst á lifandi plöntur og er því sníkill.","Sveppir"],
+["Hvers vegna eru mosar yfirleitt aðeins nokkrir millímetrar eða sentímetrar á hæð?",["Fæstir hafa æðastrengi til að flytja efni","Þeir fá ekki koltvíoxíð úr loftinu","Þeir geta aðeins vaxið í söltum sjó","Þeir fjölga sér eingöngu með fræjum"],"Án æðastrengja er erfitt að flytja vatn og sölt milli neðan- og ofanjarðarhluta, sem setur stærð mosa takmörk. Æðplöntur (byrkningar og fræplöntur) hafa æðastrengi.","Mosar"]
+],
+9:[
+["Hér er hluti af fæðuvef á landi. Á hvaða stigi er skógarþrösturinn í þessum vef?",["Annars stigs neytandi","Fyrsta stigs neytandi","Þriðja stigs neytandi","Frumframleiðandi"],"Brekkusnigill étur gras og er fyrsta stigs neytandi. Skógarþrösturinn étur snigilinn og er því annars stigs neytandi.","Fæðuvefir","Gras → kind, gæs, grasmaðkur, brekkusnigill\nKind → maður, tófa\nGæs → maður, tófa\nBrekkusnigill → skógarþröstur\nSkógarþröstur → tófa, minkur, köttur"],
+["Taflan sýnir lífmassa á fjórum stigum fæðupíramíða. Um það bil hve stór hluti lífmassans á grasætustigi er á kjötætustiginu fyrir ofan?",["Um 11%","Um 1%","Um 50%","Um 90%"],"9 / 80 ≈ 0,11, sem sagt um 11%. Lífmassinn minnkar upp píramíðann því megnið af fæðunni er brotið niður við öndun og fer ekki í vöxt.","Fæðupíramíðar","Stig | Lífmassi (g/m²)\nFrumframleiðendur | 900\nGrasætur | 80\nKjötætur | 9\nEfsta stig | 1"],
+["Taflan sýnir fjölda felda af þrúguhérum og gaupum á markaði nokkur ár. Hvernig skýrist það best að gaupum fjölgar á eftir hérunum?",["Meiri fæða gerir fleiri gaupum kleift að lifa","Gaupur éta gróðurinn sem hérarnir skilja eftir","Hérarnir fjölga sér á kostnað gaupanna","Gaupurnar eru fyrsta stigs neytendur"],"Gaupan nærist einkum á héranum. Toppar og lægðir í stofni rándýrsins koma því jafnan á eftir hámarki og lágmarki í stofni bráðarinnar.","Stofnsveiflur","Ár | Hérar (þús. felda) | Gaupur (þús. felda)\n1 | 120 | 15\n3 | 70 | 45\n5 | 15 | 35\n8 | 90 | 10"],
+["Árið 1911 var 25 hreindýrum sleppt á eyju þar sem hvorki voru rándýr né veiðimenn. Árið 1938 voru þau um 2000 en 1950 aðeins átta. Hver er líklegasta skýringin á hruninu?",["Ofbeit, landið bar ekki stofninn","Rándýr fluttust til eyjarinnar","Skotveiðar voru stundaðar af hörku","Dýrin syntu yfir til meginlandsins"],"Án rándýra varð offjölgun og landið þoldi ekki beitina, svo stofninn hríðféll. Dæmið sýnir að rándýr eru nauðsynleg í jafnvægi vistkerfa.","Stofnsveiflur"],
+["Hvers vegna nýtist skilgreiningin „safn einstaklinga sem geta átt saman frjó og eðlileg afkvæmi“ illa fyrir bakteríur?",["Þær æxlast kynlaust","Þær eru allar frumbjarga","Þær lifa utan vistkerfa","Þær mynda alltaf frjóa blendinga"],"Skilgreiningin byggir á kynæxlun. Tegundir baktería eru því skilgreindar út frá öðru, t.d. útliti, efnasamsetningu eða lífsháttum.","Tegundir"],
+["Hvers vegna eykur bruni kola og olíu magn koltvíoxíðs í loftinu?",["Kolefni sem lengi var utan hringrásarinnar losnar","Við brunann verður til nýtt kolefni úr súrefni","Kol og olía binda súrefni úr sjónum","Bruninn stöðvar ljóstillífun allra plantna"],"Kolefni úr leifum sem rotverur komust ekki að safnaðist fyrir í mó, kolum, olíu og jarðgasi á hundruðum milljóna ára. Við bruna losnar það sem CO₂ og eykur gróðurhúsaáhrif.","Hringrás kolefnis"]
+],
+7:[
+["Kind bítur gras sem á eru egg sullaveikibandorms. Í henni myndast sullur með bandormshöfðum. Hvaða hlutverki gegnir kindin í lífsferli ormsins?",["Hún er millihýsill","Hún er aðalhýsill","Hún er sníkill","Hún er rotvera"],"Í millihýsli fjölga ormarnir sér kynlaust (í sullinum). Aðalhýsillinn er hundur eða refur sem étur sullinn; í görnum hans verða höfuðin að kynþroska bandormum.","Flatormar"],
+["Í töflunni er lýst þremur liðdýrum. Hvaða flokki tilheyrir dýr B?",["Áttfætlum","Skordýrum","Krabbadýrum","Fjölfætlum"],"Líkami köngulóa og annarra áttfætlna er tvískiptur (höfuð samvaxið frambol), með átta fætur og einföld augu. Dýr A er skordýr og dýr C fjölfætla.","Áttfætlur","Dýr | Líkamshlutar | Fætur | Augu | Fálmarar\nA | 3 (höfuð, frambolur, afturbolur) | 6 | samsett | 2\nB | 2 (höfuð samvaxið frambol) | 8 | einföld | engir\nC | höfuð + margir áþekkir liðir | tveir á hverjum lið | samsett | 2"],
+["Barn á heimili er með njálg. Skömmu síðar eru fleiri á heimilinu smitaðir. Hver er líklegasta skýringin?",["Eggin þola þurrk og geymast í rúmfötum og ryki","Lirfurnar smjúga inn um húðina á iljunum","Ormurinn berst með biti flugna milli manna","Millihýsill, til dæmis hundur, ber eggin á milli"],"Kvenormarnir verpa við endaþarmsopið á nóttunni og eggin geymast í fötum, rúmfötum og ryki. Þaðan berast þau upp í munn og niður í garnir.","Þráðormar"],
+["Hvers vegna hentar geislótt líkamsgerð vel dýrum sem eru fastvaxin eða hægfara?",["Þau geta varist og náð í fæðu úr öllum áttum jafnt","Þau komast hraðar yfir með framenda á undan sér","Þau nýta höfuð með augum til að kanna nýtt umhverfi","Þau losna við saur sem annars yrði á vegi þeirra"],"Geislótt dýr hafa enga hægri eða vinstri hlið og snúa líkamspörtum til allra átta. Tvíhliða gerð með höfði á framenda hentar dýrum sem fara hratt yfir.","Geislótt og tvíhliða dýr"],
+["Nemandi fylgist með engisprettu: afkvæmið sem kemur úr egginu líkist foreldrunum en er minna og stækkar við hver hamskipti. Hvað kallast þessi þroskaferill?",["Hálfger myndbreyting","Alger myndbreyting","Kynlaus æxlun","Lagskipting"],"Í hálfgerðri myndbreytingu fer dýrið frá eggi í gyðlu og síðan í fullorðið skordýr. Í algerri myndbreytingu er lirfa og púpa, eins og hjá húsflugu.","Skordýr"],
+["Garðyrkjumaður gleðst yfir miklum fjölda ánamaðka í beðinu. Hvers vegna gera þeir gagn?",["Þeir breyta jurtaleifum í mold og losa um jarðveginn","Þeir sjúga blóð úr skordýrum sem éta plönturnar","Þeir vinna köfnunarefni úr loftinu fyrir ræturnar","Þeir éta þráðorma og njálg sem lifa í moldinni"],"Ánamaðkar lifa á rotnum laufum og öðrum jurtaleifum og breyta þeim í gróðurmold. Göngin losa um jarðveginn svo loft leikur um hann.","Liðormar"]
+],
+8:[
+["Mældur var líkamshiti tveggja dýra við mismunandi umhverfishita. Hvað má álykta af töflunni?",["Dýr A er jafnheitt en dýr B misheitt","Dýr A er misheitt en dýr B jafnheitt","Bæði dýrin eru jafnheit","Bæði dýrin eru misheit"],"Líkamshiti dýrs A helst jafn þótt umhverfið kólni; það hefur hitastillikerfi eins og fuglar og spendýr. Hiti dýrs B fylgir umhverfinu, eins og hjá fiskum, froskdýrum og skriðdýrum.","Fuglar og spendýr","Umhverfishiti | Dýr A | Dýr B\n5 °C | 39 °C | 6 °C\n15 °C | 39 °C | 15 °C\n30 °C | 40 °C | 29 °C"],
+["Árið 1935 var smitefni tiglaveiki einangrað sem hvítt, kristallað duft. Það geymdist þurrt í krukku, en ef því var stráð á tóbakslauf sýktust plönturnar. Hvað sýnir þetta?",["Veiran getur geymst óvirk en fjölgar sér í hýsli","Veiran er baktería sem myndar þolin dvalagró","Veiran hefur eigin efnaskipti inni í krukkunni","Veiran er eitur sem fjölgar sér ekki í laufum"],"Duft úr kristöllum getur ekki verið lifandi frumur, en samt fjölgar veiran sér þegar hún kemst í hýsilfrumur. Því er hún á mörkum lifandi vera og lífvana efnis.","Veirur"],
+["Vökvi úr sjúku dýri er síaður gegnum síu sem tekur í sig allar bakteríur. Síuvökvinn sýkir samt heilbrigð dýr og smitið berst áfram frá dýri til dýrs. Hvað bendir þetta til?",["Smitefnið er smærra en bakteríur","Smitefnið eru óvenju stórar bakteríur","Smitefnið eru sveppagró í vökvanum","Smitefnið er eitur úr dauðum bakteríum"],"Á þennan hátt uppgötvuðu menn veirur í lok 19. aldar; þær sleppa gegnum þéttustu síur og sjást ekki í ljóssmásjá. Eitur fjölgar sér ekki og gæti ekki borist áfram aftur og aftur.","Veirur"],
+["Inflúensubóluefni sem reyndist vel einn vetur veitir lítil vörn þann næsta. Hver er skýringin?",["Veiran þróast og nýir stofnar koma fram","Veiran hefur eigin efnaskipti sem eyða bóluefninu","Ónæmiskerfið gleymir öllu á einu ári","Bóluefni virka aðeins gegn bakteríum"],"Veirur breytast sífellt við þróun, svo ónæmi gegn einum stofni nýtist illa gegn þeim næsta. Mislingar og rauðir hundar kalla hins vegar fram ævilangt ónæmi.","Veirur"],
+["Kanínur voru fluttar til Ástralíu og urðu þar að plágu í gróðri. Hver er helsta ástæðan?",["Þar voru fá rándýr sem halda kanínum í skefjum","Loftslagið var of kalt fyrir innlenda grasbíta","Kanínurnar báru með sér veirupest sem drap keppinauta","Þar voru engar plöntur sem kanínur þola ekki"],"Nýbúar sem hafa enga náttúrulega fjendur fjölga sér oft úr hófi. Reynt var að hefta fjölgunina með veirupest sem skaðaði ekki aðrar tegundir.","Aðflutt dýr"],
+["Taflan sýnir nokkra áfanga í sögu lífsins samkvæmt steingervingum. Hve mörgum milljónum ára eftir fyrstu merkjum um kjörnunga birtust fyrstu fjölfrumungarnir?",["1400 milljónum ára","1700 milljónum ára","2800 milljónum ára","1560 milljónum ára"],"2100 − 700 = 1400 milljón ár. Elstu steingervingar eru af bakteríum, um 3800 milljón ára gamlir, en jörðin sjálf er um 4600 milljón ára.","Uppruni spendýra og fugla","Áfangi | Fyrir (milljón árum)\nElstu steingervingar (bakteríur) | 3800\nElstu merki um kjörnunga | 2100\nFyrstu fjölfrumungar | 700\nFjölbreyttir steingervingar birtast | 540\nFyrstu lífverur á landi | 400"]
+]
+};
+const QC={
+1:[
+["Hvað heitir hópur svipaðra frumna sem gegnir tilteknu hlutverki?",["Vefur","Líffæri","Líffærakerfi","Stofn"],"Vefur er hópur svipaðra frumna með sameiginlegt hlutverk, t.d. vöðvavefur. Líffæri eru úr nokkrum vefjagerðum.","Skipulagseiningar"],
+["Bakteríur og fyrnur eru dreifkjarnafrumur. Hvað er rétt um dreifkjarnafrumur?",["Erfðaefnið er ekki umlukið kjarnahimnu","Þær hafa mörg himnubundin frumulíffæri","Þær mynda alltaf stóra fjölfrumunga","Þær finnast eingöngu í ríki sveppa"],"Dreifkjarnafrumur hafa engin himnubundin frumulíffæri og erfðaefnið er ekki innan kjarnahimnu. Sveppir, plöntur og dýr eru úr heilkjarnafrumum.","Dreifkjarnafrumur og heilkjarnafrumur"],
+["Satt eða ósatt: Í þróunartré tákna greinamótin sameiginlega forfeður.",["Satt","Ósatt, þau tákna núlifandi tegundir","Ósatt, þau tákna útdauðar tegundir","Ósatt, þau tákna lengd þróunar"],"Greinamótin eru þar sem greinar aðskiljast og tákna sameiginlega forfeður. Greinarnar tákna þróun hópa og lengd þeirra hve lengi þróunin stóð hlutfallslega.","Þróunartré"],
+{w:1,q:"Nefndu fimm einkenni lífvera.",m:"Til dæmis: (1) skipulag – gerðar úr einni eða fleiri frumum; (2) skynjun og viðbrögð við áreiti; (3) fjölgun; (4) aðlögun og þróun; (5) vöxtur og þroski; (6) samvægi – stjórnun og samhæfing innri starfsemi; (7) orkuvinnsla. Fimm af þessum gefa fullt hús.",t:"Einkenni lífvera"},
+{w:1,q:"Nefndu lénin þrjú og lýstu hverju þeirra í stuttu máli.",m:"Bakteríur: einfrumungar án kjarna (dreifkjörnungar). Fyrnur (arkeur): einfrumungar án kjarna sem lifa oft við öfgakenndar aðstæður, t.d. í heitum hverum, og eru erfðafræðilega mjög ólíkar bakteríum. Heilkjörnungar: lífverur úr frumu eða frumum með kjarna; þar eru ríki dýra, plantna, sveppa og nokkur ríki frumvera.",t:"Lén"}
+],
+2:[
+["Hvað heitir smásjáin sem skýtur rafeindum á sýni og getur stækkað meira en milljónfalt?",["Rafeindasmásjá","Ljóssmásjá","Víðsjá","Stækkunargler"],"Rafeindasmásjá hefur mun meiri upplausn en ljóssmásjá; í henni sjást t.d. veirur. Myndirnar eru svarthvítar og eru litaðar í tölvu eftir á.","Smásjár"],
+["Hver smíðaði einfalda smásjá 1675 og sá fyrstur bakteríur, sem hann kallaði „animalcules“?",["Antonie van Leeuwenhoek","Robert Hooke","Matthias Schleiden","Theodor Schwann"],"Leeuwenhoek var hollenskur vefnaðarvörukaupmaður sem sá smásæjar lífverur í vatnsdropa og lýsti hreyfingum þeirra.","Frumukenningin"],
+["Satt eða ósatt: Slímhjúpur baktería veitir vörn gegn þurrki og gegn frumum ónæmiskerfisins.",["Satt","Ósatt, hann er hreyfifæri","Ósatt, hann er úr beðmi","Ósatt, hann geymir litninginn"],"Slímhjúpur er ysta lag sumra baktería; hann ver gegn þurrki og ónæmisfrumum og tekur þátt í myndun örveruþekju.","Dreifkjörnungar"],
+{w:1,q:"Hverjar eru fullyrðingar frumukenningarinnar og hverjir settu hana fram?",m:"Þýsku náttúrufræðingarnir Matthias Schleiden og Theodor Schwann settu hana fram um 1840. Fullyrðingarnar eru þrjár: (1) Fruman er minnsta eining lífs. (2) Allar lífverur eru gerðar úr frumum. (3) Allar frumur eru komnar af öðrum frumum.",t:"Frumukenningin"},
+{w:1,q:"Nefndu fjóra frumuhluta bakteríu og hlutverk hvers þeirra.",m:"Til dæmis: litningur á kjarnasvæði – geymir DNA; netkorn – mynda prótín; frumuhimna – afmarkar frumuna og stýrir flutningi efna; frumuveggur úr slímpeptíðum – vörn og lögun; slímhjúpur – vörn gegn þurrki og ónæmisfrumum; svipa – hreyfifæri; festiþræðir – festa bakteríuna við yfirborð; tengiþræðir – tengiæxlun; plasmíð – hringlaga aukalitningur sem flyst milli baktería.",t:"Dreifkjörnungar"}
+],
+3:[
+["Hvað heitir frumulíffærið sem er umlukið tvöfaldri himnu, með fellingum í þeirri innri, og myndar ATP?",["Hvatberi","Grænukorn","Kjarni","Oxunarkorn"],"Hvatberinn er orkuver frumunnar; fellingar innri himnunnar auka flatarmál fyrir bruna. Innst er hvatberamergurinn með ensímum, netkornum og eigin DNA.","Hvatberi"],
+["Hvaða millifrumutengingar halda saman frumum í vefjum sem teygjast, t.d. húð og hjarta?",["Frumutenglar","Þétttengi","Tengideplar","Frymisbrýr"],"Frumutenglar finnast aðeins í dýrafrumum og halda saman frumum í teygjanlegum vefjum eins og húð, hjarta og vöðvum.","Millifrumutengingar"],
+["Satt eða ósatt: Kornótta frymisnetið fær nafn sitt af netkornum sem sitja utan á því.",["Satt","Ósatt, kornin eru kjarnakorn","Ósatt, kornin eru oxunarkorn","Ósatt, það er slétta frymisnetið"],"Netkornin utan á kornótta frymisnetinu mynda prótín sem flytjast inn í holrými þess og taka á sig rétta lögun. Slétta frymisnetið hefur engin netkorn.","Frymisnet"],
+{w:1,q:"Nefndu þrjú atriði sem eru ólík í dýrafrumu og plöntufrumu.",m:"Plöntufrumur hafa frumuvegg (úr beðmi) sem dýrafrumur hafa ekki. Plöntufrumur hafa grænukorn og geta ljóstillífað. Plöntufrumur hafa stóra miðlæga safabólu. Plöntufrumur tengjast með frymisbrúm en dýrafrumur með t.d. tengideplum, þétttengjum og frumutenglum. Dýrafrumur hafa deilikorn sem plöntufrumur hafa ekki.",t:"Dýra- og plöntufrumur"},
+{w:1,q:"Hvað segir kenningin um innanfrumusamlífi og hvaða rök styðja hana?",m:"Lynn Margulis setti kenninguna fram 1967. Samkvæmt henni er hvatberinn upprunninn úr loftháðri bakteríu og grænukornið úr ljóstillífandi bakteríu sem heilkjarna hýsilfruma innlimaði; með tímanum urðu þær að frumulíffærum. Rök: hvatberar og grænukorn hafa eigið DNA og eigin netkorn og líkjast bakteríum að stærð og byggingu.",t:"Innanfrumusamlífi"}
+],
+4:[
+["Hvað heitir lausn sem hefur hærri styrk uppleystra efna en frumuvökvinn?",["Yfirþrýstin lausn","Undirþrýstin lausn","Jafnþrýstin lausn","Valgegndræp lausn"],"Í yfirþrýstinni lausn er meiri styrkur uppleystra efna utan frumu; vatn flæðir út og dýrafruma skreppur saman.","Osmósa"],
+["Hvaða flutningsmáti flytur prótín, t.d. hormón og meltingarensím, út úr frumu?",["Útfrumun","Innfrumun","Agnát","Örvað flæði"],"Við útfrumun rennur himnublaðra með efninu saman við frumuhimnuna og innihaldið losnar út.","Útfrumun"],
+["Satt eða ósatt: Einfalt flæði krefst orku í formi ATP.",["Ósatt, flæði krefst ekki orku","Satt, allt flæði krefst ATP","Satt, ef efnið er fituleysanlegt","Ósatt, það notar aðeins glúkósa"],"Einfalt flæði er óvirkur flutningur eftir styrkfallanda í gegnum fosfólípíðlagið og byggist á hreyfiorku agnanna. Aðeins virkur flutningur krefst ATP.","Flæði"],
+{w:1,q:"Útskýrðu hvort hugtak stuttlega: einfalt flæði og örvað flæði.",m:"Einfalt flæði: efni flytjast eftir styrkfallanda beint í gegnum fosfólípíðlagið án orku, t.d. O₂, CO₂, fitusýrur og fituleysanleg vítamín. Örvað flæði: efni flytjast líka eftir styrkfallanda án orku, en með hjálp prótíngangna (t.d. jónir eins og Na⁺ og K⁺) eða flutningsprótína (t.d. glúkósi, amínósýrur og B- og C-vítamín).",t:"Flæði"},
+{w:1,q:"Nefndu helstu efnisþætti frumuhimnunnar og hlutverk hvers þeirra.",m:"Tvöfalt lag fosfólípíða: vatnssæknir hausar út, vatnsfælnir halar inn; myndar grunn himnunnar og hindrar vatnsleysanleg efni. Íhimnuprótín: göng og dælur sem flytja efni. Áhimnuprótín: liggja utan á himnunni og taka þátt í að merkja frumuna. Viðtakaprótín: bindast ákveðnum efnum, t.d. hormónum. Sykrur (sykruprótín og sykrulípíð) utan á frumunni: merkja frumuna svo ónæmiskerfið þekki hana. Kólesteról í dýrafrumum: hefur áhrif á fljótanleika himnunnar.",t:"Bygging frumuhimnu"}
+],
+5:[
+["Hvaða fullyrðing um bakteríur er rétt?",["Frumur þeirra eru án afmarkaðs kjarna","Þær eru allar ófrumbjarga rotverur","Þær teljast til ríkis frumvera","Þær hafa allar grænukorn í frumum"],"Bakteríur eru dreifkjörnungar, án kjarnahjúps. Sumar eru frumbjarga en langflestar ófrumbjarga.","Bakteríur"],
+["Frumdýrum er skipt í svipudýr, slímdýr, brádýr og gródýr. Eftir hverju er sú flokkun miðuð?",["Hreyfifærum","Fæðuvali","Stærð frumunnar","Fjölda kjarna"],"Svipudýr hreyfa sig með svipum, slímdýr með skinfótum og brádýr með bifhárum. Gródýr hafa engin hreyfifæri.","Frumdýr"],
+["Hvaða fullyrðing um frumþörunga er rétt?",["Skoruþörungar geta litað sjóinn rauðan","Kísilþörungar eru án frumuveggs","Augnglennungar lifa aðeins í sjó","Gullþörungar hreyfa sig með skinfótum"],"Við ofvöxt skoruþörunga verður sjórinn rauður og eitraður fiskum. Kísilþörungar hafa vegg úr kísli og augnglennungar lifa í ferskvatni.","Frumþörungar"],
+{w:1,q:"Útskýrðu stuttlega hvert hugtak: loftháð baktería, loftfirrt baktería og loftóháð baktería.",m:"Loftháð baktería þarfnast óbundins súrefnis og andar; hún hefur sams konar ensímakerfi og hvatberar. Loftfirrt baktería getur ekki nýtt súrefni en fær orku úr fæðuefnum við gerjun; margar þeirra drepast ef þær komast í súrefni. Loftóháð baktería andar þegar súrefni er í boði en kemst af án þess (með gerjun) ef svo ber undir.",t:"Bakteríur og súrefni"},
+{w:1,q:"Nefndu þrjú form samlífs og útskýrðu hvert þeirra með dæmi.",m:"Samhjálp: báðir aðilar hafa gagn, t.d. örverur í vömb jórturdýra sem sundra beðmi og fá skjól og fæðu, eða garnabakteríur sem mynda vítamín. Gistilíf: gesturinn hefur gagn en hýsillinn hvorki gagn né tjón, t.d. meinlausar bakteríur í húð og meltingarfærum. Sníkjulíf: sníkillinn sækir fæðu til hýsilsins og veldur honum tjóni, t.d. sýklar (sjúkdómsbakteríur) eða malaríusýkillinn. Sníkjulíf er algengasta samlífsformið.",t:"Samlíf"}
+],
+6:[
+["Hvaða fullyrðing um svepparíkið er rétt?",["Sveppir eru ófrumbjarga og melta fæðuna utan líkamans","Sveppir eru frumbjarga og ljóstillífa í sveppþráðum","Sveppir taka fæðuna inn og melta hana í meltingarvegi","Sveppir eru allir einfrumungar sem hreyfa sig með svipum"],"Frumur sveppa gefa frá sér ensím út í umhverfið sem sundra fæðunni, og sveppirnir taka svo til sín smáu efnin. Dýr taka fæðuna hins vegar inn í meltingarfæri (átlíf).","Sveppir"],
+["Í hvaða hluta blómsins myndast frjókornin?",["Í frjóhnöppum fræflanna","Í egglegi frævunnar","Í fræni frævunnar","Í blómbotninum"],"Fræflar eru stilkar (frjóþræðir) með hnúð, frjóhnapp, á endanum og þar myndast frjókornin. Eggfrumurnar verða til í frævunni.","Blómhlutar"],
+["Hverjar eftirtalinna plantna fjölga sér og dreifast með gróum?",["Burknar og elftingar","Barrtré og einir","Rósir og sóleyjar","Grös og birki"],"Gróplöntur eru þörungar, mosar og byrkningar (jafnar, elftingar og burknar). Barrtré og blómplöntur eru fræplöntur.","Gróplöntur og fræplöntur"],
+{w:1,q:"Fléttur (skófir) eru kallaðar samsettar lífverur. Lýstu úr hverju þær eru og hvers vegna þær eru dæmi um samlífi.",m:"Flétta er sambýli svepps og þörunga (í sumum tegundum einnig blábaktería). Sveppurinn er sá hluti sem við sjáum; hann vinnur vatn úr loftinu og dregur steinefni úr steininum með þráðum, en hann er ófrumbjarga. Þörungarnir inni í sveppnum ljóstillífa og framleiða lífræna fæðu, en þeir þurfa raka og skjól sem sveppurinn veitir. Hvorugur aðilinn getur án hins verið, svo þetta er samhjálp. Fléttur nema oft fyrstar land á berangri, t.d. á nýju hrauni. Dæmi: fjallagrös og hreindýramosi.",t:"Fléttur"},
+{w:1,q:"Útskýrðu hvort hugtak stuttlega: frævun og frjóvgun.",m:"Frævun er flutningur frjókorna frá fræfli á frævu, t.d. með vindi (vindfrævun) eða skordýrum (skordýrafrævun). Frjóvgun verður á eftir: sáðfruma úr frjókorninu berst niður í frævuna og rennur saman við eggfrumu. Af frjóvguðu eggi þroskast síðan fræ.",t:"Frævun og frjóvgun"}
+],
+9:[
+["Í fæðuvef eru keðjurnar gras → kind → tófa og gras → brekkusnigill → skógarþröstur → tófa. Á hvaða fæðuhjalla er tófan?",["Bæði annars og þriðja stigs neytandi","Eingöngu annars stigs neytandi","Eingöngu þriðja stigs neytandi","Bæði fyrsta og annars stigs neytandi"],"Þegar tófan étur kind (grasætu) er hún annars stigs neytandi, en þegar hún étur skógarþröst, sem étur snigil, er hún þriðja stigs neytandi. Í fæðuvefjum getur sama dýrið verið á fleiri en einu stigi.","Fæðuvefir"],
+["Hvað gerist að jafnaði við orkuna þegar hún flyst frá einum fæðuhjalla til þess næsta?",["Um 90% tapast, mest sem varmi","Um 90% safnast fyrir á efsta stigi","Um 10% tapast, mest sem varmi","Um helmingur fer aftur til plantna"],"Megnið af fæðunni er brotið niður við öndun til að knýja lífsstörf og orkan breytist í varma. Því nær aðeins lítill hluti, um 10%, upp á næsta stig.","Orkuflæði"],
+["Hvert er hlutverk sundrenda í vistkerfi?",["Að losa ólífræn efni úr dauðum leifum","Að binda sólarorku í lífræn efni","Að halda stofnum grasæta í skefjum","Að flytja frjókorn á milli blóma"],"Sundrendur (bakteríur og sveppir) sundra leifum dauðra lífvera og halda þannig uppi hringrás efna. Plönturnar nýta ólífrænu efnin sem hráefni við ljóstillífun.","Sundrendur"],
+{w:1,q:"Hvað er átt við með fæðuhjalla (stigi í fæðukeðju)? Nefndu fæðuhjallana í keðjunni plöntusvif → dýrasvif → loðna → þorskur → selur og útskýrðu hvers vegna færri dýr geta lifað á efri hjöllunum.",m:"Fæðuhjalli er staða lífveru í fæðukeðju, þ.e. hversu mörgum skrefum frá frumframleiðendum hún er. Plöntusvif er frumframleiðandi, dýrasvif fyrsta stigs neytandi, loðna annars stigs, þorskur þriðja stigs og selur fjórða stigs neytandi. Á hverju stigi notar lífveran megnið af fæðunni til öndunar og orkan breytist í varma, svo aðeins um 10% orkunnar nær upp á næsta hjalla. Þess vegna er minna af orku og yfirleitt minni lífmassi á efri hjöllunum.",t:"Fæðuhjallar"},
+{w:1,q:"Útskýrðu stuttlega hugtökin búsvæði, líffélag, vistkerfi og stofn.",m:"Búsvæði er afmarkað svæði innan lífhvolfsins þar sem lífsskilyrði eru önnur en utan þess, t.d. skógur, tjörn eða fjara. Líffélag eru allar lífverur sem lifa á búsvæðinu. Vistkerfi er líffélagið og búsvæðið (lífvana umhverfið) saman sem ein heild. Stofn er safn lífvera af sömu tegund sem lifa á sama svæði og eiga oftar afkvæmi innbyrðis en með einstaklingum utan stofnsins.",t:"Undirstöðuhugtök"}
+],
+7:[
+["Hvert eftirtalinna dýra hefur sjóæðakerfi?",["Ígulker","Smokkur","Marglytta","Trjónukrabbi"],"Öll skrápdýr, en engin önnur dýr, hafa sjóæðakerfi. Það tengist stilkum eða sogfótum, sem krossfiskar og ígulker nota til að hreyfa sig og krossfiskar til að opna samlokur.","Skrápdýr"],
+["Hvert eftirtalinna dýra telst til krabbadýra?",["Hrúðurkarl","Sporðdreki","Tvinnfætla","Silfurskotta"],"Hrúðurkarlar eru krabbadýr eins og krabbar, rækjur og marflær. Sporðdreki er áttfætla, tvinnfætla fjölfætla og silfurskotta skordýr.","Krabbadýr"],
+["Sandmaðkur, læknablóðsuga og ánamaðkur tilheyra öll fylkingu:",["Liðorma","Þráðorma","Flatorma","Lindýra"],"Liðormar einkennast af líkama sem skiptist í marga liði. Til þeirra teljast ánamaðkar, burstormar (t.d. sandmaðkur) og íglur (blóðsugur).","Liðormar"],
+{w:1,q:"Nefndu þrjú atriði sem greina könguló frá skordýri.",m:"1) Líkami köngulóar er tvískiptur (höfuð samvaxið frambol + afturbolur) en skordýrs þrískiptur (höfuð, frambolur, afturbolur). 2) Könguló hefur átta fætur en skordýr sex. 3) Augu köngulóar eru einföld en skordýr hafa stór samsett augu úr augnpípum. Auk þess hafa skordýr fálmara og oftast vængi, en köngulær ekki; köngulær hafa spunakirtla aftan á líkamanum.",t:"Áttfætlur og skordýr"},
+{w:1,q:"Nefndu þrjá flokka lindýra og lýstu einu einkenni hvers.",m:"Samlokur: umluktar tveimur skeljum sem tengjast með hjör og lokast með dráttarvöðvum; höfuðlausar. Sniglar: flestir með snúna kalkskel (kuðung) og höfuð með augum og fálmurum; skrapa fæðu með skráptungu; landsniglar anda með lungum (ummynduðu möttulholi). Smokkar: rýr eða engin skel, átta eða tíu armar með sogskálum, synda hratt með vatnsgusu úr stútnum og geta spýtt bleki.",t:"Lindýr"}
+],
+8:[
+["Í hvaða hryggdýrum er brjósk þar sem önnur hryggdýr hafa bein?",["Háfiskum og skötum","Froskum og salamöndrum","Eðlum og slöngum","Nefdýrum og pokadýrum"],"Háfiskar og skötur eru brjóskfiskar. Hjá öðrum hryggdýrum er stoðgrindin úr beini, meðal annars hryggur úr hryggjarliðum.","Fiskar"],
+["Hver eftirtalinna fullyrðinga er rétt?",["Engin froskdýr þrífast í sjó","Allir fiskar hrygna og frjóvgun er alltaf ytri","Slöngur hafa augnalok en engin ytri eyru","Krókódílar ala lifandi unga í vatni"],"Froskdýr lifa öll í ferskvatni. Karfinn á unga (innri frjóvgun), slöngur hafa hvorki ytri eyru né augnalok og krókódílar skríða á land til að verpa.","Froskdýr og skriðdýr"],
+["Hvaða fjórar gerðir dýra hafa náð valdi á flugi fyrir eigin vöðvaafli?",["Skordýr, fuglar, leðurblökur og flugeðlur","Skordýr, fuglar, leðurblökur og flugfiskar","Fuglar, leðurblökur, flugeðlur og íkornar","Skordýr, fuglar, flugeðlur og risaeðlur"],"Skordýr, fuglar og leðurblökur (spendýr) fljúga nú; flugeðlur, sérstakur undirflokkur skriðdýra, flugu á miðlífsöld. Flugfiskar og flugíkornar svífa aðeins.","Fuglar"],
+{w:1,q:"Hvað eiga froskdýr og skriðdýr sameiginlegt og hvað greinir þau að? Nefndu að minnsta kosti tvö atriði af hvoru tagi.",m:"Líkt: bæði eru hryggdýr og misheit (líkamshiti fylgir umhverfinu); fullorðin dýr anda með lungum og flest eru ferfætt. Ólíkt: froskdýr hrygna flest í vatni og lirfurnar (halakörtur) anda með tálknum, en skriðdýr verpa á landi eggjum með skurn eftir innri frjóvgun (sum ala unga). Froskdýr hafa raka húð og anda að hluta með henni, en skriðdýr hafa þurra, vatnsþétta húð. Froskdýr eru háð ferskvatni alla ævi en skriðdýr voru fyrstu hryggdýrin sem löguðu sig algerlega að lífi á landi.",t:"Froskdýr og skriðdýr"},
+{w:1,q:"Útskýrðu hvort hugtak stuttlega: kápa og hjúpur veiru. Hvað er átt við þegar veira er sögð nakin?",m:"Kápa er skel úr prótíni sem umlykur kjarnsýru veirunnar; hana hafa allar veirur. Hjúpur er viðbótarlag úr samsettu prótíni utan á kápunni, sem aðeins sumar veirur hafa (t.d. inflúensuveira, hettusóttarveira og alnæmisveira). Veira sem hefur engan hjúp er sögð nakin (t.d. bólusóttarveira og mænusóttarveira).",t:"Veirur"}
+]
+};
+const QD={
+1:[
+["Í þróunartré Carls Woese (byggðu á erfðaefnisrannsóknum) greinast fyrnur og heilkjörnungar frá sameiginlegri grein. Hvað má álykta af því?",["Fyrnur eru skyldari heilkjörnungum en bakteríum","Bakteríur eru skyldari heilkjörnungum en fyrnum","Fyrnur og bakteríur eru sama lénið","Heilkjörnungar þróuðust úr nútímabakteríum"],"Greinamót tákna sameiginlega forfeður. Fyrnur og heilkjörnungar eiga sameiginlegan forföður sem bakteríur deila ekki, þótt fyrnur séu dreifkjörnungar eins og bakteríur.","Þróunartré","Þróunartré Woese:\nBakteríur – sér grein frá rót\nFyrnur og heilkjörnungar – greinast frá sameiginlegri grein"],
+["Tegund A og tegund B eru í sömu ættkvísl. Tegund C er í sömu ætt en annarri ættkvísl. Hvað er rétt?",["A og B eru skyldari en A og C","A og C eru skyldari en A og B","Allar þrjár eru jafnskyldar","B og C hljóta að vera sama tegundin"],"Ættkvísl er lægra flokkunarstig en ætt, svo tegundir í sömu ættkvísl eru mjög skyldar. Því lægra sem sameiginlega stigið er, því meiri skyldleiki.","Flokkunarstig"],
+["Hvað af eftirfarandi lýsir vistkerfi en ekki samfélagi?",["Lífverur svæðis ásamt umhverfisþáttum","Allir stofnar sem lifa á svæðinu","Einstaklingar einnar tegundar á svæði","Öll vistkerfi sem tilheyra Jörðinni"],"Samfélag er allir stofnar á svæði; vistkerfi bætir við umhverfisþáttunum. Öll vistkerfi Jarðar mynda lífhvolfið.","Skipulagseiningar"],
+["Hvernig útskýrir bókin fjölbreytileika lífs á jörðinni?",["Stökkbreytingar og náttúruval","Samvægi og orkuvinnsla","Vöxtur og þroski","Ljóssækni og efnasækni"],"Stökkbreytingar (tilviljanakenndar breytingar á erfðaefni) skapa breytileika og náttúruval velur úr hæfustu lífverurnar. Með tímanum leiðir þróun til nýrra tegunda.","Þróun"],
+{w:1,q:"Berðu saman einfrumunga og fjölfrumunga. Hvað er líkt og hvað ólíkt? Nefndu dæmi um hvort tveggja.",m:"Líkt: báðir eru lífverur úr frumum, búa yfir skipulagi og öðrum einkennum lífs (fjölgun, orkuvinnslu, samvægi o.fl.) og flytja DNA til afkvæma við fjölgun. Ólíkt: einfrumungur er ein fruma sem sinnir allri starfsemi, t.d. baktería; hann fjölgar sér með því að tvöfalda DNA og skipta sér. Fjölfrumungur er úr mörgum frumum sem geta sérhæft sig og myndað vefi, líffæri og líffærakerfi, t.d. lundi eða maður; margir fjölfrumungar mynda sérhæfðar kímfrumur til æxlunar.",t:"Einfrumungar og fjölfrumungar"}
+],
+2:[
+["Taflan sýnir fjögur fyrirbæri. Hvert þeirra sést EKKI í ljóssmásjá en sést í rafeindasmásjá?",["Flensuveira","Baktería","Rautt blóðkorn","Plöntufruma"],"Veirur eru svo smáar að þær sjást aðeins í rafeindasmásjá. Bakteríur og heilkjarnafrumur sjást í ljóssmásjá, sem stækkar um 400–1000 falt.","Smásjár","Flensuveira: um 0,1 µm\nBaktería: um 1–5 µm\nRautt blóðkorn: um 8 µm\nPlöntufruma: um 10–100 µm"],
+["Hvers vegna geta frumur ekki orðið mjög stórar?",["Yfirborð verður hlutfallslega of lítið","Kjarninn rúmast ekki lengur í frumunni","Frumuhimnan verður of þykk og stíf","Netkornin hætta að mynda prótín"],"Rúmmál eykst hraðar en yfirborð. Of stór fruma gæti ekki tekið inn efni og losað úrgang nógu hratt um yfirborðið til að anna efnaskiptum.","Stærð fruma"],
+["Rannsakandi þarf að greina fíngerða byggingu inni í hvatbera en vill líka fylgjast með lifandi frumu skipta sér. Hvað er rétt?",["Rafeindasmásjá fyrir hið fyrra, ljóssmásjá fyrir hið síðara","Ljóssmásjá fyrir hið fyrra, rafeindasmásjá fyrir hið síðara","Rafeindasmásjá fyrir bæði verkefnin, enda meiri upplausn","Víðsjá fyrir hið fyrra, rafeindasmásjá fyrir hið síðara"],"Rafeindasmásjá hefur mun meiri upplausn en ekki er hægt að skoða lifandi sýni í henni. Ljóssmásjá nýtist til að skoða lifandi sýni.","Smásjár"],
+["Hvaða frumuhluti finnst bæði í bakteríum og í heilkjarnafrumum?",["Netkorn","Kjarnahimna","Hvatberar","Frymisflétta"],"Netkorn eru í nánast öllum frumum en eru minni í dreifkjörnungum. Kjarnahimna, hvatberar og frymisflétta eru himnubundin og finnast aðeins í heilkjörnungum.","Almennt um frumur"],
+{w:1,q:"Berðu saman dreifkjörnunga og heilkjörnunga. Hvað er líkt og hvað ólíkt?",m:"Líkt: báðar gerðir hafa frumuhimnu, umfrymi, DNA og netkorn; sumar hafa frumuvegg og svipur. Ólíkt: dreifkjörnungar (bakteríur og fyrnur) hafa engan kjarna – DNA er í hringlaga litningi á kjarnasvæði – og engin himnubundin frumulíffæri; þeir eru litlir, um 0,1–5 µm, og geta haft plasmíð. Heilkjörnungar (dýr, plöntur, sveppir, frumverur) hafa kjarna með kjarnahimnu og þráðlaga litningum og himnubundin frumulíffæri eins og hvatbera og frymisnet; þeir eru stærri, um 10–100 µm.",t:"Dreif- og heilkjörnungar"}
+],
+3:[
+["Fylgdu ferli meltingarensíms sem fruma seytir. Hver er rétt röð?",["Netkorn → kornótt frymisnet → frymisflétta → seytibóla","Kjarnakorn → slétt frymisnet → leysibóla → seytibóla","Netkorn → frymisflétta → kornótt frymisnet → seytibóla","Kornótt frymisnet → netkorn → frymisflétta → leysibóla"],"Netkorn á kornótta frymisnetinu mynda prótínið, það mótast í frymisnetinu, flyst í blöðrum til frymisfléttunnar þar sem það er sérhæft og merkt, og fer svo í seytibólu að frumuhimnu (útfrumun).","Himnukerfi"],
+["Hvað eiga hvatberar og grænukorn sameiginlegt?",["Tvær himnur, eigið DNA og netkorn","Ein himna, blaðgræna og eigið DNA","Tvær himnur og finnast í öllum frumum","Ein himna og mynda bæði ATP úr ljósi"],"Hvort tveggja er umlukið tveimur himnum og hefur eigið DNA og netkorn; þetta styður kenninguna um innanfrumusamlífi. Grænukorn finnast aðeins í plöntum og þörungum.","Hvatberi og grænukorn"],
+["Taflan sýnir tvær jöfnur. Hvaða fullyrðing er rétt?",["Myndefni jöfnu 1 eru hvarfefni jöfnu 2","Jafna 1 fer aðeins fram í dýrafrumum","Jafna 2 fer aðeins fram í plöntum","Báðar jöfnur losa súrefni"],"Ljóstillífun (jafna 1, í grænukornum) býr til glúkósa og súrefni; bruni (jafna 2, aðallega í hvatberum) notar þau og myndar CO₂, vatn og ATP. Plöntufrumur hafa líka hvatbera.","Hvatberi og grænukorn","Jafna 1: 6CO₂ + 6H₂O + ljósorka → C₆H₁₂O₆ + 6O₂\nJafna 2: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP"],
+["Hvað er sameiginlegt með tengideplum og frymisbrúm?",["Göng milli samliggjandi fruma","Finnast báðir í plöntufrumum","Koma í veg fyrir leka milli fruma","Eru eins að byggingu"],"Bæði eru göng sem leyfa flutning efna og samskipti milli samliggjandi fruma; tengideplar í dýrafrumum og frymisbrýr í plöntufrumum. Þau eru þó ólík að byggingu.","Millifrumutengingar"],
+{w:1,q:"Útskýrðu hvert hugtak stuttlega: örþræðir, milliþræðir og örpíplur.",m:"Allt eru þetta prótínþræðir frymisgrindarinnar. Örþræðir eru þynnstir og taka þátt í hreyfingu frumuhluta, t.d. við frumuskiptingu og vöðvasamdrátt. Milliþræðir viðhalda lögun frumunnar og staðsetningu frumulíffæra; keratín í húð, hári og nöglum er dæmi. Örpíplur eru sverastar; þær hjálpa við hreyfingu frumulíffæra og litninga við frumuskiptingu, mynda bifhár, svipur og deilikorn.",t:"Frymisgrind"}
+],
+4:[
+["Taflan sýnir eiginleika fjögurra flutningsmáta. Hvaða flutningsmáti er X?",["Virkur flutningur","Einfalt flæði","Örvað flæði","Osmósa"],"Aðeins virkur flutningur flytur efni á móti styrkfallanda og þarf þá ATP og prótíndælu, t.d. Na⁺/K⁺ dæluna.","Flutningsleiðir","Flutningsmáti | Þarf ATP? | Þarf prótín? | Stefna\nX | já | já (dæla) | á móti styrkfallanda\nY | nei | já (göng) | eftir styrkfallanda\nZ | nei | nei | eftir styrkfallanda"],
+["Plöntufruma og rauð blóðkorn eru sett í hreint vatn. Hver er munurinn á niðurstöðunni?",["Blóðkornin geta sprungið en plöntufruman ekki","Plöntufruman getur sprungið en blóðkornin ekki","Báðar gerðir skreppa saman","Báðar gerðir springa jafnt"],"Hreint vatn er undirþrýstin lausn og vatn flæðir inn í báðar. Frumuveggur plöntufrumunnar kemur í veg fyrir að hún rofni, en blóðkornin hafa engan frumuvegg.","Osmósa"],
+["Hvers vegna kemst súrefni auðveldlega í gegnum frumuhimnuna en glúkósi ekki?",["Súrefni er lítið og óhlaðið en glúkósi vatnsleysanlegur","Glúkósi binst kólesteróli og stöðvast í himnunni","Súrefni er alltaf flutt inn með Na⁺/K⁺ dælunni","Glúkósi er fituleysanlegur og situr fastur í fitulaginu"],"Litlar óhlaðnar sameindir og fituleysanleg efni smjúga á milli fosfólípíða. Vatnsfælnir halarnir hindra vatnsleysanlegar sameindir eins og glúkósa, sem þarf flutningsprótín.","Valgegndræpi"],
+["HIV-veiran getur aðeins sýkt ákveðnar frumur ónæmiskerfisins. Hver er skýringin?",["Hún binst aðeins ákveðnum viðtakaprótínum","Hún kemst aðeins inn um frymisbrýr frumnanna","Hún sýkir aðeins frumur sem hafa frumuvegg","Hún þarf mikið kólesteról til að fjölga sér"],"Viðtakar bindast aðeins ákveðnum efnum. Veira hermir eftir efni sem binst viðtakanum og sýkir því aðeins frumur með þennan viðtaka.","Viðtakaprótín"],
+{w:1,q:"Berðu saman innfrumun og útfrumun. Hvað er líkt og hvað ólíkt? Nefndu dæmi.",m:"Líkt: bæði flytja stærri efni og agnir yfir frumuhimnuna í himnublöðrum og eru talin til virks flutnings. Ólíkt: við innfrumun myndast dæld í frumuhimnunni utan um efnið, hún lokast og verður að blöðru í umfryminu; frymisdrykkja er þegar vökvi er tekinn inn en agnát þegar föst efni eru tekin inn, t.d. þegar átfrumur gleypa sýkla. Við útfrumun flyst blaðra að frumuhimnunni, rennur saman við hana og innihaldið losnar út, t.d. hormón og meltingarensím.",t:"Innfrumun og útfrumun"}
+],
+5:[
+["Hvers vegna lýsir skipting lífheimsins í þrjú fylki skyldleika lífvera betur en skipting í fimm ríki?",["Hún byggir á samanburði á erfðaefni","Hún byggir á útliti og stærð lífvera","Hún aðskilur plöntur og dýr skýrar","Hún flokkar sveppi og plöntur saman"],"Því lengra sem síðan deildir skildust að, þeim mun ólíkara er erfðaefnið. Erfðagreining sýndi að dreifkjörnungar eru af tveimur ólíkum stofnum, bakteríum og fornbakteríum.","Meginflokkun"],
+["Tvær ljóstillífunarbakteríur nota ljósorku og koltvíoxíð. Baktería A lifir í vatni, baktería B í hver. Hvað er rétt um þær?",["A losar súrefni en B brennistein","Báðar losa súrefni út í umhverfið","A losar brennistein en B súrefni","Hvorug þeirra þarfnast ljósorku"],"Baktería A klýfur vatn eins og plöntur og losar O₂. Baktería B hefur gerilblaðgrænu og klýfur brennisteinsvetni, svo hún losar brennistein í stað súrefnis.","Frumbjarga bakteríur","A: 6 CO₂ + 12 H₂O + ljósorka → C₆H₁₂O₆ + 6 H₂O + 6 O₂\nB: 6 CO₂ + 12 H₂S + ljósorka → C₆H₁₂O₆ + 6 H₂O + 12 S"],
+["Hver er munurinn á rotlífi og sníkjulífi?",["Rotverur nærast á dauðum leifum, sníklar á lifandi hýsli","Rotverur eru frumbjarga en sníklar ófrumbjarga","Sníklar lifa í dauðum leifum en rotverur í hýsli","Rotlíf er alltaf samhjálp en sníkjulíf gistilíf"],"Rotverur lifa inni í dauðum líkömum og skila hráefnum aftur til plantna. Sníklar lifa á eða í lifandi hýsli og valda honum tjóni.","Ófrumbjarga bakteríur"],
+["Hvers vegna minnka frumur kísilþörunga smám saman við endurteknar skiptingar?",["Báðar dótturfrumur nota sinn helming sem lok","Kísillinn í veggnum leysist upp í vatninu","Frumurnar missa grænukornin við skiptingu","Brádýr éta hluta skeljarinnar í hvert sinn"],"Skelin er eins og dós með loki. Önnur dótturfruman fær lokið og hin botninn, en báðar mynda nýjan, minni botn. Að lokum mynda þær gró sem kísilþörungar í fullri stærð vaxa af.","Frumþörungar"],
+{w:1,q:"Hvers vegna dugði gamla skiptingin í plönturíki og dýraríki ekki? Notaðu augnglennu sem dæmi og nefndu síðan fimm ríkin og fylkin þrjú.",m:"Margar lífverur, einkum örverur, líkjast plöntum í sumu en dýrum í öðru. Augnglenna hefur grænukorn og getur ljóstillífað (frumbjarga, eins og planta), en hún syndir með svipu og getur lifað á lífrænni fæðu án ljóstillífunar (ófrumbjarga, eins og dýr); sumar glata jafnvel grænukornunum. Bakteríur og sveppir passa heldur í hvorugt ríkið. Fimm ríki: dreifkjörnungar, frumverur, sveppir, plöntur og dýr. Þrjú fylki (byggð á erfðaefni): fornbakteríur, bakteríur og kjörnungar.",t:"Meginflokkun"}
+],
+6:[
+["Hvað eiga mosar og byrkningar sameiginlegt sem greinir þá frá barrtrjám og blómplöntum?",["Þeir fjölga sér og dreifast með gróum","Þeir hafa æðastrengi og eiginlegar rætur","Þeir bera blóm sem mynda frjókorn","Þeir bera köngla með berum fræjum"],"Mosar og byrkningar eru gróplöntur. Barrtré og blómplöntur eru fræplöntur, en í fræi er kím ásamt næringarforða og hlífðarhimnum.","Gróplöntur og fræplöntur"],
+["Hvað greinir jafna frá mosum?",["Jafnar hafa rætur með rótarhárum og æðastrengi","Jafnar fjölga sér með fræjum í könglum","Jafnar hafa bauk með gróum á grönnum stilk","Jafnar eru ófrumbjarga og lifa á rotnun"],"Jafnar líkjast mosum en eru æðplöntur með eiginlegar rætur og æðastrengi. Mosar hafa rætlinga og fæstir æðastrengi; gróin myndast í bauk.","Byrkningar"],
+["Hvað er sameiginlegt fléttum og svepprót?",["Sveppurinn fær lífræna fæðu frá ljóstillífandi félaga","Sveppurinn ljóstillífar og nærir félaga sinn","Sveppurinn er sníkill sem skaðar félagann","Báðar eru eingöngu gerðar úr sveppþráðum"],"Í fléttum fær sveppurinn fæðu frá þörungum, en í svepprót frá rótum trés. Í staðinn útvegar sveppurinn vatn og steinefni, svo þetta er samhjálp í báðum tilvikum.","Fléttur og svepprót"],
+["Hvers vegna lyftir ger brauðdeigi?",["Gersveppir gerja sykur og mynda koltvíoxíð","Gersveppir ljóstillífa og mynda súrefni","Gersveppir mynda gró sem þenjast út","Gersveppir sundra mjölva í vatnsgufu"],"Gersveppir eru einfrumungar sem gerja sykur. Við það myndast koltvíoxíðloft sem lyftir brauðinu, og vínandi sem nýtist við vín- og ölgerð.","Sveppir"],
+{w:1,q:"Nefndu hluta blóms dulfrævings, frá blómbotni og inn á við, og hlutverk hvers. Nefndu líka þrjá hluta frævunnar og útskýrðu muninn á berfrævingum og dulfrævingum.",m:"Á blómbotninum er yst bikarinn (bikarblöð, yfirleitt græn), þá krónan (krónublöð, oft skærlit). Þessir kransar hlífa innri hlutunum og krónan laðar að skordýr. Innar eru fræflarnir (frjóþráður með frjóhnapp), karlleg kynfæri þar sem frjókorn myndast, og í miðið frævan, kvenlega kynfærið, sem skiptist í fræni, stíl og eggleg (með eggbúi). Hjá dulfrævingum þroskast fræin inni í lokaðri frævu, en hjá berfrævingum (barrtrjám) liggja þau sýnileg utan á blöðum kvenköngla.",t:"Blómhlutar"}
+],
+9:[
+["Margar blaðlýs geta lifað á einu tré. Hvað sýnir þetta um fæðupíramíða?",["Fjöldapíramíði þarf ekki að mjókka upp á við","Orkan eykst eftir því sem ofar dregur","Blaðlýs eru frumframleiðendur í vistkerfinu","Tréð er neytandi af öðru stigi"],"Ef talinn er fjöldi einstaklinga geta þeir sem éta verið fleiri en þeir sem étnir eru. Orkupíramíði mjókkar hins vegar alltaf upp á við því orka tapast sem varmi á hverju stigi.","Fæðupíramíðar"],
+["Íslenskir fálkar eru ljósari en fálkar á meginlandi Evrópu, en geta átt afkvæmi með þeim ef þeir setjast hér að. Hvernig er best að lýsa þessum fálkum?",["Ólíkir stofnar sömu tegundar","Tvær ólíkar tegundir fálka","Tvö ólík líffélög sama svæðis","Sami stofn á ólíkum búsvæðum"],"Einstaklingar sama stofns æxlast oftast innbyrðis og verða því líkari hver öðrum, en þeir geta blandast öðrum stofnum sömu tegundar. Skilin milli stofna eru oftast landfræðileg, t.d. haf.","Stofnar"],
+["Hestar og asnar geta eignast saman múldýr. Hvers vegna teljast þeir samt ólíkar tegundir?",["Afkvæmin eru nær öll ófrjó","Afkvæmin lifa villt í náttúrunni","Þeir lifa ekki á sama búsvæði","Afkvæmin líkjast aðeins öðru foreldrinu"],"Tegund er safn einstaklinga sem geta í náttúrunni átt saman frjó og eðlileg afkvæmi. Múldýr og múlasnar eru nær öll ófrjó og lifa ekki villt.","Tegundir"],
+["Í djúpsjávarvistkerfum við hverastrýtur á hafsbotni er ekkert sólarljós. Hverjir eru frumframleiðendurnir þar?",["Efnatillífunarbakteríur","Sprunguormar","Sundrendur á botninum","Dýrasvif sem sekkur niður"],"Fornbakteríur og bakteríur fá orku með því að brjóta niður brennisteinssambönd í hveravatninu og nýmynda úr henni fæðu. Sprunguormar fá fæðu frá bakteríum sem lifa í frumum þeirra.","Djúpsjávarvistkerfi"],
+{w:1,q:"Berðu saman hringrás súrefnis og kolefnis. Hvaða ferli taka þessi efni úr loftinu og hvaða ferli skila þeim aftur? Útskýrðu líka hvers vegna koltvíoxíð í loftinu eykst nú og hvaða áhrif það hefur.",m:"Hringrásirnar eru hlutar sama heildarferlis. Við ljóstillífun taka plöntur og frumþörungar inn CO₂ og vatn og mynda lífræn efni (sykur); súrefnið, sem kemur úr vatninu, berst út í loftið. Við öndun taka lífverur inn O₂, brenna fæðuefnum og skila CO₂ og vatni. Kolefni losnar líka sem CO₂ við rotnun. Hluti kolefnisins fór úr hringrásinni þar sem rotverur komust ekki að leifum, og safnaðist í mó, kol, olíu og jarðgas. Þegar menn brenna þessu eldsneyti (og eyða skógum) eykst CO₂ í loftinu. CO₂ verkar eins og gler í gróðurhúsi: hleypir sólarljósi inn en heldur eftir innrauðum varmageislum frá jörðinni, svo það hlýnar (gróðurhúsaáhrif).",t:"Hringrásir efna"}
+],
+7:[
+["Hvað greinir skráp skrápdýra frá ham liðdýra?",["Skrápurinn er innra stoðkerfi sem vex með dýrinu","Skrápurinn er ytra stoðkerfi sem dýrið skiptir um","Skrápurinn er úr kísilnálum eins og í glersvömpum","Skrápurinn myndast af möttlinum eins og kalkskel"],"Húðin lykur um skrápinn svo hann telst innra stoðkerfi og vex með dýrinu, eins og bein. Hamur liðdýra er ytra stoðkerfi sem getur ekki vaxið og því þarf hamskipti.","Skrápdýr og liðdýr"],
+["Hvað eiga holdýr og þeir iðormar sem hafa meltingargang sameiginlegt?",["Eitt op gegnir hlutverki munns og endaþarmsops","Brennifrumur á örmum lama bráðina","Líkaminn skiptist í marga áþekka liði","Sjóæðakerfi hreyfir stilka út úr húðinni"],"Hjá holdýrum og iðormum er aðeins eitt op á meltingarveginum. Iðormar ranghvolfa auk þess kokinu út um munninn við fæðunám.","Holdýr og flatormar"],
+["Hvaða samsetning lýsir best varnarleiðum smokka gegn fjendum?",["Blek úr stútnum, litaskipti og hraðsund aftur á bak","Brennifrumur, blek og þykk kalkskel sem lokast","Eiturbroddur á hala, litaskipti og hraðsund","Dráttarvöðvar sem loka skelinni, blek og felulitir"],"Smokkar spýta bleki út um stútinn, skipta litum með litfrumum í húðinni og þjóta aftur á bak með vatnsgusu úr möttulholinu. Langflestir smokkar hafa rýra eða enga skel.","Lindýr"],
+["Hvaða röð lýsir lífsferli marglyttu rétt?",["Hvelja → egg → sundlirfa → holsepi → ung hvelja","Hvelja → egg → holsepi → sundlirfa → ung hvelja","Holsepi → egg → hvelja → sundlirfa → ung hvelja","Hvelja → sundlirfa → egg → holsepi → ung hvelja"],"Marglyttan æxlast kynjað og bifhærð sundlirfa sest á botn og verður holsepi. Holsepinn skiptist í þunna liði og losar þá kynlaust sem ungar hveljur, svo kynjuð og kynlaus æxlun skiptast á.","Holdýr"],
+{w:1,q:"Berðu saman liðorma og liðdýr. Hvað er líkt og hvað ólíkt? Útskýrðu líka hvers vegna fjölfætlur minna á hvort tveggja.",m:"Líkt: líkami beggja skiptist í marga liði. Ólíkt: liðormar eru að mestu eða öllu útlimalausir (burstormar hafa þó fóttotur með burstum), en liðdýr hafa liðskipta fætur (liðfætlur). Liðdýr hafa harðan ytri ham sem getur ekki vaxið, svo þau verða að hafa hamskipti; liðormar hafa engan slíkan ham. Fjölfætlur (margfætlur og tvinnfætlur) eru liðdýr með bol úr mörgum áþekkum liðum, eins og liðormar, en með liðskiptum fótum, fálmurum og sumar samsettum augum, eins og skordýr. Margfætlur hafa eitt fótapar á lið og eru flestar rándýr; tvinnfætlur hafa tvö fótapör á lið og éta flestar plöntur.",t:"Liðormar og liðdýr"}
+],
+8:[
+["Hvaða nýjung gerði skriðdýrum fyrst hryggdýra kleift að rjúfa tengslin við vatnið?",["Egg með skurn sem geymir vatn og næringu","Lungu sem leystu tálknin af hólmi","Ganglimir sem þróuðust úr uggum","Hitastillikerfi sem heldur hita jöfnum"],"Lungu og ganglimir komu þegar með froskdýrum, sem samt eru háð vatni til æxlunar. Skurnegg með vatni og næringu handa fóstrinu var lykilnýjung skriðdýra á kolatímabili.","Uppruni spendýra og fugla"],
+["Hvað er rétt um uppruna fugla og spendýra?",["Hvort tveggja þróaðist af skriðdýrum en af ólíkum greinum","Fuglar þróuðust af fyrstu spendýrunum á nýlífsöld","Spendýr þróuðust af litlum fiðruðum risaeðlum","Hvort tveggja þróaðist beint af froskdýrum á kolatímabili"],"Fuglar þróuðust snemma á miðlífsöld af litlum risaeðlum; spendýr komu líka fram á miðlífsöld en af annarri grein skriðdýra. Fjaðrir virðast fyrst hafa nýst sem varmaeinangrun.","Uppruni spendýra og fugla"],
+["Fóstur fylgjuspendýrs tengist fylgjunni um naflastreng. Hlutverki hvaða líffæra gegnir fylgjan fyrir fóstrið?",["Lungna, meltingarfæra og nýrna","Hjarta, lifrar og heila","Lungna, hjarta og beina","Maga, mænu og húðar"],"Í fylgjunni fléttast háræðar fósturs og móður saman: næring og súrefni berast til fóstursins en koltvíoxíð og úrgangsefni frá því.","Spendýr"],
+["Hvaða rök styðja helst að veirur séu frekar lífvana efni en lifandi verur?",["Þær hafa engin sjálfstæð efnaskipti","Þær fjölga sér inni í hýsilfrumum","Þær þróast og mynda nýja stofna","Þær sýkja bæði plöntur og bakteríur"],"Veirur hafa hvorki netkorn né hvatbera og verða að knýja hýsilfrumur til að leggja til efni og orku. Æxlun og þróun eru hins vegar einkenni sem þær deila með lífverum.","Veirur"],
+{w:1,q:"Lýstu í stórum dráttum hvernig kvefveira fjölgar sér í frumu í slímhúð öndunarfæra. Útskýrðu síðan hvers vegna maður getur fengið kvef aftur og aftur en mislinga yfirleitt aðeins einu sinni.",m:"Veirur berast frá kvefuðum manni að frumum í slímhúð öndunarfæranna og kjarnsýra veirunnar kemst inn í frumu. Veiran virkjar þau efnaskiptakerfi frumunnar sem mynda kjarnsýrur og lætur þau framleiða fjölmargar sameindir af veirukjarnsýru. Netkorn frumunnar raða saman amínósýrum í prótín veirunnar, kjarnsýra og prótín sameinast og fruman fyllist af nýjum veirum. Þær brjótast út, fruman drepst og nýjar frumur sýkjast, uns ónæmiskerfið yfirbugar veirurnar. Mislingar kalla fram ónæmi sem varir ævilangt, en kvefveirur breytast sífellt (þróast), svo ónæmi eftir einn faraldur dugar skammt gegn þeim næsta.",t:"Veirur"}
+]
+};
+const T={1:{n:"Próf A",d:"Grunnhugtök",key:"lif-aa4-v1",Q:QA},2:{n:"Próf B",d:"Í anda sýnisprófsins",key:"lif-aa4-v2",Q:QC},3:{n:"Próf C",d:"Beiting og gögn",key:"lif-aa4-v3",Q:QB},4:{n:"Próf D",d:"Lokaprófsæfing",key:"lif-aa4-v4",Q:QD}};
+const TIDS=[1,2,3,4];
+const AK="lif-aa4-active";
+const load=k=>{try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.a)return s}catch(e){}return{a:{},cur:1,i:{}}};
+const D={};TIDS.forEach(t=>D[t]=load(T[t].key));
+let tid=1;try{const a=+localStorage.getItem(AK);if(TIDS.includes(a))tid=a}catch(e){}
+let st=D[tid];
+const save=()=>{try{localStorage.setItem(T[tid].key,JSON.stringify(st));localStorage.setItem(AK,String(tid))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L="ABCD";
+const isW=it=>!Array.isArray(it);
+const qText=it=>isW(it)?it.q:it[0];
+const topic=it=>isW(it)?it.t:it[3];
+const sc=v=>v.s!==undefined?v.s:(v.ok?1:0);
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",");
+const order={};
+const shuf=(sec,qi)=>{const k=tid+"-"+sec+"-"+qi;if(!order[k]){const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}order[k]=a}return order[k]};
+const ans=(sec,t=tid)=>D[t].a[sec]||(D[t].a[sec]={});
+const stat=(sec,t=tid)=>{const a=ans(sec,t),n=T[t].Q[sec].length,d=Object.keys(a).length,c=Object.values(a).reduce((m,v)=>m+sc(v),0);return{n,d,c,pct:d?Math.round(100*c/d):null}};
+const total=t=>S.reduce((m,s)=>{const r=stat(s.id,t);return{d:m.d+r.d,c:m.c+r.c,n:m.n+r.n}},{d:0,c:0,n:0});
+let reveal={};
+
+function tests(){
+  $("#tests").innerHTML=TIDS.map(t=>{const x=total(t);return `<button class="tb" data-t="${t}" aria-pressed="${t===tid}"><b>${T[t].n}</b> · ${T[t].d}<small>${x.d?`${fmt(x.c)}/${x.d} stig (${Math.round(100*x.c/x.d)} %)`:`${x.n} spurningar, ekki byrjað`}</small></button>`}).join("");
+}
+function chips(){
+  $("#secs").innerHTML=S.map(s=>{const t=stat(s.id);const lab=t.d?`${fmt(t.c)}/${t.d} stig`:`${t.n} spurningar`;return `<button class="chip" data-s="${s.id}" aria-pressed="${st.cur===s.id}"><b>${s.id}</b>${esc(s.n)}<small>${lab}</small></button>`}).join("")+`<button class="chip res" data-s="r" aria-pressed="${st.cur==="r"}"><b style="color:inherit">∑</b>Niðurstöður<small>Samanburður og forgangsröð</small></button>`;
+}
+function view(){tests();chips();st.cur==="r"?results():quiz(st.cur);save()}
+const verse=v=>v?`<pre class="dt">${esc(v)}</pre>`:"";
+
+function quiz(sec){
+  const s=S.find(x=>x.id===sec),list=T[tid].Q[sec];
+  let qi=st.i[sec]||0;if(qi>=list.length)qi=list.length-1;
+  const it=list[qi],a=ans(sec)[qi],t=stat(sec);
+  let body;
+  if(isW(it)){
+    st.wd=st.wd||{};const dk=sec+"-"+qi;const draft=st.wd[dk]||"";
+    const shown=a||reveal[tid+"-"+dk];
+    const gl={1:"Rétt",0.5:"Að hluta",0:"Rangt"};
+    body=`<div class="qn">Spurning ${qi+1} af ${list.length} · skrifleg</div><p class="q">${esc(it.q)}</p>${verse(it.v)}
+    <label class="wl" for="wa">Þitt svar</label><textarea id="wa" class="wa" placeholder="Skrifaðu svarið eins og á prófi …">${esc(draft)}</textarea>
+    ${shown?`<div class="ex model"><b>Fyrirmyndarsvar</b>${esc(it.m)}</div>`:`<div class="nav" style="margin-top:12px"><button class="btn pri" id="show">Sýna fyrirmyndarsvar</button></div>`}
+    ${shown&&!a?`<p class="gq">Berðu svarið þitt saman við fyrirmyndina. Hvernig gekk?</p><div class="grade"><button class="btn g1" data-g="1">Rétt</button><button class="btn g5" data-g="0.5">Að hluta</button><button class="btn g0" data-g="0">Rangt</button></div>`:""}
+    ${a?`<p class="gq">Þín einkunn: <b>${gl[sc(a)]}</b></p>`:""}`;
+  }else{
+    const [q,opts,ex,,v]=it,o=shuf(sec,qi);
+    const optH=o.map((oi,k)=>{let cls="";if(a){if(oi===0)cls="ok";else if(oi===a.pick)cls="no"}return `<button class="opt ${cls}" data-o="${oi}" ${a?"disabled":""}><span class="k">${L[k]}</span><span>${esc(opts[oi])}</span></button>`}).join("");
+    const exH=a?`<div class="ex ${a.ok?"":"bad"}"><b>${a.ok?"Rétt!":"Ekki rétt. Rétt svar: "+esc(opts[0])}</b>${esc(ex)}</div>`:"";
+    body=`<div class="qn">Spurning ${qi+1} af ${list.length}${t.d?` · ${fmt(t.c)} af ${t.d} stigum hingað til`:""}</div>${verse(v)}<p class="q">${esc(q)}</p><div class="opts">${optH}</div>${exH}`;
+  }
+  const done=t.d===t.n;
+  $("#main").innerHTML=`<div class="head"><div class="ini">${s.id}</div><div><h2>${esc(s.n)}</h2><p>${T[tid].n} · ${esc(s.p)}${s.x?" · "+esc(s.x):""}</p></div></div>
+  <div class="bar"><i style="width:${Math.round(100*t.d/t.n)}%"></i></div>${body}
+  <div class="nav"><button class="btn" id="prev" ${qi===0?"disabled":""}>← Fyrri</button>
+  ${done&&qi===list.length-1?`<button class="btn pri" id="nextsec">${sec<S.length?"Næsti kafli →":"Sjá niðurstöður →"}</button>`:`<button class="btn pri" id="next" ${qi===list.length-1?"disabled":""}>Næsta →</button>`}</div>
+  <p class="note"><button class="btn" id="reset" style="min-height:36px;padding:4px 12px;font-size:14px">Hreinsa svör í þessum kafla (${T[tid].n})</button></p>`;
+  document.querySelectorAll(".opt:not([disabled])").forEach(b=>b.onclick=()=>{const p=+b.dataset.o;ans(sec)[qi]={ok:p===0,pick:p};view()});
+  const wa=$("#wa");if(wa)wa.oninput=()=>{st.wd[sec+"-"+qi]=wa.value;save()};
+  const sh=$("#show");if(sh)sh.onclick=()=>{reveal[tid+"-"+sec+"-"+qi]=1;view()};
+  document.querySelectorAll(".grade .btn").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;ans(sec)[qi]={s:g,ok:g===1,w:1};view()});
+  const go=d=>{st.i[sec]=qi+d;view();window.scrollTo({top:0})};
+  $("#prev").onclick=()=>go(-1);
+  const n=$("#next");if(n)n.onclick=()=>go(1);
+  const ns=$("#nextsec");if(ns)ns.onclick=()=>{st.cur=sec<S.length?sec+1:"r";view();window.scrollTo({top:0})};
+  $("#reset").onclick=()=>{st.a[sec]={};st.i[sec]=0;for(const k in order)if(k.startsWith(tid+"-"+sec+"-"))delete order[k];view()};
+}
+
+function results(){
+  const col=p=>p===null?"var(--line)":p>=80?"var(--ok)":p>=60?"#c99a2e":"var(--red)";
+  const pc=x=>x.d?Math.round(100*x.c/x.d):null;
+  const cmpH=S.map(s=>{const ps=TIDS.map(t=>stat(s.id,t).pct);const av=ps.filter(p=>p!==null);const diff=av.length>1?av[av.length-1]-av[0]:null;
+    return `<div class="cmp"><span class="t">${s.id}. ${esc(s.n)}</span><span class="m2">${TIDS.map((t,i)=>`<span class="ln"><em>${"ABCD"[t-1]}</em><span class="m"><i style="width:${ps[i]??0}%;background:${col(ps[i])}"></i></span><span class="v">${ps[i]===null?"–":ps[i]+" %"}</span></span>`).join("")}</span><span class="df ${diff===null?"":diff<0?"dn":"up"}">${diff===null?"":(diff>0?"+":"")+diff}</span></div>`}).join("");
+  /* forgangur byggður á öllum prófum; Próf B og D vega tvöfalt því þau líkjast lokaprófinu */
+  const W={1:1,2:2,3:1,4:2};
+  const rows=S.map(s=>{let d=0,c=0,n=0,dw=0,cw=0;const per={};
+    TIDS.forEach(t=>{const r=stat(s.id,t);d+=r.d;c+=r.c;n+=r.n;dw+=r.d*W[t];cw+=r.c*W[t];per[t]=r});
+    const miss=TIDS.flatMap(t=>Object.entries(ans(s.id,t)).filter(([,v])=>sc(v)<1).map(([k])=>({t,it:T[t].Q[s.id][k]})));
+    const cov=d/n;const score=d?(cw/dw)*0.75+cov*0.25:-1;return{s,d,c,n,per,miss,cov,score}});
+  const weak=rows.filter(r=>r.score<0||r.score<0.9||r.miss.length).sort((x,y)=>x.score-y.score||y.miss.length-x.miss.length).slice(0,6);
+  const priH=weak.length?weak.map(r=>{
+    const topics=[...new Set(r.miss.map(m=>topic(m.it)))];
+    const tag=r.d===0?`<span class="tag">ekki byrjað</span>`:`<span class="tag">${fmt(r.c)}/${r.d} stig alls</span>`;
+    const sub=`<span style="color:var(--mut);font-size:15px">Lestu ${esc(r.s.p)} · ${TIDS.map(t=>`${"ABCD"[t-1]}: ${r.per[t].d?fmt(r.per[t].c)+"/"+r.per[t].d:"–"}`).join(" · ")}</span>`;
+    const tips=r.d===0?`<ul><li>Taktu spurningarnar í þessum kafla fyrst. Annars sést ekki hvar þú stendur.</li></ul>`:topics.length?`<ul>${topics.map(t=>`<li>Lestu betur: <b>${esc(t)}</b></li>`).join("")}</ul>`:`<ul><li>Kláraðu ósvaraðar spurningar.</li></ul>`;
+    return `<li><h3>${r.s.id}. ${esc(r.s.n)} ${tag}</h3>${sub}${tips}</li>`}).join(""):`<li><h3>Engir augljósir veikleikar</h3>90 % eða meira í öllum köflum. Rifjaðu upp hugtökin rétt fyrir prófið.</li>`;
+  const missAll=rows.flatMap(r=>r.miss.map(m=>`[Próf ${m.t}] ${r.s.id}. ${r.s.n}: ${qText(m.it)} → ${isW(m.it)?"(skriflegt)":m.it[1][0]}`));
+  const line=t=>{const x=total(t);return `${T[t].n} (${T[t].d}): ${fmt(x.c)}/${x.d} stig (${x.d?Math.round(100*x.c/x.d):0} %), ${x.n-x.d} ósvarað`};
+  const txt=`Niðurstöður prófæfingar\n${TIDS.map(line).join("\n")}\n\n`+S.map(s=>`${s.id}. ${s.n}: `+TIDS.map(t=>{const r=stat(s.id,t);return `${"ABCD"[t-1]} ${r.d?fmt(r.c)+"/"+r.d:"–"}`}).join(" · ")).join("\n")+(missAll.length?"\n\nRangt eða að hluta:\n"+missAll.join("\n"):"");
+  const box=t=>{const x=total(t),p=pc(x);return `<div><b>${p===null?"–":p+" %"}</b><span>${T[t].n} · ${T[t].d}<br>${fmt(x.c)}/${x.d} stig · ${x.n-x.d} ósvarað</span></div>`};
+  $("#main").innerHTML=`<div class="head"><div class="ini">∑</div><div><h2>Hvar stendurðu?</h2><p>Öll prófin borin saman · fyrsta svar gildir · skriflegar spurningar eftir þínu mati</p></div></div>
+  <div class="sum">${TIDS.map(box).join("")}</div>
+  <h3 class="sub">Samanburður eftir köflum</h3><p style="margin:-6px 0 10px;font-size:15px;color:var(--mut)">Talan lengst til hægri er breytingin frá fyrsta til síðasta prófs sem þú hefur tekið í kaflanum.</p><div class="rows">${cmpH}</div>
+  <h3 class="sub">Lestu þetta betur, í þessari röð</h3><p style="margin:-6px 0 12px;font-size:15px;color:var(--mut)">Byggt á öllum prófunum. Próf B og D vega tvöfalt, því þau líkjast lokaprófinu mest.</p><ol class="pri">${priH}</ol>
+  <h3 class="sub">Afrita niðurstöður</h3><p style="margin:0 0 8px;font-size:15px;color:var(--mut)">Afritaðu niðurstöðurnar og sendu þær t.d. í tölvupósti til þess sem sendi þér síðuna.</p>
+  <textarea id="out" readonly>${esc(txt)}</textarea>
+  <div class="nav"><button class="btn pri" id="copy">Afrita</button><button class="btn" id="all">Hreinsa öll svör í ${T[tid].n}</button></div>`;
+  $("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent="Afritað ✓"}catch(err){$("#out").select();e.target.textContent="Veldu textann og afritaðu"}};
+  $("#all").onclick=()=>{D[tid]=st={a:{},cur:"r",i:{}};for(const k in order)if(k.startsWith(tid+"-"))delete order[k];for(const k in reveal)if(k.startsWith(tid+"-"))delete reveal[k];view()};
+}
+
+$("#tests").addEventListener("click",e=>{const b=e.target.closest(".tb");if(!b)return;save();tid=+b.dataset.t;st=D[tid];view();window.scrollTo({top:0})});
+$("#secs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.cur=b.dataset.s==="r"?"r":+b.dataset.s;view()});
+document.addEventListener("keydown",e=>{if(st.cur==="r"||e.target.tagName==="TEXTAREA")return;const k="abcd1234".indexOf(e.key.toLowerCase());if(k>=0){const b=document.querySelectorAll(".opt")[k%4];if(b&&!b.disabled)b.click()}if(e.key==="ArrowRight")$("#next")?.click();if(e.key==="ArrowLeft")$("#prev")?.click()});
+view();
+
+}
+</script>
+</body>
+</html>
