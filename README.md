@@ -4,6 +4,7 @@
 
 - `liffraedi/` – Líffræði AA: þrjú próf, kaflar 1–9 ásamt flokkun lífvera og bakteríum
 - `liffraedi2/` – Líffræði AA, prófæfing 2: fjögur próf (A glærupróf, B lokaprófsæfing, C dýpra efni, D gögn og greining). Spurningar í C og D byggja einnig á Vísindavefnum, Náttúrufræðistofnun, Hafrannsóknastofnun, Heilsuveru, OpenStax, NOAA o.fl. og heimild fylgir skýringu.
+- `liffraedi3/` – Líffræði AA, prófæfing 3: þrjú próf (grunnhugtök, beiting og gögn, í anda sýnisprófsins frá haustinu 2021) úr efnafræði lífsins, frumunni, næringu og þróun
 - `islenska/` – Íslenska: þrjú próf, eddukvæði, Völuspá, Sturlunga, helgisögur, riddarasögur o.fl.
 - `index.html` – forsíða með tenglum á prófin
 

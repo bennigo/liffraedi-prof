@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Líffræði AA – prófæfing 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: skýrt og hlutlægt námsverkfæri, eins og vel uppsett rannsóknarstofublað
+   IDEA: litaðar bakteríur á agarskál: hvítur grunnur, Gram-fjólublár áherslulitur
+   PICTURE: sjálf spurningin er myndin, kaflanúmer í hringlaga „agarskál“
+   COLOUR and TYPE: hvítt, blek, fjólublátt #6b2d84, grænt fyrir rétt, rautt fyrir rangt; Literata + Source Sans 3
+   LAYOUT: próf efst, kaflar í röð, spurning í einum dálki, niðurstöður með súlum og forgangslista */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141217);--ink:light-dark(#1b1820,#ebe6ef);--mut:light-dark(#655d6d,#a69bb0);--line:light-dark(#e5e0ea,#2e2934);--card:light-dark(#f9f7fb,#1c1921);--red:light-dark(#6b2d84,#b884d0);--bad:light-dark(#b3261e,#ef6b5f);--ok:light-dark(#2f6b45,#6cbf88);--okbg:light-dark(#e9f3ec,#16271c);--nobg:light-dark(#f9e8e6,#2c1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 10px}
+header h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px;max-width:68ch}
+details.about{margin-top:12px;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.about summary{cursor:pointer;font-weight:600;min-height:28px}
+details.about ul{margin:8px 0 2px;padding-left:20px}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.tb{min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font-size:16px;line-height:1.25}
+.tb b{font-family:Literata,serif;font-size:19px}
+.tb small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.tb[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.tb[aria-pressed=true] small{color:#fff;opacity:.85}
+.secs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;scroll-snap-type:x proximity;border-bottom:1px solid var(--line)}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;max-width:220px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;font-size:14px;line-height:1.2}
+.chip b{font-family:Literata,serif;color:var(--red);font-size:17px;margin-right:4px}
+.chip small{display:block;color:var(--mut);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.chip.res{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.res small{color:inherit;opacity:.75}
+</style>
+<div class="wrap">
+<header>
+  <h1>Líffræði AA – prófæfing 3</h1>
+  <p>Þrjú próf úr efnafræði lífsins, frumunni, næringu og þróun, ásamt upprifjun úr gömlu sýnisprófi (haust 2021). Veldu próf og kafla. Undir <b>Niðurstöðum</b> sérðu hvar þú stendur og hvað þarf að lesa betur.</p>
+  <details class="about"><summary>Hvernig virkar þetta?</summary><ul>
+    <li><b>Próf 1</b> spyr um grunnhugtök og <b>Próf 2</b> um beitingu þeirra, gögn og útreikninga. <b>Próf 3</b> er sett upp eins og gamla sýnisprófið, með krossaspurningum og skriflegum svörum.</li>
+    <li>Fyrsta svar við hverri krossaspurningu gildir. Í skriflegum spurningum berðu svarið saman við fyrirmyndarsvar og metur það sjálf(ur): Rétt, Að hluta (½ stig) eða Rangt.</li>
+    <li>Árangurinn vistast aðeins í þessum vafra, í þessu tæki. Enginn annar sér hann nema þú afritir hann og sendir.</li>
+  </ul></details>
+  <div class="tests" id="tests"></div>
+</header>
+<nav class="secs" id="secs" aria-label="Kaflar"></nav>
+</div>
+<style>
+main{padding:22px 0 60px}
+.head{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.ini{flex:none;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--red) 70%,#fff),var(--red));box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--red) 60%,#000);color:#fff;font:800 30px/72px Literata,serif;text-align:center}
+.head h2{font-size:clamp(24px,3.6vw,32px)}
+.head p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:12px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-family:Literata,serif;font-size:clamp(21px,2.8vw,25px);font-weight:700;line-height:1.25;margin:0 0 16px}
+.qn{color:var(--mut);font-size:14px;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--mut);font-size:14px;line-height:24px;text-align:center}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--bad)}.opt.no .k{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.ex{margin-top:16px;padding:14px 16px;border-left:4px solid var(--ok);background:var(--card);border-radius:0 10px 10px 0}
+.ex.bad{border-left-color:var(--bad)}
+.ex b{display:block;margin-bottom:2px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn.pri[disabled]{opacity:.4;cursor:default}
+.vs{margin:0 0 16px;padding:14px 18px;border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0;font:italic 19px/1.45 Literata,serif}
+.wl{display:block;font-size:14px;color:var(--mut);margin:4px 0 6px}
+.wa{width:100%;min-height:140px;font:16px/1.5 "Source Sans 3",sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.wa:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex.model{border-left-color:#c99a2e}
+.gq{margin:16px 0 8px}
+.grade{display:flex;gap:10px;flex-wrap:wrap}
+.g1{border-color:var(--ok);color:var(--ok);font-weight:700}.g5{border-color:#c99a2e;color:#a37a17;font-weight:700}.g0{border-color:var(--bad);color:var(--bad);font-weight:700}
+.note{font-size:14px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<div class="wrap"><main id="main"></main></div>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 22px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.sum b{display:block;font:800 clamp(26px,4vw,36px)/1.1 Literata,serif}
+.sum span{font-size:14px;color:var(--mut)}
+.rows{display:grid;gap:8px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.row .m i{display:block;height:100%;border-radius:7px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.2em}.row .m{grid-column:1/-1;order:3}}
+.cmp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cmp .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m2{display:grid;gap:4px}.ln{display:grid;grid-template-columns:1.2em minmax(0,1fr) 4em;gap:8px;align-items:center}.ln em{font-style:normal;color:var(--mut);font-size:13px}
+.df{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.df.up{color:var(--ok)}.df.dn{color:var(--bad)}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr) 3em}.cmp .m2{grid-column:1/-1;order:3}}
+ol.pri{counter-reset:p;list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+ol.pri li{counter-increment:p;padding:14px 16px 14px 58px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.pri li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:8px;background:var(--red);color:#fff;font:800 20px/32px Literata,serif;text-align:center}
+ol.pri h3{font-size:19px;margin-bottom:4px}
+ol.pri ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;background:var(--nobg);color:var(--red);margin-left:6px;vertical-align:2px}
+h3.sub{font-size:22px;margin:4px 0 12px}
+textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+
+<style>.dt{margin:0 0 16px;padding:14px 16px;border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto}</style>
+<script>
+{
+const S=[
+{id:1,n:"Frumefni, vatn og sýrustig",p:"Kafli 3.1–3.2 · Efnafræði lífsins"},
+{id:2,n:"Lífrænar sameindir",p:"Kafli 3.3 · sykrur, lípíð, prótín, kjarnsýrur"},
+{id:3,n:"Ensím",p:"Kafli 3.3 · glærur um næringu"},
+{id:4,n:"Næring og orkuefni",p:"Glærur: Næring og mataræði"},
+{id:5,n:"Vítamín og steinefni",p:"Glærur: Næring og mataræði"},
+{id:6,n:"Fruman og frumulíffæri",p:"Kafli 4 · glærur: Fruman"},
+{id:7,n:"Frumuhimnan og flutningur",p:"Kafli 4 · glærur: Fruman"},
+{id:8,n:"Þróun I: Darwin og náttúrulegt val",p:"Kafli 8.1"},
+{id:9,n:"Þróun II: hreyfiöfl, vísbendingar, tegundir",p:"Kafli 8.2–8.5"},
+{id:10,n:"Úr gamla sýnisprófinu",p:"Sýnispróf haust 2021: vistfræði, flokkun, plöntur, dýr"}
+];
+/* Krossaspurning: [spurning, [rétt, rangt, rangt, rangt], skýring, efnisorð, gögn?]
+   Skrifleg: {w:1, q, v:gögn?, m:fyrirmyndarsvar, t:efnisorð} */
+const QA={
+1:[
+["Hvaða öreind er jákvætt hlaðin og staðsett í kjarna atómsins?",["Róteind","Rafeind","Nifteind","Jón"],"Róteindir eru 1+, rafeindir 1− og nifteindir óhlaðnar.","Atóm"],
+["Hvað segir sætistala frumefnis?",["Fjölda róteinda í atóminu","Fjölda nifteinda í atóminu","Massa atómsins í grömmum","Fjölda tengja sem atómið myndar"],"Kolefni hefur sætistöluna 6 og því sex róteindir.","Lotukerfið"],
+["Hvað kallast atóm sama frumefnis með ólíkan fjölda nifteinda?",["Samsætur","Jónir","Sameindir","Einliður"],"C-12 og C-13 eru samsætur kolefnis. C-14 er geislavirk samsæta sem er notuð til aldursgreiningar.","Samsætur"],
+["Hvaða efnatengi myndast þegar atóm deila rafeindum?",["Samgild tengi","Jónatengi","Vetnistengi","Van der Waals kraftar"],"Þannig myndast t.d. vatnssameindin H₂O.","Efnatengi"],
+["Hvaða veiku tengi halda vatnssameindum saman?",["Vetnistengi","Jónatengi","Peptíðtengi","Samgild tengi"],"Vetnistengi myndast milli δ⁺ vetnis í einni sameind og δ⁻ súrefnis í annarri.","Vatn"],
+["Hvaða pH-gildi hefur hlutlaus lausn?",["7","0","1","14"],"Lægra en 7 er súrt og hærra en 7 er basískt.","Sýrustig"],
+["Hvaða frumefni eru meginuppistaða efna í lífverum samkvæmt kaflanum?",["C, H, N, O, S og P","Fe, Ca, Na, K, Cl og Mg","He, Ne, Ar, Kr, Xe og Rn","Au, Ag, Cu, Zn, Pb og Sn"],"Kolefni, vetni, nitur, súrefni, brennisteinn og fosfór finnast í sykrum, lípíðum, prótínum og kjarnsýrum.","Frumefni lífvera"]
+],
+2:[
+["Hvaða fjórir meginflokkar líffræðilegra stórsameinda eru til?",["Sykrur, lípíð, prótín og kjarnsýrur","Vatn, sölt, sýrur og basar","Vítamín, steinefni, sykrur og vatn","Glúkósi, glýseról, amínósýrur og kirni"],"Allar eru þær lífrænar: í þeim er kolefni bundið vetni.","Stórsameindir"],
+["Hve mörg samgild tengi getur kolefnisatóm myndað?",["Fjögur","Tvö","Eitt","Átta"],"Kolefni hefur fjórar gildisrafeindir. Einfaldasta lífræna sameindin er metan, CH₄.","Kolefni"],
+["Hvað einkennir öll lípíð?",["Þau eru vatnsfælin","Þau eru úr amínósýrum","Þau leysast vel í vatni","Þau innihalda alltaf nitur"],"Lípíð eru að mestu úr óskautuðum C–C og C–H tengjum og leysast illa í vatni.","Lípíð"],
+["Hvaða fjölsykra myndar ytri stoðgrind skordýra og krabba?",["Kítín","Sterkja","Glýkógen","Sellulósi"],"Kítín er úr glúkósaafleiðu sem inniheldur nitur.","Fjölsykrur"],
+["Hvað heita einliður kjarnsýra (DNA og RNA)?",["Kirni","Amínósýrur","Einsykrur","Fitusýrur"],"Hvert kirni er úr sykru, fosfathópi og niturbasa.","Kjarnsýrur"],
+["Hvaða sykra er í RNA en ekki í DNA?",["Ríbósi","Deoxýríbósi","Glúkósi","Frúktósi"],"Í DNA er deoxýríbósi. Í RNA kemur úrasíl (U) líka í stað týmíns (T).","Kjarnsýrur"],
+["Hvert er aðalbyggingarefni frumuhimna?",["Fosfólípíð","Þríglýseríð","Sterkja","Kítín"],"Fosfólípíð hafa vatnssækinn haus og vatnsfælna hala og mynda tvöfalt lag.","Fosfólípíð"]
+],
+3:[
+["Úr hvaða efnaflokki eru ensím?",["Prótínum","Kolvetnum","Fituefnum","Kjarnsýrum"],"Ensím eru sérstök prótín sem hvata efnahvörf í lífverum.","Ensím"],
+["Hvað gera ensím?",["Hraða efnahvörfum í lífverum","Geyma orku til langs tíma","Flytja erfðaupplýsingar milli kynslóða","Mynda frumuhimnuna"],"Án ensíma yrðu efnahvörfin of hæg fyrir lífsstarfsemina.","Ensím"],
+["Hvað kallast efnið sem ensím verkar á?",["Hvarfefni","Myndefni","Hvarfstöð","Peptíð"],"Hvarfefni + ensím → myndefni + ensím.","Ensímhvörf"],
+["Hvað kallast staðurinn á ensíminu þar sem hvarfefnið binst?",["Hvarfstöð","Kjarnakorn","Peptíðtengi","Hliðarkeðja"],"Hvarfstöðin hefur lögun sem passar aðeins við hvarfefni ensímsins.","Hvarfstöð"],
+["Hvað verður um ensímið eftir að efnahvarfinu lýkur?",["Það er óbreytt og getur hvatað aftur","Það brotnar niður með myndefninu","Það breytist í nýtt myndefni","Það skilst út með þvagi"],"Ensím eru endurnýtanleg. Þau breytast ekki við að hraða efnahvarfi.","Eiginleikar ensíma"],
+["Hvaða ensím sundrar lípíðum (fitu)?",["Lípasi","Maltasi","Súkrasi","Laktasi"],"Ensím eru nefnd eftir hvarfefninu og fá endinguna -asi.","Heiti ensíma"],
+["Hvað kallast það þegar ensím missir lögun sína vegna of mikils hita?",["Eðlissvipting","Ljóstillífun","Gerjun","Osmósa"],"Við eðlissviptingu breytist lögun prótínsins, hvarfstöðin passar ekki lengur og ensímið missir virkni.","Eðlissvipting"]
+],
+4:[
+["Hvaða þrír flokkar næringarefna gefa orku?",["Kolvetni, fita og prótín","Vítamín, steinefni og vatn","Kolvetni, vítamín og vatn","Fita, steinefni og snefilefni"],"Orkuefnin eru lífræn efni sem gefa orku: kolvetni, fita og prótín.","Orkuefni"],
+["Hvaða einsykra er blóðsykurinn?",["Glúkósi","Frúktósi","Galaktósi","Súkrósi"],"Líkaminn nýtir glúkósa sem orku. Hinum einsykrunum þarf fyrst að breyta í glúkósa.","Einsykrur"],
+["Úr hvaða einsykrum er strásykur (súkrósi)?",["Glúkósa og frúktósa","Glúkósa og galaktósa","Tveimur glúkósum","Frúktósa og galaktósa"],"Laktósi er glúkósi + galaktósi og maltósi er glúkósi + glúkósi.","Tvísykrur"],
+["Í hvaða formi geyma menn og dýr glúkósa?",["Glýkógeni","Sterkju","Beðmi","Laktósa"],"Glýkógen er geymt í lifur og vöðvum. Sterkja er geymsluform plantna.","Fjölsykrur"],
+["Úr hverju er þríglýseríð (fita) gert?",["Glýseróli og þremur fitusýrum","Glúkósa og þremur fitusýrum","Þremur amínósýrum og fosfati","Kólesteróli og tveimur fitusýrum"],"Þríglýseríð eru um 95% af fitu í fæði og 99% af líkamsfitu.","Fita"],
+["Hvaða frumefni er í prótínum en ekki í kolvetnum og fitu?",["Köfnunarefni (N)","Kolefni (C)","Súrefni (O)","Vetni (H)"],"Prótín eru úr C, H, O og N. Kolvetni og fita eru úr C, H og O.","Prótín"],
+["Hvað heita tengin sem tengja amínósýrur saman?",["Peptíðtengi","Vetnistengi","Tvítengi","Fosfattengi"],"Amínósýrur tengjast saman með peptíðtengjum í langar keðjur sem mynda prótín.","Prótín"]
+],
+5:[
+["Hvaða vítamín eru fituleysanleg?",["A, D, E og K","B og C","A, B, C og D","C, D og E"],"B-vítamínin (alls 8) og C-vítamín eru vatnsleysanleg.","Vítamín"],
+["Hvað verður um umframmagn vatnsleysanlegra vítamína?",["Það skilst út með þvagi","Það safnast í fituvef","Það geymist í lifrinni","Það breytist í glýkógen"],"Þess vegna þarf að fá vatnsleysanleg vítamín oft, oftast nokkrum sinnum í viku.","Vítamín"],
+["Hvers vegna getur stór skammtur fituleysanlegra vítamína valdið eitrun?",["Þau safnast fyrir í fituvef og lifur","Þau skiljast of hratt út með þvagi","Þau leysast upp í blóðvökvanum","Þau eyða ensímum í smáþörmum"],"Fituleysanleg vítamín skiljast ekki út með þvagi og safnast upp í líkamanum.","Vítamín"],
+["Hvert af þessu er snefilefni?",["Járn","Natríum","Kalk","Kalíum"],"Snefilefni (t.d. járn, sink, joð, selen) eru undir 5 g í líkamanum og við þurfum minna en 100 mg á dag.","Steinefni og snefilefni"],
+["Skortur á hvaða vítamíni veldur skyrbjúgi?",["C-vítamíni","A-vítamíni","D-vítamíni","K-vítamíni"],"Skyrbjúgur herjaði á sjómenn í löngum siglingum þegar ferskir ávextir og grænmeti voru ekki til.","Hörgulsjúkdómar"],
+["Skortur á hvaða vítamíni veldur náttblindu?",["A-vítamíni","C-vítamíni","B12-vítamíni","E-vítamíni"],"A-vítamín þarf til að mynda ljósnæmt litarefni í sjónhimnu augans.","Hörgulsjúkdómar"],
+["Hversu mörg næringarefni eru talin lífsnauðsynleg samkvæmt glærunum?",["Að minnsta kosti 40","Nákvæmlega 9","Um það bil 20","Rúmlega 100"],"Þar á meðal eru 2 lífsnauðsynlegar fitusýrur og 9 lífsnauðsynlegar amínósýrur.","Næringarefni"]
+],
+6:[
+["Hvað er sameiginlegt öllum frumum?",["Erfðaefni, frymi, netkorn og frumuhimna","Kjarni, hvatberar, frumuveggur og frymi","Grænukorn, kjarni, netkorn og frumuhimna","Frumuveggur, safabóla, netkorn og DNA"],"Bæði heilkjörnungar og dreifkjörnungar hafa þessa fjóra hluti.","Allar frumur"],
+["Hvað einkennir dreifkjörnunga?",["Þeir hafa engan afmarkaðan kjarna","Þeir hafa marga línulega litninga","Þeir hafa hvatbera og grænukorn","Þeir eru alltaf fjölfrumungar"],"Bakteríur og fyrnur eru dreifkjörnungar. Þær hafa einn hringlaga litning og stundum plasmíð.","Dreifkjörnungar"],
+["Hvaða frumulíffæri er kallað orkuver frumunnar?",["Hvatberi","Netkorn","Leysibóla","Frymisflétta"],"Í hvatberum fer loftháð öndun fram: sykur + súrefni → koltvíoxíð + vatn + orka.","Hvatberar"],
+["Hvar eru prótín mynduð?",["Í netkornum (ríbósómum)","Í leysibólum frumunnar","Í safabólum plantna","Í deilikornum dýra"],"Netkorn þýða erfðaupplýsingar frá RNA og raða amínósýrum í prótín.","Netkorn"],
+["Hvaða frumulíffæri pakkar efnum í seytibólur sem fara út úr frumunni?",["Frymisflétta (Golgi)","Slétta frymisnetið","Kjarnakornið","Hvatberinn"],"Frymisfléttan safnar afurðum frymisnetsins, sérhæfir þær og undirbýr til flutnings.","Frymisflétta"],
+["Hvað finnst í plöntufrumum en ekki í dýrafrumum?",["Frumuveggur og grænukorn","Hvatberar og netkorn","Kjarni og frymisnet","Frumuhimna og frymi"],"Plöntufrumur hafa líka stóra safabólu. Deilikorn finnast hins vegar aðeins í dýrafrumum.","Plöntufrumur"],
+["Úr hvaða efni er frumuveggur plöntufrumna?",["Beðmi (sellulósa)","Glýkógeni","Kítíni","Kólesteróli"],"Beðmið myndar þétt net sem styrkir frumuna. Hún er sveigjanleg en stíf.","Frumuveggur"]
+],
+7:[
+["Úr hverju er frumuhimnan aðallega gerð?",["Tvöföldu lagi af fosfólípíðum með prótínum","Einföldu lagi af beðmi og sykrum","Tvöföldu lagi af kólesteróli og DNA","Þéttu neti af amínósýrum"],"Í himnunni eru líka kólesteról og sykruprótín.","Frumuhimnan"],
+["Hvað er flæði (sveim)?",["Efni flyst frá meiri styrk í minni","Efni flyst frá minni styrk í meiri","Fruma gleypir stórar agnir","Vatn er dælt út með ATP"],"Efnin flæða niður styrkhallann. Það krefst ekki orku.","Flæði"],
+["Hvað er osmósa?",["Flæði vatns yfir himnu","Flæði sykurs yfir himnu","Dæling jóna með ATP","Losun efna í seytibólum"],"Vatn flyst frá svæði þar sem mikið er af því til svæðis þar sem styrkur þess er minni.","Osmósa"],
+["Hvaða flutningur krefst orku (ATP)?",["Virkur flutningur","Flæði","Osmósa","Örvaður flutningur"],"Í virkum flutningi dæla prótíndælur efnum oft á móti styrkhalla, upp brekkuna.","Virkur flutningur"],
+["Hvaða efni flytjast inn og út úr frumum með flæði samkvæmt glærunum?",["Súrefni og koltvíoxíð","Prótín og DNA","Glýkógen og sterkja","Ensím og mótefni"],"Súrefni flæðir inn í frumuna og úrgangsefni eins og CO₂ flæða út.","Flæði"],
+["Hvað kallast það þegar fruma tekur inn efni í bólu sem myndast úr frumuhimnunni?",["Innfrumun","Útfrumun","Osmósa","Eðlissvipting"],"Dæld myndast í himnunni, lokast og verður að bólu í umfryminu.","Innfrumun"],
+["Hvaða prótín hjálpar vatni í gegnum frumuhimnuna?",["Aquaporin","Hemóglóbín","Insúlín","Lípasi"],"Vatn fer bæði beint í gegnum himnuna og um aquaporin-göng.","Osmósa"]
+],
+10:[
+["Hver er rétt röð í vísindalegri aðferð samkvæmt gamla sýnisprófinu?",["Athuganir – tilgátur – tilraun – kenning","Kenning – athuganir – tilraun – tilgátur","Tilgátur – tilraun – athuganir – kenning","Kenning – tilraun – athuganir – tilgátur"],"Athuganir leiða til tilgátu sem er prófuð með tilraun. Kenning er smíðuð þegar margar tilraunir styðja tilgátuna.","Vísindaleg aðferð"],
+["Hver af þessum þáttum vistkerfis er lífrænn?",["Samkeppni","Sólarljós","Súrefni","Vatn"],"Lífrænir þættir eru samskipti lífvera. Sólarljós, súrefni og vatn eru ólífrænir þættir.","Vistkerfi"],
+["Hvað er samhjálp?",["Báðar lífverurnar græða á samskiptunum","Önnur græðir en hin tapar","Hvorug græðir né tapar","Önnur græðir og hin finnur ekkert"],"Dæmi um samhjálp eru fléttur og svepprót.","Samlífi"],
+["Hvert er hlutverk rotvera (sundrenda) í náttúrunni?",["Að brjóta niður dauðar leifar og skila næringarefnum","Að ljóstillífa og framleiða súrefni fyrir aðra","Að vera fæða fyrir þriðja stigs neytendur","Að halda stofnstærð rándýra í skefjum"],"Rotverur, t.d. bakteríur og sveppir, skila efnunum aftur í hringrásina.","Rotverur"],
+["Hver eru lén (yfirríki) lífvera?",["Fyrnur, bakteríur og heilkjörnungar","Bakteríur og heilkjörnungar","Dreifkjörnungar, plöntur og dýr","Dýr, plöntur, sveppir og frumverur"],"Lénin eru þrjú. Ríkin eru fimm til sex.","Flokkun"],
+["Hvernig næringarnám einkennir sveppi?",["Þeir eru ófrumbjarga og melta fæðuna utan líkamans","Þeir eru frumbjarga og melta fæðuna utan líkamans","Þeir eru ófrumbjarga og melta fæðuna inni í sér","Þeir eru frumbjarga og melta fæðuna inni í sér"],"Sveppir seyta meltingarensímum út í umhverfið og sjúga svo upp næringuna.","Sveppir"],
+["Í hvaða blómhluta myndast frjókorn dulfrævinga?",["Frjóhnapp","Frævu","Egglegi","Stíl"],"Frjóhnappurinn er efst á fræflinum. Egglegið, stíllinn og fræninn mynda frævuna.","Blómhlutar"]
+],
+8:[
+["Hvað kallaði Darwin ferlið þar sem einstaklingar með hagstæða arfgenga eiginleika eignast fleiri afkvæmi?",["Náttúrulegt val","Genaflökt","Genaflæði","Stökkbreytingu"],"Darwin og Wallace kynntu hugmyndir sínar saman fyrir Linnean Society árið 1858.","Náttúrulegt val"],
+["Hvaða þrír þættir leiða alltaf til náttúrulegs vals samkvæmt Darwin?",["Breytileiki, arfgengi og mishröð æxlun","Stökkbreyting, genaflökt og genaflæði","Ljóstillífun, öndun og gerjun","Samkeppni, afrán og sníkjulífi"],"Lífverur eru breytilegar, breytileikinn erfist og breytilegar lífverur eignast mismörg afkvæmi.","Náttúrulegt val"],
+["Hvaða skip ferðaðist Darwin með um heiminn 1831–1836?",["H.M.S. Beagle","H.M.S. Victory","Titanic","Endurance"],"Á ferðinni heimsótti hann m.a. Galápagoseyjar vestur af Ekvador.","Darwin"],
+["Hvað einkenndi finkurnar sem Darwin sá á Galápagoseyjum?",["Hver tegund hafði sína gogglögun","Allar höfðu nákvæmlega eins gogg","Þær voru ólíkar finkum á meginlandinu","Þær gátu ekki flogið milli eyja"],"Darwin taldi að þær hefðu allar þróast frá meginlandstegund og goggurinn væri aðlögun að fæðu.","Finkur Darwins"],
+["Hvað taldi Lamarck um þróun?",["Áunnar breytingar vegna notkunar líffæra erfast","Tegundir eru stöðugar og breytast aldrei","Tilviljun ein ræður genatíðni í stofnum","Nýjar tegundir verða aðeins til við fjöllitnun"],"Síðar voru hugmyndir Lamarcks véfengdar, ekki síst eftir að erfðafræðin kom til sögunnar.","Saga þróunarkenningar"],
+["Hvað kallast arfgengur eiginleiki sem eykur líkur lífveru á að lifa og fjölga sér í umhverfi sínu?",["Aðlögun","Stökkbreyting","Líffærisleif","Genaflökt"],"Lífveran og umhverfið passa þá vel saman.","Aðlögun"],
+["Hvaða gerð náttúrulegs vals styður meðalsvipgerðina?",["Stöðugleikaval","Stefnubundið val","Tvístrunarval","Kynval"],"Dæmi: glóbrystingar verpa venjulega fjórum eggjum. Fleiri eða færri egg reynast verr.","Gerðir vals"]
+],
+9:[
+["Hvað kallast áhrif tilviljana á genasamsetningu stofns?",["Genaflökt","Genaflæði","Náttúrulegt val","Kynval"],"Genaflökt hefur mest áhrif í litlum stofnum.","Genaflökt"],
+["Hvað er genaflæði?",["Flæði samsæta inn og út úr stofni með fari","Breyting á DNA sem býr til nýja samsætu","Val á maka með vinsæla svipgerð","Tap samsæta fyrir tilviljun í litlum stofni"],"Genaflæði verður við far einstaklinga milli stofna eða flutning kynfrumna, t.d. frjókorna með vindi.","Genaflæði"],
+["Hvað er uppspretta nýrra samsæta í stofni?",["Stökkbreytingar","Genaflökt","Náttúrulegt val","Flöskuhálsáhrif"],"Stökkbreytingar eru breytingar á erfðaefninu. Flestar hafa lítil eða engin áhrif.","Stökkbreytingar"],
+["Hvernig er líffræðileg tegund skilgreind í kaflanum?",["Lífverur sem geta eignast saman frjó afkvæmi","Lífverur sem líta nákvæmlega eins út","Lífverur sem lifa á sama svæði","Lífverur sem hafa sama fjölda litninga"],"Hestar og asnar eru því ólíkar tegundir: múldýr eru ófrjó.","Tegund"],
+["Hvað kallast tegundamyndun vegna landfræðilegs aðskilnaðar stofna?",["Sérsvæða tegundamyndun","Samsvæða tegundamyndun","Samleitin þróun","Aðlögunarkvíslun"],"Fjallgarður, stórfljót eða úthaf getur skilið stofna að.","Tegundamyndun"],
+["Hvað eru líffærisleifar?",["Líffæri sem lífveran hefur engin not fyrir lengur","Líffæri sem myndast í fósturvísum allra dýra","Líffæri sem hafa sama hlutverk en ólíkan uppruna","Steingerðar leifar líffæra útdauðra tegunda"],"Dæmi: mjaðmagrindarbein í sumum snákum og leifar grindarbeina í hvölum.","Vísbendingar um þróun"],
+["Í stofnerfðafræði er þróun skilgreind sem:",["Breyting á tíðni samsæta í stofni","Breyting á útliti eins einstaklings","Myndun nýrrar tegundar á eyju","Fjölgun einstaklinga í stofni"],"Summa allra samsæta í stofni kallast genamengi stofnsins.","Stofnerfðafræði"]
+]
+};
+const QB={
+1:[
+["Atóm hefur 11 róteindir og 10 rafeindir. Hver er hleðsla þess?",["1+","1−","0","11+"],"Ein róteind umfram rafeindir gefur 1+. Þetta er natríumjón, Na⁺.","Jónir"],
+["Kolefnissamsætan C-13 hefur sex róteindir. Hve margar nifteindir hefur hún?",["7","6","13","19"],"Massatala = róteindir + nifteindir, svo 13 − 6 = 7.","Samsætur"],
+["Klóratóm hefur 7 gildisrafeindir. Hvað gerir það til að uppfylla átturegluna?",["Bætir við sig einni rafeind og verður Cl⁻","Losar sig við eina rafeind og verður Cl⁺","Losar sig við sjö rafeindir og verður Cl⁷⁺","Bætir við sig einni róteind og verður Ar"],"Þá hefur klóríðjónin átta gildisrafeindir og hleðsluna 1−.","Jónatengi"],
+["Hvers vegna kólnar líkaminn þegar við svitnum?",["Orka fer í að slíta vetnistengi svo svitinn gufi upp","Svitinn hefur lægri varmarýmd en blóðið","Salt í svitanum dregur varma úr húðinni","Vatn frýs á húðinni og einangrar líkamann"],"Vatn hefur háan gufunarvarma vegna vetnistengjanna.","Eiginleikar vatns"],
+["Hvers vegna botnfrjósa vötn ekki?",["Ís er eðlisléttari en vatn og flýtur og einangrar","Vatn við botninn er saltara og frýs ekki","Vetnistengi rofna við 0 °C og vatnið hitnar","Lífverur í vatninu framleiða varma"],"Vatn er þéttast við 4 °C. Ísinn hefur holrúm í kristalgrindinni og flýtur.","Eiginleikar vatns"],
+["Lausn A hefur pH 3 og lausn B pH 5. Hvað er rétt?",["A hefur hundraðfalt meira af H⁺ en B","A hefur tvöfalt meira af H⁺ en B","B hefur hundraðfalt meira af H⁺ en A","A og B hafa jafnmikið af H⁺"],"pH-kvarðinn er lógaritmískur. Hvert pH-gildi er tíföld breyting, svo tvö gildi eru 10 × 10 = 100.","Sýrustig"],
+["Hvers vegna leysist matarsalt vel í vatni?",["Skautaðar vatnssameindir umlykja jónirnar","Vatnssameindir eru óskautaðar eins og saltið","Salt myndar samgild tengi við vetni vatnsins","Jónatengi eru veikari en van der Waals kraftar"],"δ⁻ súrefni dregst að Na⁺ og δ⁺ vetni að Cl⁻, svo jónirnar klofna hver frá annarri.","Vatn sem leysir"]
+],
+2:[
+["Glúkósi, galaktósi og frúktósi hafa allir formúluna C₆H₁₂O₆. Hvers vegna eru þeir ólík efni?",["Atómin raðast á mismunandi hátt","Þeir hafa mismarga kolefnisatóm","Einn þeirra inniheldur nitur","Þeir eru ólíkar samsætur kolefnis"],"Sama formúla en ólík bygging gefur ólíka eiginleika, t.d. sætu.","Einsykrur"],
+["Hvað losnar þegar tvær einsykrur tengjast í tvísykru?",["Vatn","Koltvíoxíð","Súrefni","ATP"],"Þetta kallast afvötnunarhvarf: −OH frá einni og H frá hinni mynda H₂O.","Afvötnunarhvarf"],
+["Kýr geta melt gras en menn ekki. Hvers vegna?",["Bakteríur í meltingarvegi kúa mynda sellulasa","Kýr hafa ensím sem breytir sellulósa í fitu","Sellulósi í grasi er annar en í grænmeti","Menn skortir magasýru til að leysa sellulósa"],"Sellulasi brýtur sellulósa niður í glúkósa sem dýrin nýta sem orku.","Sellulósi"],
+["Fosfólípíð raða sér í tvöfalt lag í frumuhimnu. Hvernig snúa hlutarnir?",["Vatnsfælnir halar inn á við, vatnssæknir hausar út","Vatnssæknir hausar inn á við, vatnsfælnir halar út","Allir halar út, allir hausar að kjarnanum","Halar og hausar raðast af handahófi"],"Vatnsumhverfi er bæði inni í frumunni og utan hennar.","Fosfólípíð"],
+["Hvað ákvarðar um hvaða amínósýru er að ræða?",["R-hópurinn","Amínóhópurinn","Karboxýlhópurinn","Miðlæga kolefnið"],"Allar amínósýrur hafa sama grunn. R-hópurinn er breytilegur og til eru 20 gerðir.","Amínósýrur"],
+["Hvaða byggingarstig prótíns er þrívíddarlögun vegna tenginga milli R-hópa?",["Þriðja stigs bygging","Fyrsta stigs bygging","Annars stigs bygging","Fjórða stigs bygging"],"Fyrsta stig er röðin, annað stig alfa gormar og beta fellingar, fjórða stig samtenging fleiri keðja.","Byggingarstig prótína"],
+["Hvers vegna getur ein röng amínósýra eyðilagt virkni prótíns?",["Hún getur breytt lögun prótínsins","Hún slítur öll peptíðtengi keðjunnar","Hún breytir prótíninu í kolvetni","Hún kemur í veg fyrir alla genatjáningu"],"Virkni prótína er algjörlega háð lögun þeirra.","Bygging prótína"]
+],
+3:[
+["Við hvaða hitastig er ensímið virkast?",["37 °C","20 °C","50 °C","60 °C"],"Kjörhitastig er þar sem virknin er mest. Hér er það 37 °C.","Kjörhitastig","Virkni ensíms (% af hámarki) eftir hitastigi\nHiti (°C):  10   20   30   37   45   50   60\nVirkni (%): 15   35   70  100   60   20    0"],
+["Hvers vegna er virknin 0 % við 60 °C?",["Ensímið hefur eðlissvipst og hvarfstöðin breyst","Hvarfefnið hefur allt klárast í tilrauninni","Ensímið vinnur hægar í kulda en hita","Myndefnið hefur bundist hvarfstöðinni varanlega"],"Mikill hiti breytir lögun prótínsins. Þá passar hvarfefnið ekki lengur í hvarfstöðina.","Eðlissvipting"],
+["Pepsín vinnur í maganum þar sem pH er um 2. Hvað gerist ef það berst í smáþarmana þar sem pH er um 8?",["Virknin minnkar mikið því það er fjarri kjörsýrustiginu","Virknin eykst því basískt umhverfi hraðar öllum ensímum","Ekkert breytist því ensím eru óháð sýrustigi","Pepsínið breytist í annað ensím sem hentar pH 8"],"Ensím hafa kjörsýrustig. Fjarri því getur ensímið eðlissvipst og misst virkni.","Kjörsýrustig"],
+["Ensímið súkrasi klýfur súkrósa. Hver eru myndefnin?",["Glúkósi og frúktósi","Glúkósi og galaktósi","Tveir glúkósar","Glýseról og fitusýrur"],"Súkrósi er glúkósi tengdur frúktósa. Ensímið rýfur tengið og losar myndefnin.","Ensímhvörf"],
+["Hvers vegna getur maltasi ekki klofið laktósa?",["Laktósi passar ekki í hvarfstöð maltasa","Laktósi er of stór til að fara inn í frumur","Maltasi virkar aðeins á fitu, ekki sykrur","Laktósi er einsykra sem ekki er hægt að kljúfa"],"Hvert ensím hefur sérstaka lögun sem passar við hvarfefni þess og engin önnur efni.","Sérhæfni ensíma"],
+["Lítið magn ensíms getur klofið mikið magn hvarfefnis. Hvers vegna?",["Ensímið er endurnýtt aftur og aftur","Ensímið fjölgar sér með hvarfefninu","Hvarfefnið klofnar af sjálfu sér hratt","Ensímið breytist í meira ensím við hvarfið"],"Ensímið losnar óbreytt frá myndefninu og getur tekið á móti næstu sameind.","Eiginleikar ensíma"],
+["Nemandi geymir ensímlausn í ísskáp við 4 °C og hitar hana svo í 37 °C. Hvað gerist?",["Virknin eykst aftur því kuldinn eðlissvipti ekki ensímið","Ensímið er ónýtt því kuldinn eyðilagði lögun þess","Virknin helst 0 % því ensím virka bara einu sinni","Ensímið virkar aðeins ef nýju hvarfefni er bætt við fyrst"],"Kuldi hægir á hreyfingu sameinda og þar með á hvörfum. Mikill hiti hins vegar eyðileggur lögun ensímsins varanlega.","Hitastig og ensím"]
+],
+4:[
+["Hve margar kílókaloríur eru í 10 g af kolvetnum?",["40 kkal","90 kkal","70 kkal","10 kkal"],"Kolvetni gefa 4 kkal/g, svo 10 g × 4 = 40 kkal.","Orkureikningur"],
+["Hve margar kílókaloríur eru í 20 g af fitu?",["180 kkal","80 kkal","90 kkal","20 kkal"],"Fita gefur 9 kkal/g, svo 20 g × 9 = 180 kkal.","Orkureikningur"],
+["Í morgunkorni eru 70 g kolvetni, 12 g trefjar og 8 g sykur í 100 g. Hve mikil er sterkjan?",["50 g","58 g","62 g","78 g"],"Á matvælamerkingum er sterkja = kolvetni − (trefjar + sykur) = 70 − 20 = 50 g.","Matvælamerkingar"],
+["Hvers vegna gefa trefjar (beðmi) mönnum ekki orku?",["Ensím okkar ráða ekki við tengin milli einsykranna","Trefjar innihalda engar einsykrur","Trefjar eru úr prótíni en ekki kolvetni","Trefjar leysast upp í munnvatni og skiljast út"],"Tengin í trefjum snúa öðruvísi en í sterkju. Það nægir til að ensím líkamans ráði ekki við þau.","Trefjar"],
+["Hvaða fita er fljótandi við stofuhita og hefur eitt tvítengi?",["Einómettuð, t.d. ólífuolía","Mettuð, t.d. smjör","Fjölómettuð, t.d. lýsi","Mettuð, t.d. kókosfeiti"],"Tvítengin valda því að fitusýrurnar staflast ekki upp og fitan er fljótandi.","Fitusýrur"],
+["Hvers vegna eru prótín í baunum oft talin lakari en prótín í eggjum?",["Í þeim vantar oft einhverjar lífsnauðsynlegar amínósýrur","Í þeim eru engin peptíðtengi milli amínósýra","Þau gefa meiri orku á gramm en dýraprótín","Þau innihalda ekkert köfnunarefni"],"Jurtaprótín geta þó bætt hvert annað upp. Samsettar máltíðir koma betur út en stök matvæli.","Próteingæði"],
+["Insúlín er lítið prótín með 51 amínósýru í tveimur keðjum. Hvað heldur keðjunum saman?",["Dísúlfíðbrýr milli cystein-amínósýra","Tvítengi milli glúkósa-eininga","Fosfattengi milli kjarnsýra","Vatnsfælin tengi milli fitusýra"],"Hliðarkeðja cysteins inniheldur brennistein og myndar dísúlfíðbrýr.","Bygging prótína"]
+],
+5:[
+["Maður tekur stóra skammta af D-vítamíni í marga mánuði. Hvers vegna er það áhættusamara en sami skammtur af C-vítamíni?",["D-vítamín safnast fyrir en umfram C skilst út","C-vítamín safnast fyrir en umfram D skilst út","D-vítamín brotnar ekki niður í meltingarvegi","C-vítamín er steinefni en D-vítamín er prótín"],"D er fituleysanlegt og safnast í fituvef og lifur. C er vatnsleysanlegt og umframmagn fer út með þvagi.","Vítamín"],
+["Hvaða hörgulsjúkdómur stafar af járnskorti?",["Blóðleysi","Skyrbjúgur","Náttblinda","Beinkröm"],"Járn er í hemóglóbíni sem flytur súrefni í rauðum blóðkornum.","Hörgulsjúkdómar"],
+["Skortur á hvaða vítamíni veldur beinkröm hjá börnum?",["D-vítamíni","C-vítamíni","A-vítamíni","B1-vítamíni"],"D-vítamín þarf til að líkaminn nýti kalk í beinin.","Hörgulsjúkdómar"],
+["Hvað greinir steinefni frá snefilefnum?",["Magnið í líkamanum og dagleg þörf","Hvort þau eru lífræn eða ólífræn","Hvort þau leysast í vatni eða fitu","Hvort þau gefa orku eða ekki"],"Steinefni eru meira en 5 g í líkamanum (þörf > 100 mg/dag). Snefilefni eru minna en 5 g (< 100 mg/dag).","Steinefni og snefilefni"],
+["Hvers vegna þarf ekki að taka fituleysanleg vítamín daglega?",["Líkaminn safnar forða af þeim","Þau myndast í lifrinni úr glúkósa","Þau skiljast aldrei út og eyðast ekki","Fruman notar þau ekki í efnaskiptum"],"Fituleysanleg vítamín geymast í frumum með fitu.","Vítamín"],
+["Hvaða efni þarf líkaminn að fá úr fæðu því hann getur ekki myndað þau?",["Línólsýru og alfa-línólensýru","Omega-9 fitusýrur og kólesteról","Glúkósa og glýkógen","Allar 20 amínósýrurnar"],"Þetta eru tvær lífsnauðsynlegu fitusýrurnar. Omega-9 getur líkaminn myndað sjálfur úr mettuðum fitusýrum.","Lífsnauðsynlegar fitusýrur"],
+["Hvaða fæða er best til að fá langar omega-3-fitusýrur (EPA og DHA)?",["Lýsi og feitur fiskur","Smjör og kókosfeiti","Hvítur sykur og gos","Hrísgrjón og pasta"],"Flestir þyrftu að borða oftar feitan fisk til að ná æskilegu hlutfalli n-6 á móti n-3, um 6/1.","Omega-3"]
+],
+6:[
+["Fruma er 2 µm á lengd, hefur einn hringlaga litning og engan afmarkaðan kjarna. Hvað er hún líklega?",["Baktería","Plöntufruma","Dýrafruma","Sveppafruma"],"Dreifkjörnungar eru um 1–5 µm. Heilkjörnungar eru um 10–100 µm.","Dreifkjörnungar"],
+["Hvaða frumulíffæri finnast bæði í dreifkjörnungum og heilkjörnungum?",["Netkorn","Hvatberar","Grænukorn","Frymisnet"],"Netkorn eru í öllum frumum. Himnuafmörkuð frumulíffæri eru aðeins í heilkjörnungum.","Allar frumur"],
+["Frumur sem framleiða mikið af meltingarensímum hafa mikið af:",["Hrjúfu frymisneti","Sléttu frymisneti","Grænukornum","Safabólum"],"Á hrjúfa frymisnetinu eru netkorn sem mynda prótín. Ensím eru prótín.","Frymisnet"],
+["Hvaða frumulíffæri eyðir ónýtum frumuhlutum og sýklum?",["Leysibóla","Netkorn","Deilikorn","Grænukorn"],"Leysibólur innihalda kröftuga blöndu niðurbrotsensíma. Þær eru stundum kallaðar sorphirða frumunnar.","Leysibólur"],
+["Hvaða rök styðja að hvatberar og grænukorn hafi eitt sinn verið sjálfstæðar dreifkjarna lífverur?",["Þau hafa eigið DNA og tvöfalda himnu","Þau eru stærstu frumulíffæri frumunnar","Þau finnast aðeins í plöntufrumum","Þau myndast úr kjarnakorninu"],"Kenningin um innanfrumusamlífi segir að heilkjörnungur hafi gleypt bakteríur sem urðu að hvatberum og grænukornum.","Uppruni hvatbera"],
+["Hvers vegna eru vöðvafrumur og lifrarfrumur ríkar af glýkógenkornum?",["Þær geyma glúkósa sem forðanæringu","Þær mynda frumuvegg úr glýkógeni","Þær nota glýkógen til að ljóstillífa","Þær flytja glýkógen í blóði til heilans"],"Glýkógen eru langar keðjur af glúkósa sem þjóna sem forðanæring í dýrafrumum.","Glýkógen"],
+["Hvaða fruma hefur ekki kjarna þótt hún tilheyri heilkjörnungi?",["Rautt blóðkorn","Taugafruma","Vöðvafruma","Lifrarfruma"],"Glærurnar nefna rauðu blóðkornin sem undantekningu frá því að allar heilkjarna frumur hafi kjarna.","Kjarninn"]
+],
+7:[
+["Rauðlaukshýði er sett í mjög salta lausn. Hvað gerist við frumurnar?",["Vatn fer út úr þeim og þær skreppa saman","Salt fer inn í þær og þær springa","Vatn fer inn í þær og þær þenjast út","Ekkert gerist því frumuveggurinn ver þær"],"Vatnsstyrkurinn er minni utan frumunnar, svo vatn flyst út með osmósu.","Osmósa"],
+["Rauðum blóðkornum er komið fyrir í eimuðu vatni. Hvað gerist?",["Vatn fer inn í þau og þau geta sprungið","Vatn fer út úr þeim og þau skreppa saman","Frumuveggurinn verndar þau gegn sprengingu","Ekkert gerist því vatn kemst ekki í gegn"],"Dýrafrumur hafa engan frumuvegg til að standa gegn þrýstingnum.","Osmósa"],
+["Hvað er nauðsynlegt til að osmósa geti átt sér stað?",["Valgegndræp himna","Frumuveggur","Orka í formi ATP","Prótíndæla"],"Himnan hleypir vatni í gegn en ekki uppleystu efnunum.","Osmósa"],
+["Glúkósi fer inn í frumu með hjálp flutningsprótíns og niður styrkhalla. Hvað kallast það?",["Örvaður flutningur","Virkur flutningur","Útfrumun","Einfalt flæði"],"Flutningsprótínið breytir um lögun til að flytja efnið í gegn. Engin orka þarf því efnið fer niður styrkhallann.","Örvaður flutningur"],
+["Rótarfrumur taka upp steinefni úr jarðvegi þar sem styrkur þeirra er minni en í frumunni. Hvaða flutningur er þetta?",["Virkur flutningur","Flæði","Osmósa","Örvaður flutningur"],"Flutningur á móti styrkhalla krefst orku og prótíndælu.","Virkur flutningur"],
+["Hvernig losar fruma út hormón og mótefni?",["Með útfrumun úr seytibólum","Með einföldu flæði um lípíðlagið","Með osmósu gegnum aquaporin","Með innfrumun í meltibólur"],"Seytibóla frá frymisfléttunni rennur saman við frumuhimnuna og innihaldið losnar út.","Útfrumun"],
+["Hvers vegna komast súrefni og CO₂ beint gegnum lípíðlagið en ekki glúkósi?",["Þau eru litlar óskautaðar sameindir","Þau eru stærri en glúkósasameindir","Þau eru dæld inn með ATP","Þau eru prótín sem leysast í fitu"],"Fituleysanlegar smásameindir smjúga gegnum lípíðlagið. Stærri, skautaðar sameindir þurfa prótín.","Bygging himnunnar"]
+],
+10:[
+["Í fæðukeðjunni gras → kanína → refur → örn, á hvaða fæðuhjalla er refurinn?",["Annars stigs neytandi","Fyrsta stigs neytandi","Frumframleiðandi","Þriðja stigs neytandi"],"Grasið er frumframleiðandi, kanínan fyrsta stigs neytandi og refurinn annars stigs neytandi.","Fæðukeðjur"],
+["Frumframleiðendur binda 10.000 kJ. Hve mikil orka berst um það bil til annars stigs neytenda ef 90 % tapast á hverju stigi?",["100 kJ","1.000 kJ","10 kJ","9.000 kJ"],"10.000 → 1.000 (fyrsta stigs) → 100 (annars stigs).","Orkuflæði"],
+["Hvernig tapast orka milli fæðuhjalla?",["Sem varmi við öndun og í óétnum eða ómeltum leifum","Hún eyðist við ljóstillífun frumframleiðenda","Hún breytist í ólífræn efni í jarðvegi","Hún safnast fyrir í efsta neytandanum"],"Mest af orkunni fer í lífsstarfsemi og tapast sem varmi. Ekki er allt étið eða melt.","Orkuflæði"],
+["Zerynthia rumina og Zerynthia polyxena eru fiðrildi. Hvað segja nöfnin um skyldleika þeirra?",["Sama ættkvísl en ekki sama tegund","Sama tegund en ekki sama ættkvísl","Sami flokkur en ekki sama ættkvísl","Sama fylking en ekki sami flokkur"],"Fyrra nafnið er ættkvíslin, það seinna tegundarheitið.","Tvínafnakerfi"],
+["Hvaða dýr eru öll krabbadýr?",["Hrúðurkarlar og rækjur","Kóngulær og humrar","Sporðdrekar og marflær","Krabbar og kórallar"],"Kóngulær og sporðdrekar eru áttfætlur og kórallar eru holdýr.","Liðdýr"],
+["Hvaða dýr hafa sjóæðakerfi?",["Krossfiskar","Sæfíflar","Njálgar","Samlokur"],"Sjóæðakerfið einkennir skrápdýr. Það knýr sogfæturna.","Skrápdýr"],
+["Burstaormar, ánamaðkar og iglur tilheyra fylkingu:",["Liðorma","Flatorma","Þráðorma","Bandorma"],"Liðormar hafa liðskiptan líkama.","Fylkingar dýra"]
+],
+8:[
+["Eftir þurrkana á Daphne Major 1977 stækkaði meðalgoggur finkanna. Hvers vegna?",["Fuglar með stóran gogg gátu étið stóru, hörðu fræin og lifðu frekar","Finkurnar stækkuðu goggana með því að nota þá meira","Þurrkarnir ollu stökkbreytingum sem stækkuðu goggana","Nýjar finkur með stóra gogga flugu til eyjarinnar"],"Lítil mjúk fræ hurfu. Valið verkaði á breytileika sem var þegar til í stofninum.","Finkur Grant-hjónanna"],
+["Í gögnum Grant-hjónanna voru 751 fugl 1976 en 90 árið 1978. Um hve mörg prósent fækkaði fuglunum?",["Um 88 %","Um 12 %","Um 66 %","Um 50 %"],"90/751 ≈ 0,12, svo um 12 % lifðu og um 88 % hurfu.","Gagnagreining"],
+["Piparfeti (Biston betularia): dökka afbrigðið varð algengara nálægt iðnaðarborgum. Hvaða gerð vals er það?",["Stefnubundið val","Stöðugleikaval","Tvístrunarval","Kynval"],"Svipgerð á öðrum enda breytileikans (dökk) varð hagstæðust þegar sót dökknaði trjábörkinn.","Gerðir vals"],
+["Í stofni kanína hverfa meðalgráu dýrin en dökk og alveg hvít dýr lifa. Hvaða gerð vals er það?",["Tvístrunarval","Stöðugleikaval","Stefnubundið val","Genaflökt"],"Tvístrunarval velur gegn meðaleinstaklingnum og getur leitt til tegundamyndunar.","Gerðir vals"],
+["Leðurblökur, fuglar og skordýr hafa öll vængi. Hvað er rétt?",["Vængir þeirra eru samsvarandi (samleitin þróun)","Vængir þeirra eru hliðstæðir (sami uppruni)","Þau eiga öll vængjaðan sameiginlegan forföður","Vængirnir eru líffærisleifar frá skriðdýrum"],"Vængirnir gegna sama hlutverki en þróuðust úr ólíkum líkamshlutum.","Samleitin þróun"],
+["Framlimir manna, hunda, fugla og hvala hafa sömu bein í sömu röð. Hvað sýnir það?",["Þeir eru hliðstæðir og benda á sameiginlegan forföður","Þeir eru samsvarandi því hlutverkin eru ólík","Dýrin lifa öll í líku umhverfi","Beinin hafa myndast við genaflökt"],"Stærð og lögun beinanna hafa breyst eftir lifnaðarháttum, en skipulagið hélst.","Hliðstæð líkamsbygging"],
+["Hugsum okkur músastofn á brúnum skógarbotni sem missir smám saman bæði ljósu og dökku samsæturnar. Hvað þarf til að breytileikinn aukist aftur?",["Nýjar stökkbreytingar","Meira stöðugleikaval","Lengri tíma án afráns","Fleiri afkvæmi í hverju goti"],"Stöðugleikaval minnkar erfðabreytileika. Aðeins stökkbreytingar (eða genaflæði) bæta honum við.","Stöðugleikaval"]
+],
+9:[
+["Í stofni 10 kanína er tíðni a-samsætunnar 0,5. Eftir tvær kynslóðir þar sem tilviljun réð hverjar eignuðust afkvæmi er hún 0. Hvað gerðist?",["Genaflökt","Genaflæði","Stefnubundið val","Kynval"],"Samsætan tapaðist fyrir tilviljun, ekki vegna þess að hún væri óhagstæð.","Genaflökt"],
+["Hvers vegna hefur genaflökt meiri áhrif í litlum stofnum en stórum?",["Hver einstaklingur ber stærri hluta genamengisins","Í litlum stofnum verða fleiri stökkbreytingar","Náttúrulegt val virkar ekki í litlum stofnum","Litlir stofnar fá meira genaflæði"],"Í 10 dýra stofni er einn einstaklingur 10 % genasafnsins en í 100 dýra stofni 1 %.","Genaflökt"],
+["Huntingtons-sjúkdómur er óvenju algengur meðal Búa í Suður-Afríku. Hver er líklegasta skýringin?",["Fámennur landnemahópur bar meingenið","Náttúrulegt val studdi sjúkdóminn","Genaflæði frá öðrum þjóðum jók tíðnina","Loftslag olli stökkbreytingunni aftur og aftur"],"Þetta er dæmi um genaflökt: einstaklingarnir sem fluttu voru ekki þversnið af upprunastofninum.","Landnemaáhrif"],
+["Flóð drepur 90 % stofns af handahófi. Hvað kallast það?",["Flöskuhálsáhrif","Stöðugleikaval","Genaflæði","Kynval"],"Arfgerðasamsetning þeirra sem lifa verður að samsetningu alls stofnsins. Erfðabreytileiki minnkar.","Flöskuhálsáhrif"],
+["Tvílitna planta (2n = 6) myndar kynfrumur sem eru 2n = 6 í stað n = 3. Tvær slíkar sameinast. Hvað verður til?",["Ferlitnungur (4n = 12)","Tvílitna planta (2n = 6)","Einlitna planta (n = 3)","Þrílitna planta (3n = 9)"],"Þetta er sjálfsfjöllitnun. Ferlitnungurinn getur ekki æxlast með tvílitna afbrigðinu: samsvæða tegundamyndun.","Fjöllitnun"],
+["Ávaxtaflugan Rhagoletis pomonella skiptist í stofn á hagþyrni og stofn á eplatrjám á sama svæði. Hvað er þetta dæmi um?",["Samsvæða tegundamyndun","Sérsvæða tegundamyndun","Samleitna þróun","Flöskuhálsáhrif"],"Engin landfræðileg hindrun skilur stofnana að. Ólíkir hýslar valda æxlunareinangrun.","Samsvæða tegundamyndun"],
+["Hvers vegna finnast plöntur af Proteaceae-ættinni í Ástralíu, sunnanverðri Afríku og Suður-Ameríku?",["Sameiginlegur forfaðir frá því fyrir uppbrot Gondwana","Fuglar báru fræin yfir úthöfin á síðustu öld","Þær þróuðust sjálfstætt í hverri heimsálfu","Menn fluttu þær á milli landa í landbúnaði"],"Líflandafræði: útbreiðsla lífvera endurspeglar flekahreyfingar og þróunarsögu.","Líflandafræði"]
+]
+};
+const QC={
+1:[
+["Þau þrjú frumefni sem mest er af í efnum lífvera eru:",["Súrefni, vetni og kolefni","Kolefni, vetni og nitur","Kolefni, súrefni og nitur","Súrefni, vetni og nitur"],"Vatn (H₂O) er stór hluti lífvera og lífræn efni eru úr kolefniskeðjum með vetni og súrefni.","Frumefni lífvera"],
+{w:1,q:"Nefndu þrjá eiginleika vatns sem eru mikilvægir fyrir lífverur og útskýrðu hvern stuttlega.",m:"Dæmi: (1) Mikil varmarýmd: vatn hitnar og kólnar hægt, svo hitasveiflur eru litlar. (2) Hár gufunarvarmi: lífverur kæla sig með svita. (3) Góður leysir: skautaðar sameindir og sölt leysast vel. (4) Samloðun og viðloðun: flutningur í æðum og plöntum, yfirborðsspenna. (5) Ís flýtur: vötn botnfrjósa ekki og lífverur lifa veturinn af.",t:"Eiginleikar vatns"},
+{w:1,q:"Hvað eru sýrur og basar? Hvað gera búfferar (stuðpúðar) í líkamanum?",m:"Sýrur láta frá sér H⁺ jónir og hafa pH undir 7 (t.d. saltsýra í maga). Basar láta frá sér OH⁻ eða taka til sín H⁺ og hafa pH yfir 7 (t.d. matarsódi). Búfferar taka til sín H⁺ eða OH⁻ ef of mikið er af þeim og halda sýrustigi líkamsvökva stöðugu, um pH 7,2–7,6.",t:"Sýrur og basar"},
+["Hver er munurinn á skautuðu og óskautuðu samgildu tengi?",["Í skautuðu toga atómin misfast í rafeindirnar","Í skautuðu flytjast rafeindir alveg á milli","Í óskautuðu myndast jónir með hleðslu","Í óskautuðu er ekkert deilt af rafeindum"],"Súrefni hefur meiri rafdrægni en vetni, svo O–H tengin í vatni eru skautuð. C–H tengi eru óskautuð.","Skautun"],
+["Hvaða efni er basískt samkvæmt pH-kvarðanum í kaflanum?",["Matarsódi","Sítrónusafi","Kaffi","Magasýra"],"Matarsódi hefur pH um 9. Sítrónusafi er um 2, kaffi um 5 og magasýra um 1.","Sýrustig"]
+],
+2:[
+{w:1,q:"Fjórar gerðir lífrænna stórsameinda eru sykrur, lípíð, prótín og kjarnsýrur. Nefndu smásameindina (byggingareininguna) og eitt hlutverk hverrar.",m:"Sykrur (fjölsykrur): einsykrur, t.d. glúkósi; orkugjafi/forði (sterkja, glýkógen) eða byggingarefni (sellulósi). Lípíð (fita): glýseról og fitusýrur; langtímaorkuforði, einangrun, frumuhimna (fosfólípíð). Prótín: amínósýrur; ensím, byggingarefni, flutningur, mótefni. Kjarnsýrur: kirni; geyma erfðaupplýsingar (DNA) og taka þátt í prótínmyndun (RNA).",t:"Stórsameindir"},
+{w:1,q:"Myndin sýnir glúkósa (C₆H₁₂O₆). a) Hvaða stórsameindir getur efnið myndað? Nefndu tvö dæmi. b) Hvernig myndast efnið í náttúrunni og hvert er helsta hlutverk þess?",m:"a) Sterkju, glýkógen eða sellulósa (fjölsykrur); einnig tvísykrur eins og súkrósa, maltósa eða laktósa. b) Plöntur mynda glúkósa með ljóstillífun úr CO₂ og vatni með orku sólarljóss. Hann er helsti orkugjafi frumna: við frumuöndun losnar orka sem er notuð til að mynda ATP.",t:"Glúkósi"},
+{w:1,q:"Berðu saman DNA og RNA. Nefndu þrjú atriði sem eru ólík.",m:"DNA er tvöföld keðja (tvöfaldur gormur), RNA oftast einföld. Sykran í DNA er deoxýríbósi, í RNA ríbósi. DNA hefur týmín (T), RNA úrasíl (U). DNA geymir erfðaupplýsingar í litningum; RNA tekur þátt í prótínmyndun.",t:"Kjarnsýrur"},
+["Kólesteról er steri. Hvað af eftirfarandi er myndað úr því?",["Testósterón og estrógen","Insúlín og hemóglóbín","Glýkógen og sterkja","DNA og RNA"],"Kólesteról er hráefni í sterahormón og gallsölt og er byggingarefni í frumuhimnum.","Sterar"]
+],
+3:[
+{w:1,q:"Úr hvaða lífræna efni eru ensím og hverjar eru byggingareiningar þess? Hvert er hlutverk ensíma?",m:"Ensím eru prótín og byggingareiningar þeirra eru amínósýrur, tengdar saman með peptíðtengjum. Ensím hvata (hraða) efnahvörfum í lífverum án þess að breytast sjálf. Án þeirra yrðu hvörfin of hæg fyrir lífsstarfsemina.",t:"Ensím"},
+{w:1,q:"Ensím hafa hvarfstöð. Lýstu því hvernig hún tengist starfsemi ensíma.",m:"Hvarfstöðin er svæði á ensíminu með sérstaka lögun sem passar aðeins við hvarfefni þess (lykill og skrá). Hvarfefnið binst í hvarfstöðinni, efnahvarfið verður þar og myndefnin losna. Ensímið er óbreytt og getur tekið á móti næstu sameind. Þess vegna eru ensím sérhæfð.",t:"Hvarfstöð"},
+{w:1,q:"Lýstu hvaða áhrif hitastig hefur á virkni ensíms. Notaðu hugtökin kjörhitastig og eðlissvipting.",v:"Virkni ensíms (%) eftir hitastigi\nHiti (°C):  10   20   30   37   45   50   60\nVirkni (%): 15   35   70  100   60   20    0",m:"Virknin eykst með hita upp að kjörhitastiginu, 37 °C, þar sem hún er mest. Ofan þess fellur hún hratt. Við mikinn hita eðlissviptist ensímið: lögun prótínsins breytist, hvarfstöðin passar ekki lengur við hvarfefnið og virknin hverfur (0 % við 60 °C).",t:"Kjörhitastig"},
+["Hvað af eftirfarandi á við um ensím?",["Þau eru sérhæfð og endurnýtanleg","Þau eyðast í hverju efnahvarfi","Þau virka jafnvel við öll pH-gildi","Þau eru úr fitusýrum og glýseróli"],"Hvert ensím verkar á sérstakt hvarf og breytist ekki við það.","Eiginleikar ensíma"],
+["Hvað þýðir endingin -asi í heiti efnis, t.d. laktasi?",["Það er ensím sem verkar á laktósa","Það er sykra sem myndast úr laktósa","Það er vítamín sem finnst í mjólk","Það er hormón sem stýrir laktósa"],"Ensím eru nefnd eftir hvarfefninu og fá endinguna -asi.","Heiti ensíma"]
+],
+4:[
+["Hvaða hlutverk getur fita haft?",["Orkugjafi og sterar","Aðalbyggingarefni líkamans","Forðanæring og ATP-sameind","Hitaeinangrun og glýkógen"],"Kólesteról er steri og forveri kynhormóna, D-vítamíns og gallsalta. Glýkógen og ATP eru ekki fita.","Fita"],
+["Hvaða kolvetni er aðalorkugjafi veraldar?",["Sterkja","Glýkógen","Laktósi","Beðmi"],"Hrísgrjón í Asíu, hveiti í Evrópu og maís í Ameríku eru öll sterkjurík.","Fjölsykrur"],
+{w:1,q:"Nefndu þrjá flokka kolvetna eftir stærð og gefðu eitt dæmi um hvern.",m:"Einsykrur, t.d. glúkósi, frúktósi eða galaktósi. Tvísykrur, t.d. súkrósi (strásykur), laktósi (mjólkursykur) eða maltósi. Fjölsykrur, t.d. sterkja, glýkógen eða beðmi (trefjar).",t:"Kolvetni"},
+{w:1,q:"Berðu saman mettaðar og ómettaðar fitusýrur. Nefndu muninn á byggingu, ástandi við stofuhita og eitt dæmi um fæðu fyrir hvora gerð.",m:"Mettaðar fitusýrur hafa ekkert tvítengi milli kolefna, staflast vel og eru harðar við stofuhita, t.d. smjör, kókosfeiti og flest dýrafita. Ómettaðar fitusýrur hafa eitt (einómettaðar) eða fleiri (fjölómettaðar) tvítengi, staflast ekki og eru fljótandi, t.d. ólífuolía, rapsolía eða lýsi.",t:"Fitusýrur"},
+{w:1,q:"Nefndu fjögur ólík hlutverk prótína í líkamanum.",m:"Dæmi: byggingarefni við vöxt og viðgerðir, ensím, flutningsprótín (t.d. hemóglóbín, próteingöng), mótefni í ónæmiskerfinu, hormón og taugaboðefni, vökvajafnvægi, sýru-basa jafnvægi og orkugjafi í neyð (4 kkal/g).",t:"Hlutverk prótína"},
+["Hversu margar amínósýrur eru lífsnauðsynlegar?",["9","20","11","2"],"Af 20 amínósýrum getur líkaminn myndað 11 sjálfur. Hinar 9 verða að koma úr fæðu.","Amínósýrur"]
+],
+5:[
+{w:1,q:"Skortur á hvaða efnum veldur a) náttblindu og b) skyrbjúgi? Hvaða hörgulsjúkdóma veldur skortur á c) járni og d) D-vítamíni?",m:"a) A-vítamín. b) C-vítamín. c) Blóðleysi (járnskortsblóðleysi). d) Beinkröm hjá börnum (beinmeyra hjá fullorðnum).",t:"Hörgulsjúkdómar"},
+{w:1,q:"Berðu saman vatnsleysanleg og fituleysanleg vítamín. Nefndu dæmi um hvorn flokk og tvo mun á þeim.",m:"Vatnsleysanleg: B-vítamín og C-vítamín. Fituleysanleg: A, D, E og K. Vatnsleysanleg frásogast með vatni beint í blóð og umframmagn skilst út með þvagi, svo þarf að fá þau oft. Fituleysanleg frásogast með fitu, þurfa oft flutningsprótín, safnast í fituvef og lifur og geta valdið eitrun í miklu magni.",t:"Vítamín"},
+["Hvaða efni er steinefni en ekki snefilefni?",["Kalk","Joð","Selen","Flúor"],"Kalk er yfir 5 g í líkamanum. Joð, selen og flúor eru snefilefni.","Steinefni"],
+["Hvers vegna er joð talið snefilefni?",["Við þurfum minna en 100 mg af því á dag","Það er lífrænt efni sem gefur orku","Það leysist aðeins upp í fitu","Líkaminn getur myndað það sjálfur"],"Snefilefni eru undir 5 g í líkamanum og dagsþörfin er undir 100 mg.","Snefilefni"]
+],
+6:[
+{w:1,q:"Merktu helstu frumuhluta plöntufrumu: nefndu sex frumulíffæri og hlutverk tveggja þeirra.",m:"Dæmi: frumuveggur, frumuhimna, kjarni, kjarnakorn, grænukorn, hvatberi, safabóla, frymisnet, frymisflétta, netkorn, frymi. Hlutverk, t.d.: grænukorn eru miðstöð ljóstillífunar; hvatberar eru miðstöð loftháðrar öndunar; safabólan viðheldur safaspennu; frumuveggurinn styrkir frumuna.",t:"Plöntufruma"},
+{w:1,q:"Nefndu þrjú atriði sem eru ólík í dýrafrumu og plöntufrumu.",m:"Dýrafrumur hafa ekki frumuvegg, ekki grænukorn og ekki stóra safabólu. Dýrafrumur hafa deilikorn og geyma forðanæringu sem glýkógen, en plöntur sem sterkju. Plöntufrumur hafa oftast reglulega lögun vegna frumuveggjarins.",t:"Plöntu- og dýrafrumur"},
+{w:1,q:"Nefndu fimm frumuhluta í bakteríufrumu.",m:"Dæmi: frumuveggur, frumuhimna, frymi, netkorn, hringlaga litningur (kjarnasvæði, ekki afmarkaður kjarni), plasmíð, slímhjúpur og svipa eða bifhár.",t:"Bakteríufruma"},
+["Hvað kallast frumulíffærið sem sér um vinnslu, pökkun og dreifingu prótína og lípíða?",["Frymisflétta","Frymisgrind","Kjarnakorn","Ríbósóm"],"Frymisfléttan (Golgi) tekur við afurðum frymisnetsins og pakkar þeim í bólur.","Frymisflétta"],
+["Hvaða frumulíffæri hjálpar til við að aðskilja litninga við frumuskiptingu í dýrafrumum?",["Deilikorn","Leysibóla","Safabóla","Grænukorn"],"Deilikornin eru gerð úr örpíplum og liggja tvö saman rétt utan kjarnans.","Deilikorn"]
+],
+7:[
+{w:1,q:"Úr hvaða efnum er frumuhimnan? Nefndu þrjú.",m:"Fosfólípíð (tvöfalt lípíðlag), kólesteról, prótín sem ná í gegnum himnuna, yfirborðsprótín og sykruprótín.",t:"Frumuhimnan"},
+{w:1,q:"Lýstu einföldu flæði efna um himnuna og nefndu dæmi um efni sem flytjast á þennan hátt.",m:"Í einföldu flæði fara efni beint í gegnum lípíðlagið frá svæði með meiri styrk til svæðis með minni styrk (niður styrkhallann). Það krefst ekki orku. Dæmi: súrefni flæðir inn í frumur og koltvíoxíð út.",t:"Flæði"},
+{w:1,q:"Berðu saman óvirkan og virkan flutning efna yfir frumuhimnu. Nefndu eitt dæmi um hvort.",m:"Óvirkur flutningur krefst ekki orku og efnin fara niður styrkhallann, t.d. flæði, osmósa og örvaður flutningur (glúkósi með flutningsprótíni). Virkur flutningur krefst orku (ATP) og flytur efni oft á móti styrkhalla með prótíndælum. Innfrumun og útfrumun eru líka orkukræf.",t:"Flutningur"},
+["Hvað af neðantöldu er nauðsynlegt til að osmósa eigi sér stað?",["Valgegndræp himna","Himnuprótín","Orka","Frumuveggur"],"Osmósa er flæði vatns yfir himnu sem hleypir vatni í gegn en ekki uppleystu efnunum.","Osmósa"]
+],
+10:[
+{w:1,q:"Fléttur eru dæmi um samlífi. Lýstu hvers konar samlífi er um að ræða, hvaða lífverur taka þátt og hlutverki hvorrar.",m:"Fléttur eru samhjálp, þar sem báðar lífverurnar græða. Sveppur og þörungur (eða blágrænn gerill) lifa saman. Þörungurinn ljóstillífar og lætur sveppnum í té lífræn efni. Sveppurinn veitir skjól og festu og tekur upp vatn og steinefni.",t:"Fléttur"},
+{w:1,q:"Útskýrðu hvort hugtak stuttlega: frævun og frjóvgun.",m:"Frævun er þegar frjókorn berst á fræni frævunnar, t.d. með vindi eða skordýrum. Frjóvgun er þegar sáðfruma úr frjókorninu sameinast eggfrumu í egglegi og myndar okfrumu sem verður að fræi.",t:"Frævun og frjóvgun"},
+{w:1,q:"Berðu saman froskdýr og skriðdýr. Hvað er líkt og hvað ólíkt?",m:"Líkt: bæði eru hryggdýr með misheitt blóð (taka hita úr umhverfinu) og fjóra útlimi (flest). Ólíkt: froskdýr hafa raka, slímuga húð, verpa linum eggjum í vatn og lirfur anda með tálknum (myndbreyting). Skriðdýr hafa þurra húð með hreistri, verpa eggjum með skurn á landi og anda með lungum alla ævi.",t:"Hryggdýr"},
+{w:1,q:"Mikil orka, um 90 %, tapast á milli fæðuhjalla. Nefndu tvær leiðir sem orkan tapast.",m:"Orkan tapast sem varmi við frumuöndun og lífsstarfsemi (hreyfingu, viðhald). Einnig er ekki allt étið (rætur, bein, fjaðrir) og ekki allt melt; það fer út sem saur og nýtist rotverum.",t:"Orkuflæði"},
+["Hvert af eftirfarandi er satt?",["Frymisgrind er úr prótínþráðum","Viðaræðar í plöntum flytja sykrur","Engir dreifkjörnungar mynda þyrpingar","Allar heilkjarna frumur hafa frumuvegg"],"Frymisgrindin er úr örpíplum og örþráðum, sem eru prótín. Viðaræðar flytja vatn og steinefni en sáldæðar sykrur.","Satt eða ósatt"]
+],
+8:[
+{w:1,q:"Útskýrðu hugtökin erfðabreytileiki, arfgengi, mishröð æxlun og aðlögun og hvernig þau tengjast náttúrulegu vali.",m:"Erfðabreytileiki: einstaklingar í stofni eru erfðafræðilega ólíkir (vegna stökkbreytinga og kynæxlunar). Arfgengi: afkvæmi erfa eiginleika foreldra. Mishröð æxlun: einstaklingar með hagstæða eiginleika lifa frekar og eignast fleiri afkvæmi. Þannig eykst tíðni hagstæðra samsæta kynslóð eftir kynslóð og stofninn öðlast aðlögun: arfgengan eiginleika sem eykur hæfni til að lifa og fjölga sér í umhverfinu.",t:"Náttúrulegt val"},
+{w:1,q:"Lýstu rannsóknum á finkum Galápagoseyja (Darwin og Grant-hjónin) og hvað þær sýna um náttúrulegt val.",v:"Daphne Major: 751 fugl 1976, 90 fuglar 1978\nMeðalgoggdýpt: um 9,5 mm (1976) → um 10 mm (1978)\nÞurrkar 1977: lítil, mjúk fræ hurfu",m:"Darwin sá að hver finkutegund hafði sína gogglögun, aðlagaða að fæðu, og taldi þær komnar af einni meginlandstegund. Grant-hjónin mældu finkurnar árlega frá 1976. Í þurrkunum 1977 hurfu lítil mjúk fræ; fuglar með stærri gogga gátu brotið hörð fræ og lifðu frekar. Meðalgoggurinn stækkaði á einni kynslóð. Þetta sýnir náttúrulegt val á breytileika sem var þegar til staðar og að þróun getur verið hröð.",t:"Finkur"},
+{w:1,q:"Útskýrðu stefnubundið val, stöðugleikaval og tvístrunarval og nefndu dæmi um hvert.",m:"Stefnubundið val: önnur jaðarsvipgerðin verður hagstæðust þegar umhverfi breytist, t.d. dökkir piparfetar eftir iðnbyltinguna eða stærri goggar finka. Stöðugleikaval: meðalsvipgerðin er hagstæðust í stöðugu umhverfi, t.d. glóbrystingar með fjögur egg. Tvístrunarval: valið er gegn meðalsvipgerðinni og báðar jaðarsvipgerðir hagnast, t.d. dökkar og hvítar kanínur en ekki gráar; getur leitt til tegundamyndunar.",t:"Gerðir vals"},
+["Hvernig breytti þróunarkenning Darwins ríkjandi viðhorfum á 19. öld?",["Hún sýndi að tegundir breytast og eiga sameiginlega forfeður","Hún sýndi að tegundir voru skapaðar í fastri mynd","Hún sannaði að áunnir eiginleikar erfast","Hún útskýrði hvernig lífið kviknaði á Jörðinni"],"Áður töldu flestir tegundir stöðugar og óbreytanlegar. Þróunarkenningin útskýrir ekki uppruna lífsins.","Saga þróunarkenningar"]
+],
+9:[
+{w:1,q:"Útskýrðu náttúruval, stökkbreytingar, genaflökt og genaflæði og hvernig hvert þeirra getur breytt tíðni samsæta í stofni.",m:"Náttúruval: hagstæðar samsætur aukast því berar þeirra eignast fleiri afkvæmi. Stökkbreytingar: breytingar á DNA búa til nýjar samsætur (uppspretta breytileika). Genaflökt: tilviljanir (t.d. slys, flöskuhálsar, landnemaáhrif) breyta tíðni, mest í litlum stofnum, og samsætur geta tapast. Genaflæði: far einstaklinga eða flutningur kynfrumna flytur samsætur inn í eða út úr stofni og gerir stofna líkari.",t:"Hreyfiöfl þróunar"},
+{w:1,q:"Nefndu fjórar gerðir vísbendinga um líffræðilega þróun og gefðu dæmi um hverja.",m:"Steingervingar, t.d. þróunarsaga hesta frá Eohippus til Equus. Líffærafræði: hliðstæðir líkamshlutar (framlimir manna, hunda, fugla, hvala) og líffærisleifar (grindarbein í hvölum og snákum). Fósturfræði: fósturvísar allra hryggdýra hafa tálkn og fóstur manna rófu. Líflandafræði: pokadýr í Ástralíu, Proteaceae á suðurhveli. Sameindalíffræði: DNA → RNA → prótín er eins hjá öllum lífverum.",t:"Vísbendingar um þróun"},
+{w:1,q:"Hvað er tegund? Útskýrðu muninn á sérsvæða og samsvæða tegundamyndun með dæmi um hvort.",m:"Tegund: lífverur sem eru það skyldar að þær geta eignast saman frjó afkvæmi. Sérsvæða: stofnar aðskiljast landfræðilega (fjallgarður, fljót, haf), þróast hvor í sína átt og æxlunareinangrun myndast, t.d. norður- og mexíkósk blettugla eða finkur á eyjum. Samsvæða: ný tegund myndast á sama svæði án landfræðilegra hindrana, t.d. vegna fjöllitnunar í plöntum, síklíðafiskar í Viktoríuvatni eða Rhagoletis-flugur á hagþyrni og eplatrjám.",t:"Tegundamyndun"},
+["Hvaða fullyrðing er misskilningur á þróunarkenningunni?",["Einstaklingar þróast á lífsleiðinni","Þróun er breyting á erfðasamsetningu stofns","Breytileikinn er til staðar áður en valið verkar","Þróun stefnir ekki að ákveðnu markmiði"],"Einstaklingur situr uppi með genin sín alla ævi. Hann þroskast, en stofnar þróast.","Ranghugmyndir"]
+]
+};
+const T={1:{n:"Próf 1",d:"Grunnhugtök",key:"lif-aa3-v1",Q:QA},2:{n:"Próf 2",d:"Beiting og gögn",key:"lif-aa3-v2",Q:QB},3:{n:"Próf 3",d:"Í anda sýnisprófsins",key:"lif-aa3-v3",Q:QC}};
+const TIDS=[1,2,3];
+const AK="lif-aa3-active";
+const load=k=>{try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.a)return s}catch(e){}return{a:{},cur:1,i:{}}};
+const D={};TIDS.forEach(t=>D[t]=load(T[t].key));
+let tid=1;try{const a=+localStorage.getItem(AK);if(TIDS.includes(a))tid=a}catch(e){}
+let st=D[tid];
+const save=()=>{try{localStorage.setItem(T[tid].key,JSON.stringify(st));localStorage.setItem(AK,String(tid))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L="ABCD";
+const isW=it=>!Array.isArray(it);
+const qText=it=>isW(it)?it.q:it[0];
+const topic=it=>isW(it)?it.t:it[3];
+const sc=v=>v.s!==undefined?v.s:(v.ok?1:0);
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",");
+const order={};
+const shuf=(sec,qi)=>{const k=tid+"-"+sec+"-"+qi;if(!order[k]){const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}order[k]=a}return order[k]};
+const ans=(sec,t=tid)=>D[t].a[sec]||(D[t].a[sec]={});
+const stat=(sec,t=tid)=>{const a=ans(sec,t),n=T[t].Q[sec].length,d=Object.keys(a).length,c=Object.values(a).reduce((m,v)=>m+sc(v),0);return{n,d,c,pct:d?Math.round(100*c/d):null}};
+const total=t=>S.reduce((m,s)=>{const r=stat(s.id,t);return{d:m.d+r.d,c:m.c+r.c,n:m.n+r.n}},{d:0,c:0,n:0});
+let reveal={};
+
+function tests(){
+  $("#tests").innerHTML=TIDS.map(t=>{const x=total(t);return `<button class="tb" data-t="${t}" aria-pressed="${t===tid}"><b>${T[t].n}</b> · ${T[t].d}<small>${x.d?`${fmt(x.c)}/${x.d} stig (${Math.round(100*x.c/x.d)} %)`:`${x.n} spurningar, ekki byrjað`}</small></button>`}).join("");
+}
+function chips(){
+  $("#secs").innerHTML=S.map(s=>{const t=stat(s.id);const lab=t.d?`${fmt(t.c)}/${t.d} stig`:`${t.n} spurningar`;return `<button class="chip" data-s="${s.id}" aria-pressed="${st.cur===s.id}"><b>${s.id}</b>${esc(s.n)}<small>${lab}</small></button>`}).join("")+`<button class="chip res" data-s="r" aria-pressed="${st.cur==="r"}"><b style="color:inherit">∑</b>Niðurstöður<small>Samanburður og forgangsröð</small></button>`;
+}
+function view(){tests();chips();st.cur==="r"?results():quiz(st.cur);save()}
+const verse=v=>v?`<pre class="dt">${esc(v)}</pre>`:"";
+
+function quiz(sec){
+  const s=S.find(x=>x.id===sec),list=T[tid].Q[sec];
+  let qi=st.i[sec]||0;if(qi>=list.length)qi=list.length-1;
+  const it=list[qi],a=ans(sec)[qi],t=stat(sec);
+  let body;
+  if(isW(it)){
+    st.wd=st.wd||{};const dk=sec+"-"+qi;const draft=st.wd[dk]||"";
+    const shown=a||reveal[tid+"-"+dk];
+    const gl={1:"Rétt",0.5:"Að hluta",0:"Rangt"};
+    body=`<div class="qn">Spurning ${qi+1} af ${list.length} · skrifleg</div><p class="q">${esc(it.q)}</p>${verse(it.v)}
+    <label class="wl" for="wa">Þitt svar</label><textarea id="wa" class="wa" placeholder="Skrifaðu svarið eins og á prófi …">${esc(draft)}</textarea>
+    ${shown?`<div class="ex model"><b>Fyrirmyndarsvar</b>${esc(it.m)}</div>`:`<div class="nav" style="margin-top:12px"><button class="btn pri" id="show">Sýna fyrirmyndarsvar</button></div>`}
+    ${shown&&!a?`<p class="gq">Berðu svarið þitt saman við fyrirmyndina. Hvernig gekk?</p><div class="grade"><button class="btn g1" data-g="1">Rétt</button><button class="btn g5" data-g="0.5">Að hluta</button><button class="btn g0" data-g="0">Rangt</button></div>`:""}
+    ${a?`<p class="gq">Þín einkunn: <b>${gl[sc(a)]}</b></p>`:""}`;
+  }else{
+    const [q,opts,ex,,v]=it,o=shuf(sec,qi);
+    const optH=o.map((oi,k)=>{let cls="";if(a){if(oi===0)cls="ok";else if(oi===a.pick)cls="no"}return `<button class="opt ${cls}" data-o="${oi}" ${a?"disabled":""}><span class="k">${L[k]}</span><span>${esc(opts[oi])}</span></button>`}).join("");
+    const exH=a?`<div class="ex ${a.ok?"":"bad"}"><b>${a.ok?"Rétt!":"Ekki rétt. Rétt svar: "+esc(opts[0])}</b>${esc(ex)}</div>`:"";
+    body=`<div class="qn">Spurning ${qi+1} af ${list.length}${t.d?` · ${fmt(t.c)} af ${t.d} stigum hingað til`:""}</div>${verse(v)}<p class="q">${esc(q)}</p><div class="opts">${optH}</div>${exH}`;
+  }
+  const done=t.d===t.n;
+  $("#main").innerHTML=`<div class="head"><div class="ini">${s.id}</div><div><h2>${esc(s.n)}</h2><p>${T[tid].n} · ${esc(s.p)}${s.x?" · "+esc(s.x):""}</p></div></div>
+  <div class="bar"><i style="width:${Math.round(100*t.d/t.n)}%"></i></div>${body}
+  <div class="nav"><button class="btn" id="prev" ${qi===0?"disabled":""}>← Fyrri</button>
+  ${done&&qi===list.length-1?`<button class="btn pri" id="nextsec">${sec<S.length?"Næsti kafli →":"Sjá niðurstöður →"}</button>`:`<button class="btn pri" id="next" ${qi===list.length-1?"disabled":""}>Næsta →</button>`}</div>
+  <p class="note"><button class="btn" id="reset" style="min-height:36px;padding:4px 12px;font-size:14px">Hreinsa svör í þessum kafla (${T[tid].n})</button></p>`;
+  document.querySelectorAll(".opt:not([disabled])").forEach(b=>b.onclick=()=>{const p=+b.dataset.o;ans(sec)[qi]={ok:p===0,pick:p};view()});
+  const wa=$("#wa");if(wa)wa.oninput=()=>{st.wd[sec+"-"+qi]=wa.value;save()};
+  const sh=$("#show");if(sh)sh.onclick=()=>{reveal[tid+"-"+sec+"-"+qi]=1;view()};
+  document.querySelectorAll(".grade .btn").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;ans(sec)[qi]={s:g,ok:g===1,w:1};view()});
+  const go=d=>{st.i[sec]=qi+d;view();window.scrollTo({top:0})};
+  $("#prev").onclick=()=>go(-1);
+  const n=$("#next");if(n)n.onclick=()=>go(1);
+  const ns=$("#nextsec");if(ns)ns.onclick=()=>{st.cur=sec<S.length?sec+1:"r";view();window.scrollTo({top:0})};
+  $("#reset").onclick=()=>{st.a[sec]={};st.i[sec]=0;for(const k in order)if(k.startsWith(tid+"-"+sec+"-"))delete order[k];view()};
+}
+
+function results(){
+  const col=p=>p===null?"var(--line)":p>=80?"var(--ok)":p>=60?"#c99a2e":"var(--red)";
+  const pc=x=>x.d?Math.round(100*x.c/x.d):null;
+  const cmpH=S.map(s=>{const ps=TIDS.map(t=>stat(s.id,t).pct);const av=ps.filter(p=>p!==null);const diff=av.length>1?av[av.length-1]-av[0]:null;
+    return `<div class="cmp"><span class="t">${s.id}. ${esc(s.n)}</span><span class="m2">${TIDS.map((t,i)=>`<span class="ln"><em>${t}</em><span class="m"><i style="width:${ps[i]??0}%;background:${col(ps[i])}"></i></span><span class="v">${ps[i]===null?"–":ps[i]+" %"}</span></span>`).join("")}</span><span class="df ${diff===null?"":diff<0?"dn":"up"}">${diff===null?"":(diff>0?"+":"")+diff}</span></div>`}).join("");
+  /* forgangur byggður á öllum prófum; Próf 3 vegur tvöfalt því það líkist raunverulega prófinu */
+  const W={1:1,2:1,3:2};
+  const rows=S.map(s=>{let d=0,c=0,n=0,dw=0,cw=0;const per={};
+    TIDS.forEach(t=>{const r=stat(s.id,t);d+=r.d;c+=r.c;n+=r.n;dw+=r.d*W[t];cw+=r.c*W[t];per[t]=r});
+    const miss=TIDS.flatMap(t=>Object.entries(ans(s.id,t)).filter(([,v])=>sc(v)<1).map(([k])=>({t,it:T[t].Q[s.id][k]})));
+    const cov=d/n;const score=d?(cw/dw)*0.75+cov*0.25:-1;return{s,d,c,n,per,miss,cov,score}});
+  const weak=rows.filter(r=>r.score<0||r.score<0.9||r.miss.length).sort((x,y)=>x.score-y.score||y.miss.length-x.miss.length).slice(0,6);
+  const priH=weak.length?weak.map(r=>{
+    const topics=[...new Set(r.miss.map(m=>topic(m.it)))];
+    const tag=r.d===0?`<span class="tag">ekki byrjað</span>`:`<span class="tag">${fmt(r.c)}/${r.d} stig alls</span>`;
+    const sub=`<span style="color:var(--mut);font-size:15px">Lestu ${esc(r.s.p)} · ${TIDS.map(t=>`P${t}: ${r.per[t].d?fmt(r.per[t].c)+"/"+r.per[t].d:"–"}`).join(" · ")}</span>`;
+    const tips=r.d===0?`<ul><li>Taktu spurningarnar í þessum kafla fyrst. Annars sést ekki hvar þú stendur.</li></ul>`:topics.length?`<ul>${topics.map(t=>`<li>Lestu betur: <b>${esc(t)}</b></li>`).join("")}</ul>`:`<ul><li>Kláraðu ósvaraðar spurningar.</li></ul>`;
+    return `<li><h3>${r.s.id}. ${esc(r.s.n)} ${tag}</h3>${sub}${tips}</li>`}).join(""):`<li><h3>Engir augljósir veikleikar</h3>90 % eða meira í öllum köflum. Rifjaðu upp hugtökin rétt fyrir prófið.</li>`;
+  const missAll=rows.flatMap(r=>r.miss.map(m=>`[Próf ${m.t}] ${r.s.id}. ${r.s.n}: ${qText(m.it)} → ${isW(m.it)?"(skriflegt)":m.it[1][0]}`));
+  const line=t=>{const x=total(t);return `${T[t].n} (${T[t].d}): ${fmt(x.c)}/${x.d} stig (${x.d?Math.round(100*x.c/x.d):0} %), ${x.n-x.d} ósvarað`};
+  const txt=`Niðurstöður prófæfingar\n${TIDS.map(line).join("\n")}\n\n`+S.map(s=>`${s.id}. ${s.n}: `+TIDS.map(t=>{const r=stat(s.id,t);return `P${t} ${r.d?fmt(r.c)+"/"+r.d:"–"}`}).join(" · ")).join("\n")+(missAll.length?"\n\nRangt eða að hluta:\n"+missAll.join("\n"):"");
+  const box=t=>{const x=total(t),p=pc(x);return `<div><b>${p===null?"–":p+" %"}</b><span>${T[t].n} · ${T[t].d}<br>${fmt(x.c)}/${x.d} stig · ${x.n-x.d} ósvarað</span></div>`};
+  $("#main").innerHTML=`<div class="head"><div class="ini">∑</div><div><h2>Hvar stendurðu?</h2><p>Öll prófin borin saman · fyrsta svar gildir · skriflegar spurningar eftir þínu mati</p></div></div>
+  <div class="sum">${TIDS.map(box).join("")}</div>
+  <h3 class="sub">Samanburður eftir köflum</h3><p style="margin:-6px 0 10px;font-size:15px;color:var(--mut)">Talan lengst til hægri er breytingin frá fyrsta til síðasta prófs sem þú hefur tekið í kaflanum.</p><div class="rows">${cmpH}</div>
+  <h3 class="sub">Lestu þetta betur, í þessari röð</h3><p style="margin:-6px 0 12px;font-size:15px;color:var(--mut)">Byggt á öllum prófunum. Próf 3 vegur tvöfalt, því það reynir mest á skilning.</p><ol class="pri">${priH}</ol>
+  <h3 class="sub">Afrita niðurstöður</h3><p style="margin:0 0 8px;font-size:15px;color:var(--mut)">Afritaðu niðurstöðurnar og sendu þær t.d. í tölvupósti til þess sem sendi þér síðuna.</p>
+  <textarea id="out" readonly>${esc(txt)}</textarea>
+  <div class="nav"><button class="btn pri" id="copy">Afrita</button><button class="btn" id="all">Hreinsa öll svör í ${T[tid].n}</button></div>`;
+  $("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent="Afritað ✓"}catch(err){$("#out").select();e.target.textContent="Veldu textann og afritaðu"}};
+  $("#all").onclick=()=>{D[tid]=st={a:{},cur:"r",i:{}};for(const k in order)if(k.startsWith(tid+"-"))delete order[k];for(const k in reveal)if(k.startsWith(tid+"-"))delete reveal[k];view()};
+}
+
+$("#tests").addEventListener("click",e=>{const b=e.target.closest(".tb");if(!b)return;save();tid=+b.dataset.t;st=D[tid];view();window.scrollTo({top:0})});
+$("#secs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.cur=b.dataset.s==="r"?"r":+b.dataset.s;view()});
+document.addEventListener("keydown",e=>{if(st.cur==="r"||e.target.tagName==="TEXTAREA")return;const k="abcd1234".indexOf(e.key.toLowerCase());if(k>=0){const b=document.querySelectorAll(".opt")[k%4];if(b&&!b.disabled)b.click()}if(e.key==="ArrowRight")$("#next")?.click();if(e.key==="ArrowLeft")$("#prev")?.click()});
+view();
+
+}
+</script>
+</body>
+</html>
